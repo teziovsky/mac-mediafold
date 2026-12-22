@@ -1,0 +1,149 @@
+---
+import "../styles/demo.css";
+
+import { isWrong, items } from "../demo";
+import { type Copy, folderIds, workflowIds } from "../i18n/copy";
+import Folder from "./Folder.astro";
+import Icon from "./Icon.astro";
+import Picture from "./Picture.astro";
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { demo } = copy;
+/** Each scene comes twice; the second time in its other colors. */
+const pictures = items.map((item, index) => ({
+  ...item,
+  second: items.findIndex(({ scene }) => scene === item.scene) !== index,
+  // `undefined` leaves the attribute out; `false` would be written into it.
+  wrong: isWrong(item) || undefined,
+}));
+---
+
+<section class="demo" aria-label={demo.label} data-demo>
+  <div class="window app" data-app>
+    <div class="sidebar">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <ul>
+        <li><span class="tile home"><Icon name="home" size={14} /></span>{demo.home}</li>
+        {
+          workflowIds.map((id) => (
+            <li class:list={[id === "export" && "open"]}>
+              <span class:list={["tile", id]}>
+                <Icon name={id} size={14} />
+              </span>
+              {copy.workflows[id].name}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="heading">{demo.albums}</p>
+      <ul>
+        {
+          demo.albumNames.map((name, index) => (
+            <li class:list={["album", index === 0 && "selected"]}>
+              <Icon name="album" size={16} />
+              {name}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="content">
+      <div class="toolbar">
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p>
+          <b>{demo.albumNames[0]}</b>
+          <span>{demo.summary}</span>
+        </p>
+        <button type="button" class="js-only" data-organize>
+          <span class="before">{demo.organize}</span>
+          <span class="after">{demo.startOver}</span>
+        </button>
+      </div>
+      <div class="library">
+        <ul class="pictures" aria-label={demo.library} data-source>
+          {
+            pictures.map(({ id, scene, second, year, duration, wrong }) => (
+              <li>
+                <div
+                  class="item"
+                  role="img"
+                  aria-label={`${duration ? demo.video : demo.photo} ${year}`}
+                  data-item={id}
+                  data-wrong={wrong}
+                >
+                  <Picture scene={scene} second={second} />
+                  <span class="year">{year}</span>
+                  {duration && (
+                    <span class="duration">
+                      <Icon name="play" size={10} />
+                      {duration}
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="emptied">
+          <b>{demo.emptied}</b>
+          <span>{demo.emptiedDetail}</span>
+        </p>
+      </div>
+      <p class="note"><span class="before wrong">{demo.wrongYear}</span></p>
+    </div>
+  </div>
+
+  <div class="window archive" data-archive>
+    <div class="titlebar">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <Folder size={20} />
+      {demo.archive}
+    </div>
+    <ul class="folders">
+      {
+        folderIds.map((folder) => {
+          const [year, inside] = folder.split("/");
+          return (
+            <li class:list={["folder", inside && "inside"]} data-folder={folder}>
+              <Folder size={34} />
+              <p>
+                <b>
+                  {inside && <span class="unseen">{year}/</span>}
+                  {inside ?? year}
+                </b>
+                <span class="before">{demo.empty}</span>
+                <span class="after">{demo.counts[folder]}</span>
+              </p>
+              <div class="thumbs" aria-hidden="true">
+                {pictures
+                  .filter((item) => item.folder === folder)
+                  .map(({ id, scene, second, duration, wrong }) => (
+                    <div class="item" data-item={id} data-wrong={wrong}>
+                      <Picture scene={scene} second={second} />
+                      {duration && (
+                        <span class="duration">
+                          <Icon name="play" size={10} />
+                        </span>
+                      )}
+                    </div>
+                  ))}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+    <p class="note"><span class="after wrong">{demo.corrected}</span></p>
+  </div>
+
+  <p class="in-the-app">{demo.inTheApp}</p>
+  <p class="unseen" role="status" data-status data-organized-text={demo.organized} data-started-over-text={demo.startedOver}></p>
+</section>
+
+<script>
+  import "../scripts/demo";
+</script>

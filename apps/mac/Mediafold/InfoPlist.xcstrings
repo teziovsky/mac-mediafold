@@ -1,0 +1,23 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSPhotoLibraryUsageDescription" : {
+      "comment" : "Privacy - Photo Library Usage Description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mediafold needs access to your Photos library to list albums, show thumbnails, export media to a folder, and move items between albums in your library."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mediafold potrzebuje dostępu do biblioteki Zdjęć, aby wyświetlać albumy i miniatury, eksportować multimedia do folderu oraz przenosić elementy między albumami w bibliotece."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,6806 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "": {
+      "shouldTranslate": false
+    },
+    "%@ (↩)": {
+      "shouldTranslate": false
+    },
+    "%@ connected": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: podłączono"
+          }
+        }
+      }
+    },
+    "%@ did not match the target after writing.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po zapisie wartość nie zgadza się z docelową: %@."
+          }
+        }
+      }
+    },
+    "%@ free on %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ free on %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wolne: %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "%@ is in progress. Use Cancel, or wait until it finishes.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trwa operacja: %@. Użyj przycisku Anuluj albo poczekaj na zakończenie."
+          }
+        }
+      }
+    },
+    "%@ is no longer the drive this run started on. Connect it and press Check Again (⌘R).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to już nie ten dysk, na którym zaczęła się operacja. Podłącz go i kliknij „Sprawdź ponownie” (⌘R)."
+          }
+        }
+      }
+    },
+    "%@ is not connected": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dysk %@ nie jest podłączony"
+          }
+        }
+      }
+    },
+    "%@ is only available in Export iCloud Photos.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ działa tylko w trybie „Eksport ze Zdjęć iCloud”."
+          }
+        }
+      }
+    },
+    "%@ isn't connected. Connect the drive and press Check Again (⌘R).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: brak połączenia. Podłącz dysk i kliknij „Sprawdź ponownie” (⌘R)."
+          }
+        }
+      }
+    },
+    "%@ not connected": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: brak połączenia"
+          }
+        }
+      }
+    },
+    "%@ of %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ of %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ z %2$@"
+          }
+        }
+      }
+    },
+    "%@ on the drive is the original itself, not a copy.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ na dysku to sam oryginał, a nie kopia."
+          }
+        }
+      }
+    },
+    "%@ Rollback also failed: %@ The original is kept as \"%@\" in the same folder.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ Nie udało się też cofnąć zmian: %2$@ Oryginał zostaje w tym samym folderze jako „%3$@”."
+          }
+        }
+      }
+    },
+    "%@ to %@, from %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ to %2$@, from %3$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "z %1$@ na %2$@ (źródło: %3$@)"
+          }
+        }
+      }
+    },
+    "%@ to move": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do przeniesienia: %@"
+          }
+        }
+      }
+    },
+    "%@ was disconnected. Connect it and press Check Again (⌘R).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dysk %@ został odłączony. Podłącz go i kliknij „Sprawdź ponownie” (⌘R)."
+          }
+        }
+      }
+    },
+    "%@ wasn't reachable": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak dostępu do dysku %@"
+          }
+        }
+      }
+    },
+    "%@, %lld need attention": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg needs attention"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg need attention"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg wymagają uwagi"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg wymaga uwagi"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg wymaga uwagi"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg wymaga uwagi"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@ differs: %@ → %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: kopia różni się od oryginału (%2$@): %3$@ → %4$@"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "shouldTranslate": false
+    },
+    "%lld cancelled": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anulowano: %lld"
+          }
+        }
+      }
+    },
+    "%lld converted, %lld failed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld converted, %2$lld failed."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekonwertowano: %1$lld, niepowodzenia: %2$lld."
+          }
+        }
+      }
+    },
+    "%lld failed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "niepowodzenia: %lld"
+          }
+        }
+      }
+    },
+    "%lld files": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pliki"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plików"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plik"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plików"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld files could not be moved. They stayed where they were.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file could not be moved. It stayed where it was."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files could not be moved. They stayed where they were."
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nie udało się przenieść %lld plików. Pozostały na miejscu."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nie udało się przenieść %lld plików. Pozostały na miejscu."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nie udało się przenieść %lld pliku. Pozostał na miejscu."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nie udało się przenieść %lld plików. Pozostały na miejscu."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld files need attention. Their originals stay where they were.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file needs attention. Its original stays where it was."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files need attention. Their originals stay where they were."
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pliki wymagają uwagi. Ich oryginały pozostają na miejscu."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plików wymaga uwagi. Ich oryginały pozostają na miejscu."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plik wymaga uwagi. Jego oryginał pozostaje na miejscu."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plików wymaga uwagi. Ich oryginały pozostają na miejscu."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld files organized": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file organized"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files organized"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uporządkowano %lld pliki"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uporządkowano %lld plików"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uporządkowano %lld plik"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uporządkowano %lld plików"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld files scanned": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file scanned"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files scanned"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przeskanowano %lld pliki"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przeskanowano %lld plików"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przeskanowano %lld plik"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przeskanowano %lld plików"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld files stay in their year folder": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file stays in its year folder"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files stay in their year folder"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pliki zostają w swoim folderze roku"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plików zostaje w swoim folderze roku"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plik zostaje w swoim folderze roku"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plików zostaje w swoim folderze roku"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld have a wrong date": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld has a wrong date"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld have a wrong date"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mają złą datę"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ma złą datę"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ma złą datę"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ma złą datę"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld HEIC images or legacy videos need conversion.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld HEIC image or legacy video needs conversion."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld HEIC images or legacy videos need conversion."
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do konwersji: %lld (obrazy HEIC lub starsze filmy)."
+          }
+        }
+      }
+    },
+    "%lld issues": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld issue"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld issues"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld problemy"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld problemów"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld problem"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld problemów"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld items": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld elementy"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld elementów"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld element"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld elementów"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld kept the copy's name": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zachowano nazwę kopii: %lld"
+          }
+        }
+      }
+    },
+    "%lld moves planned from %lld files, %lld already organized. Videos go under YYYY/%@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@moves@ planned from %#@files@, %3$lld already organized. Videos go under YYYY/%4$@."
+          },
+          "substitutions": {
+            "files": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg file"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg files"
+                    }
+                  }
+                }
+              }
+            },
+            "moves": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg move"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg moves"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przeskanowano plików: %2$lld, do przeniesienia: %1$lld, już uporządkowane: %3$lld. Filmy trafią do RRRR/%4$@."
+          }
+        }
+      }
+    },
+    "%lld of %lld dates repaired": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of %2$lld dates repaired"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "naprawiono daty: %1$lld z %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld files": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %#@files@"
+          },
+          "substitutions": {
+            "files": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg file"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg files"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki: %1$lld z %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld files are ready.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@ready@"
+          },
+          "substitutions": {
+            "ready": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg of %2$lld files is ready."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg of %2$lld files are ready."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe pliki: %1$lld z %2$lld."
+          }
+        }
+      }
+    },
+    "%lld photos": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photos"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld zdjęcia"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld zdjęć"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld zdjęcie"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld zdjęć"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld remaining": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pozostało: %lld"
+          }
+        }
+      }
+    },
+    "%lld replaced": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastąpiono: %lld"
+          }
+        }
+      }
+    },
+    "%lld videos": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld video"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld videos"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld filmy"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld filmów"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld film"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld filmów"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "A different file with this name is on %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "A different file with this name is on %1$@: %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na dysku %1$@ jest inny plik o tej nazwie: %2$@"
+          }
+        }
+      }
+    },
+    "about %lld h %lld min left": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "about %1$lld h %2$lld min left"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zostało około %1$lld godz. %2$lld min"
+          }
+        }
+      }
+    },
+    "about %lld min left": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zostało około %lld min"
+          }
+        }
+      }
+    },
+    "Add extension": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj rozszerzenie"
+          }
+        }
+      }
+    },
+    "Album \"%@\" was not found in Photos.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znaleziono albumu „%@” w aplikacji Zdjęcia."
+          }
+        }
+      }
+    },
+    "Album %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album %lld"
+          }
+        }
+      }
+    },
+    "Album list": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista albumów"
+          }
+        }
+      }
+    },
+    "Album Settings…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustawienia albumu…"
+          }
+        }
+      }
+    },
+    "Album switching": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przełączanie albumów"
+          }
+        }
+      }
+    },
+    "Albums": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albumy"
+          }
+        }
+      }
+    },
+    "Albums are already loading.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albumy są już wczytywane."
+          }
+        }
+      }
+    },
+    "Albums ending with the suffix are hidden from the list.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albumy z tą końcówką nazwy nie pojawiają się na liście."
+          }
+        }
+      }
+    },
+    "Albums shown in %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albumy widoczne w trybie „%@”"
+          }
+        }
+      }
+    },
+    "All %lld scanned files are already organized.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie przeskanowane pliki (%lld) są już uporządkowane."
+          }
+        }
+      }
+    },
+    "All files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie pliki"
+          }
+        }
+      }
+    },
+    "All organized": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystko uporządkowane"
+          }
+        }
+      }
+    },
+    "Allow access to Photos first.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw zezwól na dostęp do Zdjęć."
+          }
+        }
+      }
+    },
+    "Allow full access to choose which albums are shown": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwól na pełny dostęp, aby wybrać widoczne albumy"
+          }
+        }
+      }
+    },
+    "Allow full access to your Photos library in System Settings. The other workflows work without it.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwól na pełny dostęp do biblioteki Zdjęć w Ustawieniach systemowych. Pozostałe tryby działają bez niego."
+          }
+        }
+      }
+    },
+    "Allowed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwolono"
+          }
+        }
+      }
+    },
+    "Already on %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Już na dysku %@"
+          }
+        }
+      }
+    },
+    "Already on %@, left in place": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Już na dysku %@, zostaje na miejscu"
+          }
+        }
+      }
+    },
+    "Already organized": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Już uporządkowane"
+          }
+        }
+      }
+    },
+    "An original goes to the Trash only if it is identical to its copy on the drive.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał trafia do Kosza tylko wtedy, gdy jest identyczny ze swoją kopią na dysku."
+          }
+        }
+      }
+    },
+    "And %@ more": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze %@"
+          }
+        }
+      }
+    },
+    "Archive drive": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dysk archiwum"
+          }
+        }
+      }
+    },
+    "Asset not found": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znaleziono tego elementu w bibliotece Zdjęć"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wróć"
+          }
+        }
+      }
+    },
+    "Back (⌘[ or Esc)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wróć (⌘[ lub Esc)"
+          }
+        }
+      }
+    },
+    "Back to the home screen": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wróć na ekran startowy"
+          }
+        }
+      }
+    },
+    "Backup left by an interrupted date repair. If the file it belongs to is damaged, restore it from this copy; otherwise delete it.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia zapasowa pozostała po przerwanej naprawie dat. Jeśli plik, do którego należy, jest uszkodzony, przywróć go z tej kopii. W przeciwnym razie usuń ją."
+          }
+        }
+      }
+    },
+    "Becomes %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powstanie plik %@"
+          }
+        }
+      }
+    },
+    "Becomes %@, renamed because the name is taken": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powstanie plik %@ (nazwa zmieniona, bo była zajęta)"
+          }
+        }
+      }
+    },
+    "Belongs in a “%@” folder next to the year folder above the scanned folder. Scan the parent folder to move it there.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powinien trafić do folderu „%@” obok folderu roku nad skanowanym folderem. Przeskanuj folder nadrzędny, aby go tam przenieść."
+          }
+        }
+      }
+    },
+    "Belongs in a “%@” folder outside the source folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powinien trafić do folderu „%@” poza folderem źródłowym"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj"
+          }
+        }
+      }
+    },
+    "cancelled": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "anulowano"
+          }
+        }
+      }
+    },
+    "Cancelled, nothing changed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulowano. Nic się nie zmieniło."
+          }
+        }
+      }
+    },
+    "Cancelled. Files already moved stay in their year folders.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulowano. Pliki, które już przeniesiono, zostają w folderach lat."
+          }
+        }
+      }
+    },
+    "Cancelled. Files already moved stay moved, the rest stayed where they were.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulowano. Pliki, które już przeniesiono, zostają w nowych miejscach, a pozostałe nie zostały ruszone."
+          }
+        }
+      }
+    },
+    "Cancelled. Some items may already be exported or moved.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulowano. Część elementów mogła już zostać wyeksportowana lub przeniesiona."
+          }
+        }
+      }
+    },
+    "Cancelling…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulowanie…"
+          }
+        }
+      }
+    },
+    "Change…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmień…"
+          }
+        }
+      }
+    },
+    "Changed since the check. Check again (⌘R).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coś się zmieniło od czasu sprawdzenia. Sprawdź ponownie (⌘R)."
+          }
+        }
+      }
+    },
+    "Check": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź"
+          }
+        }
+      }
+    },
+    "Check Again": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź ponownie"
+          }
+        }
+      }
+    },
+    "Check for updates automatically": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzaj aktualizacje automatycznie"
+          }
+        }
+      }
+    },
+    "Check for Updates…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź aktualizacje…"
+          }
+        }
+      }
+    },
+    "Check Now": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź teraz"
+          }
+        }
+      }
+    },
+    "Check organized media, then move it with verified metadata": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź uporządkowane pliki, a potem przenieś je ze zweryfikowanymi metadanymi"
+          }
+        }
+      }
+    },
+    "Check organized photos and videos, then move them to your archive drive.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź uporządkowane zdjęcia i filmy, a potem przenieś je na dysk archiwum."
+          }
+        }
+      }
+    },
+    "Check the folder and the drive again (⌘R)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź folder i dysk jeszcze raz (⌘R)"
+          }
+        }
+      }
+    },
+    "Check the source folder and the drive again": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź folder źródłowy i dysk jeszcze raz"
+          }
+        }
+      }
+    },
+    "Checking files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzanie plików"
+          }
+        }
+      }
+    },
+    "Checking the copy against the original": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównywanie kopii z oryginałem"
+          }
+        }
+      }
+    },
+    "Checking the source folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzanie folderu źródłowego"
+          }
+        }
+      }
+    },
+    "Choose": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz"
+          }
+        }
+      }
+    },
+    "Choose & Scan…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz i skanuj…"
+          }
+        }
+      }
+    },
+    "Choose %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz: %@"
+          }
+        }
+      }
+    },
+    "Choose a media folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder z multimediami"
+          }
+        }
+      }
+    },
+    "Choose a media folder and scan it (↩ or ⌘O)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder z multimediami i przeskanuj go (↩ lub ⌘O)"
+          }
+        }
+      }
+    },
+    "Choose a media folder first (⌘O).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw wybierz folder z multimediami (⌘O)."
+          }
+        }
+      }
+    },
+    "Choose a workflow first.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw wybierz tryb."
+          }
+        }
+      }
+    },
+    "Choose an album from the sidebar to review its photos before organizing.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz album na pasku bocznym, aby przejrzeć jego zdjęcia przed uporządkowaniem."
+          }
+        }
+      }
+    },
+    "Choose another folder (⌘O)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz inny folder (⌘O)"
+          }
+        }
+      }
+    },
+    "Choose Drive Folder…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder na dysku…"
+          }
+        }
+      }
+    },
+    "Choose Source Folder for This Session…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder źródłowy dla tej sesji…"
+          }
+        }
+      }
+    },
+    "Choose Source Folder…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder źródłowy…"
+          }
+        }
+      }
+    },
+    "Choose the folder on the drive": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder na dysku"
+          }
+        }
+      }
+    },
+    "Choose the folder to move from": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder, z którego przenieść pliki"
+          }
+        }
+      }
+    },
+    "Choose the folder where photos and videos from this album will be exported.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder, do którego zostaną wyeksportowane zdjęcia i filmy z tego albumu."
+          }
+        }
+      }
+    },
+    "Choose the source folder first (⌘O).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw wybierz folder źródłowy (⌘O)."
+          }
+        }
+      }
+    },
+    "Choose what you want to organize.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz, co chcesz uporządkować."
+          }
+        }
+      }
+    },
+    "Choose…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz…"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść"
+          }
+        }
+      }
+    },
+    "Clear Repaired": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść naprawione"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamknij"
+          }
+        }
+      }
+    },
+    "Close the open dialog or switch back to the main window first.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw zamknij otwarte okno dialogowe albo wróć do głównego okna."
+          }
+        }
+      }
+    },
+    "Collapse %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwiń: %@"
+          }
+        }
+      }
+    },
+    "Collapsed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwinięte"
+          }
+        }
+      }
+    },
+    "Comparing the original with its copy": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównywanie oryginału z kopią"
+          }
+        }
+      }
+    },
+    "Connect the drive, then check again. Nothing has changed.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podłącz dysk i sprawdź ponownie. Nic się nie zmieniło."
+          }
+        }
+      }
+    },
+    "Connected": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podłączony"
+          }
+        }
+      }
+    },
+    "Connecting to Photos…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Łączenie ze Zdjęciami…"
+          }
+        }
+      }
+    },
+    "content": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zawartość"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalej"
+          }
+        }
+      }
+    },
+    "Continue to %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejdź do kroku: %@"
+          }
+        }
+      }
+    },
+    "Continue without converting": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalej bez konwertowania"
+          }
+        }
+      }
+    },
+    "Continue without fixing dates": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalej bez naprawiania dat"
+          }
+        }
+      }
+    },
+    "Continue Without Photos": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontynuuj bez Zdjęć"
+          }
+        }
+      }
+    },
+    "Conversion": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konwersja"
+          }
+        }
+      }
+    },
+    "Conversion cancelled. Completed conversions were kept.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konwersję anulowano. Zakończone konwersje zostały zachowane."
+          }
+        }
+      }
+    },
+    "Conversion finished, but previews could not refresh": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konwersja zakończona, ale nie udało się odświeżyć podglądów"
+          }
+        }
+      }
+    },
+    "Conversion pending: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymaga konwersji: %@"
+          }
+        }
+      }
+    },
+    "Convert": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konwertuj"
+          }
+        }
+      }
+    },
+    "Convert %lld files?": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Convert %lld file?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Convert %lld files?"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przekonwertować %lld pliki?"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przekonwertować %lld plików?"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przekonwertować %lld plik?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przekonwertować %lld plików?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Convert %lld Files…": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Convert %lld File…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Convert %lld Files…"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Konwertuj %lld pliki…"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Konwertuj %lld plików…"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Konwertuj %lld plik…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Konwertuj %lld plików…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Convert HEIC and HEIF images to JPEG": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konwertuj obrazy HEIC i HEIF na JPEG"
+          }
+        }
+      }
+    },
+    "Convert legacy media, repair dates, organize into year folders": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konwertuj starsze pliki, napraw daty i uporządkuj je w folderach lat"
+          }
+        }
+      }
+    },
+    "Convert legacy or unsupported videos": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konwertuj stare lub nieobsługiwane filmy"
+          }
+        }
+      }
+    },
+    "Convert media": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konwersja plików"
+          }
+        }
+      }
+    },
+    "Convert the files in this preview": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekonwertuj pliki z tego podglądu"
+          }
+        }
+      }
+    },
+    "Converted copy no longer exists": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekonwertowana kopia już nie istnieje"
+          }
+        }
+      }
+    },
+    "Converting media": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konwersja plików"
+          }
+        }
+      }
+    },
+    "Copied and verified, but the original couldn't be moved to the Trash: %@. If the original is locked, unlock it in Finder (Get Info).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiowano i sprawdzono, ale nie udało się przenieść oryginału do Kosza: %@. Jeśli oryginał jest zablokowany, odblokuj go w Finderze (Pobierz informacje)."
+          }
+        }
+      }
+    },
+    "Copied, but %@ differs: %@ → %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiowano, ale kopia różni się od oryginału (%1$@): %2$@ → %3$@"
+          }
+        }
+      }
+    },
+    "Copies ready to replace originals": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopie gotowe do zastąpienia oryginałów"
+          }
+        }
+      }
+    },
+    "Copy %@ will take its place": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia %@ zastąpi oryginał"
+          }
+        }
+      }
+    },
+    "Copy %@ will take its place as %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Copy %1$@ will take its place as %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopia %1$@ zastąpi oryginał i otrzyma nazwę %2$@"
+          }
+        }
+      }
+    },
+    "Copying, %@ done": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiowanie, gotowe: %@"
+          }
+        }
+      }
+    },
+    "Could not access the export folder. Choose it again when organizing.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak dostępu do folderu eksportu. Wybierz go ponownie podczas porządkowania."
+          }
+        }
+      }
+    },
+    "Could not create a safe preview file path": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się utworzyć bezpiecznej ścieżki pliku podglądu"
+          }
+        }
+      }
+    },
+    "Could not create album \"%@\".": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się utworzyć albumu „%@”."
+          }
+        }
+      }
+    },
+    "Could not create an export session to copy video metadata.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się utworzyć sesji eksportu do skopiowania metadanych filmu."
+          }
+        }
+      }
+    },
+    "Could not load preview": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wczytać podglądu"
+          }
+        }
+      }
+    },
+    "Could not load the album": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wczytać albumu"
+          }
+        }
+      }
+    },
+    "Couldn't check %@ on the drive: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się sprawdzić pliku %1$@ na dysku: %2$@"
+          }
+        }
+      }
+    },
+    "Couldn't compare %@ with the drive: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się porównać pliku %1$@ z kopią na dysku: %2$@"
+          }
+        }
+      }
+    },
+    "Couldn't copy %@: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się skopiować pliku %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Couldn't create the folder %@: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się utworzyć folderu %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Couldn't finish copying %@: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się dokończyć kopiowania pliku %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Couldn't flush the copy to %@: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zapisać kopii do folderu %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Couldn't move the original to the Trash: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się przenieść oryginału do Kosza: %@"
+          }
+        }
+      }
+    },
+    "Couldn't read the drive's file system": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odczytać systemu plików dysku"
+          }
+        }
+      }
+    },
+    "Couldn't read the original": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odczytać oryginału"
+          }
+        }
+      }
+    },
+    "Couldn't remove an old partial copy of %@: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się usunąć starej, niedokończonej kopii pliku %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Couldn't unlock the copy of %@: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odblokować kopii pliku %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Couldn't verify %@: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się sprawdzić pliku %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "creation date": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "data utworzenia"
+          }
+        }
+      }
+    },
+    "Current": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bieżący"
+          }
+        }
+      }
+    },
+    "Dates changed since the preview. Rescan before organizing.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daty zmieniły się od czasu podglądu. Przeskanuj ponownie przed porządkowaniem."
+          }
+        }
+      }
+    },
+    "Dates changed since the scan. Rescan before repairing.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daty zmieniły się od czasu skanowania. Przeskanuj ponownie przed naprawą."
+          }
+        }
+      }
+    },
+    "Dates don't match": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daty się nie zgadzają"
+          }
+        }
+      }
+    },
+    "Dates were repaired, but the Organize preview could not refresh: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daty naprawiono, ale nie udało się odświeżyć podglądu porządkowania: %@"
+          }
+        }
+      }
+    },
+    "Destination album name matches the source album.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa albumu docelowego jest taka sama jak albumu źródłowego."
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamknij"
+          }
+        }
+      }
+    },
+    "Dismisses the message": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamyka komunikat"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe"
+          }
+        }
+      }
+    },
+    "Drive folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder na dysku"
+          }
+        }
+      }
+    },
+    "Each original goes to the Trash only after its converted copy fully decodes and is complete.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy oryginał trafia do Kosza dopiero po tym, jak jego przekonwertowana kopia zostanie w pełni odczytana i będzie kompletna."
+          }
+        }
+      }
+    },
+    "Each original goes to the Trash only after its copy is checked. The Mac stays awake until the run ends.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał trafia do Kosza dopiero po sprawdzeniu jego kopii. Mac nie zaśnie do końca przenoszenia."
+          }
+        }
+      }
+    },
+    "Each original goes to the Trash only if it is identical to the copy already on %@. Different files stay where they are.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał trafia do Kosza tylko wtedy, gdy jest identyczny z kopią, która już jest na dysku %@. Pliki różniące się zostają na miejscu."
+          }
+        }
+      }
+    },
+    "Embedded creation dates were lost while writing metadata.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osadzone daty utworzenia zostały utracone podczas zapisu metadanych."
+          }
+        }
+      }
+    },
+    "Every album is switched off. Switch one on in Settings to organize it.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie albumy są wyłączone. Włącz album w Ustawieniach, aby go uporządkować."
+          }
+        }
+      }
+    },
+    "Every copy was checked and every original is in the Trash.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każda kopia została sprawdzona, a każdy oryginał jest w Koszu."
+          }
+        }
+      }
+    },
+    "Every file is in its year folder.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy plik jest w folderze właściwego roku."
+          }
+        }
+      }
+    },
+    "Every file moves exactly as shown in the preview.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy plik zostanie przeniesiony dokładnie tak, jak pokazano w podglądzie."
+          }
+        }
+      }
+    },
+    "Every item is exported and moved to “%@”.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy element został wyeksportowany i przeniesiony do albumu „%@”."
+          }
+        }
+      }
+    },
+    "Every original had an identical copy on the drive.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy oryginał miał identyczną kopię na dysku."
+          }
+        }
+      }
+    },
+    "Every original is kept.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy oryginał zostaje zachowany."
+          }
+        }
+      }
+    },
+    "Every scanned file is already in its year folder.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy przeskanowany plik jest już w folderze właściwego roku."
+          }
+        }
+      }
+    },
+    "Exclude all files in %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyklucz wszystkie pliki z: %@"
+          }
+        }
+      }
+    },
+    "Exclude all files in this folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyklucz wszystkie pliki z tego folderu"
+          }
+        }
+      }
+    },
+    "Excluded album suffix": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomijana końcówka nazwy albumu"
+          }
+        }
+      }
+    },
+    "Excluded, this file stays unchanged": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wykluczony, ten plik pozostanie bez zmian"
+          }
+        }
+      }
+    },
+    "EXIF Date Taken": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data wykonania w EXIF"
+          }
+        }
+      }
+    },
+    "EXIF Digitized": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data cyfryzacji w EXIF"
+          }
+        }
+      }
+    },
+    "Expand %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozwiń: %@"
+          }
+        }
+      }
+    },
+    "Expanded": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozwinięte"
+          }
+        }
+      }
+    },
+    "Export": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport"
+          }
+        }
+      }
+    },
+    "Export edited versions when available": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuj edytowane wersje, jeśli są dostępne"
+          }
+        }
+      }
+    },
+    "Export folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder eksportu"
+          }
+        }
+      }
+    },
+    "Export Here": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuj tutaj"
+          }
+        }
+      }
+    },
+    "Export iCloud Photos": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport ze Zdjęć iCloud"
+          }
+        }
+      }
+    },
+    "Export iCloud Photos works on your Photos library. You choose the export folder when you organize an album (⌘E).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport ze Zdjęć iCloud korzysta z Twojej biblioteki Zdjęć. Folder eksportu wybierasz podczas porządkowania albumu (⌘E)."
+          }
+        }
+      }
+    },
+    "Export produced no output file.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport nie utworzył pliku wynikowego."
+          }
+        }
+      }
+    },
+    "Export, move to the done album and remove from this one (⌘E)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuj, przenieś do albumu docelowego i usuń z tego albumu (⌘E)"
+          }
+        }
+      }
+    },
+    "Exported files stay on disk even when a move failed. Run Organize again for the remaining items.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyeksportowane pliki zostają na dysku, nawet jeśli przeniesienie się nie powiodło. Uruchom porządkowanie ponownie dla pozostałych elementów."
+          }
+        }
+      }
+    },
+    "extended attribute %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "atrybut rozszerzony %@"
+          }
+        }
+      }
+    },
+    "External Drive": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dysk zewnętrzny"
+          }
+        }
+      }
+    },
+    "Failed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niepowodzenia"
+          }
+        }
+      }
+    },
+    "Fewer columns, larger thumbnails (⌘+)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mniej kolumn, większe miniatury (⌘+)"
+          }
+        }
+      }
+    },
+    "File %lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "File %1$lld of %2$lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik %1$lld z %2$lld"
+          }
+        }
+      }
+    },
+    "Files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki"
+          }
+        }
+      }
+    },
+    "Files convert exactly as shown in the preview.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki zostaną przekonwertowane dokładnie tak, jak pokazano w podglądzie."
+          }
+        }
+      }
+    },
+    "Files keep their relative path: 2024/IMG_0001.jpg goes to the same place on the drive.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki zachowują ścieżkę względną: 2024/IMG_0001.jpg trafia w to samo miejsce na dysku."
+          }
+        }
+      }
+    },
+    "Files move to the same relative path on the drive. Originals go to the Trash only after the copy is verified.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki są przenoszone na dysk do tej samej ścieżki względnej. Oryginały trafiają do Kosza dopiero po sprawdzeniu kopii."
+          }
+        }
+      }
+    },
+    "Files were organized, but the refresh failed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki uporządkowano, ale odświeżenie się nie powiodło"
+          }
+        }
+      }
+    },
+    "Filesystem Created": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data utworzenia pliku"
+          }
+        }
+      }
+    },
+    "Filesystem Modified": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data modyfikacji pliku"
+          }
+        }
+      }
+    },
+    "Filter files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtruj pliki"
+          }
+        }
+      }
+    },
+    "Finder dates and the dates stored in each file change exactly as shown in the preview. This can’t be undone.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daty w Finderze i daty zapisane w każdym pliku zmienią się dokładnie tak, jak pokazano w podglądzie. Tego nie można cofnąć."
+          }
+        }
+      }
+    },
+    "Finder flags": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "flagi Findera"
+          }
+        }
+      }
+    },
+    "Finish this step first. Move starts with the button at the top of the review.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw zakończ ten krok. Przenoszenie zaczynasz przyciskiem u góry przeglądu."
+          }
+        }
+      }
+    },
+    "Fix %lld dates?": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fix %lld date?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fix %lld dates?"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Naprawić %lld daty?"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Naprawić %lld dat?"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Naprawić %lld datę?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Naprawić %lld dat?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Fix %lld Dates…": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fix %lld Date…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fix %lld Dates…"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Napraw %lld daty…"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Napraw %lld dat…"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Napraw %lld datę…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Napraw %lld dat…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Fix at once": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liczba plików na raz"
+          }
+        }
+      }
+    },
+    "Fix Dates": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Napraw daty"
+          }
+        }
+      }
+    },
+    "Fix dates, conversions and folders for the files that need organizing": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Popraw daty, konwersje i foldery plików, które wymagają uporządkowania"
+          }
+        }
+      }
+    },
+    "Fix the dates in this preview": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Napraw daty plików z tego podglądu"
+          }
+        }
+      }
+    },
+    "Folder for done albums": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder na gotowe albumy"
+          }
+        }
+      }
+    },
+    "Folders": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foldery"
+          }
+        }
+      }
+    },
+    "Folders and drives": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foldery i dyski"
+          }
+        }
+      }
+    },
+    "From": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z"
+          }
+        }
+      }
+    },
+    "Full access to your Photos library lets the app list albums, show thumbnails, export and move items between albums.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pełny dostęp do biblioteki Zdjęć pozwala aplikacji wyświetlać albumy i miniatury, eksportować elementy oraz przenosić je między albumami."
+          }
+        }
+      }
+    },
+    "Full Photos library access is required to browse albums and organize. Grant full access in System Settings → Privacy & Security → Photos.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do przeglądania albumów i porządkowania potrzebny jest pełny dostęp do biblioteki Zdjęć. Przyznaj pełny dostęp w Ustawieniach systemowych → Prywatność i ochrona → Zdjęcia."
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogólne"
+          }
+        }
+      }
+    },
+    "Go": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idź"
+          }
+        }
+      }
+    },
+    "Grant Access…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przyznaj dostęp…"
+          }
+        }
+      }
+    },
+    "Grant Photos Access": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przyznaj dostęp do Zdjęć"
+          }
+        }
+      }
+    },
+    "H.264 and AAC, widest compatibility": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "H.264 i AAC, największa zgodność"
+          }
+        }
+      }
+    },
+    "HEIC to JPEG": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HEIC na JPEG"
+          }
+        }
+      }
+    },
+    "HEVC and AAC, smaller files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HEVC i AAC, mniejsze pliki"
+          }
+        }
+      }
+    },
+    "Hide dates": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryj daty"
+          }
+        }
+      }
+    },
+    "Hide files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryj pliki"
+          }
+        }
+      }
+    },
+    "Hide the dates found in this file": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryj daty znalezione w tym pliku"
+          }
+        }
+      }
+    },
+    "Hide the files in this folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryj pliki w tym folderze"
+          }
+        }
+      }
+    },
+    "Home": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "How albums are listed and exported.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jak albumy są wyświetlane i eksportowane."
+          }
+        }
+      }
+    },
+    "Identical copies, the originals can go": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identyczne kopie, oryginały można przenieść do Kosza"
+          }
+        }
+      }
+    },
+    "If the export folder name already contains a year, everything goes directly into it.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeśli nazwa folderu eksportu zawiera już rok, wszystko trafia bezpośrednio do niego."
+          }
+        }
+      }
+    },
+    "Images are converted at maximum quality.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrazy są konwertowane w maksymalnej jakości."
+          }
+        }
+      }
+    },
+    "Include %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uwzględnij: %@"
+          }
+        }
+      }
+    },
+    "Include all files in %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uwzględnij wszystkie pliki z: %@"
+          }
+        }
+      }
+    },
+    "Include all files in this folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uwzględnij wszystkie pliki z tego folderu"
+          }
+        }
+      }
+    },
+    "Include Live Photo videos and RAW originals": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dołączaj filmy Live Photo i oryginały RAW"
+          }
+        }
+      }
+    },
+    "Invalid export path": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieprawidłowa ścieżka eksportu"
+          }
+        }
+      }
+    },
+    "It is scanned with all its subfolders. Every change is previewed before anything moves.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder jest skanowany razem ze wszystkimi podfolderami. Każda zmiana jest pokazywana w podglądzie, zanim cokolwiek zostanie przeniesione."
+          }
+        }
+      }
+    },
+    "Items organized": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uporządkowane elementy"
+          }
+        }
+      }
+    },
+    "Its Live Photo pair “%@” needs organizing": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiązany plik Live Photo „%@” wymaga uporządkowania"
+          }
+        }
+      }
+    },
+    "Keep original files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zachowaj oryginalne pliki"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Język"
+          }
+        }
+      }
+    },
+    "Larger Thumbnails": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Większe miniatury"
+          }
+        }
+      }
+    },
+    "Last checked %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnie sprawdzenie: %@"
+          }
+        }
+      }
+    },
+    "legacy video to %@ with %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "legacy video to %1$@ with %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "starszy film do %1$@ z kodekiem %2$@"
+          }
+        }
+      }
+    },
+    "less than a minute left": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zostało poniżej minuty"
+          }
+        }
+      }
+    },
+    "Limited access": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ograniczony dostęp"
+          }
+        }
+      }
+    },
+    "Loading albums…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wczytywanie albumów…"
+          }
+        }
+      }
+    },
+    "Loading media…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wczytywanie multimediów…"
+          }
+        }
+      }
+    },
+    "Local Media": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki lokalne"
+          }
+        }
+      }
+    },
+    "macOS can read but not re-encode this video. Convert it with HandBrake or ffmpeg.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS może odczytać ten film, ale nie może go ponownie zakodować. Przekonwertuj go w HandBrake lub ffmpeg."
+          }
+        }
+      }
+    },
+    "macOS cannot decode this video's codec%@. Convert it with HandBrake or ffmpeg.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS nie obsługuje kodeka tego filmu%@. Przekonwertuj go w HandBrake lub ffmpeg."
+          }
+        }
+      }
+    },
+    "macOS cannot read this video (unsupported container or codec). Convert it with HandBrake or ffmpeg.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS nie potrafi odczytać tego filmu (nieobsługiwany kontener lub kodek). Przekonwertuj go w HandBrake lub ffmpeg."
+          }
+        }
+      }
+    },
+    "Media Container Created": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data utworzenia w metadanych filmu"
+          }
+        }
+      }
+    },
+    "missing": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "brak"
+          }
+        }
+      }
+    },
+    "modification date": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "data modyfikacji"
+          }
+        }
+      }
+    },
+    "More columns, smaller thumbnails (⌘−)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Więcej kolumn, mniejsze miniatury (⌘−)"
+          }
+        }
+      }
+    },
+    "Move": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś"
+          }
+        }
+      }
+    },
+    "Move %lld files to %@?": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Move %lld file to %@?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Move %lld files to %@?"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przenieść %lld pliki na %@?"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przenieść %lld plików na %@?"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przenieść %lld plik na %@?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przenieść %lld plików na %@?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Move %lld Files to %@…": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Move %lld File to %@…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Move %lld Files to %@…"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przenieś %lld pliki na %@…"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przenieś %lld plików na %@…"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przenieś %lld plik na %@…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przenieś %lld plików na %@…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Move %lld originals to the Trash?": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Move %lld original to the Trash?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Move %lld originals to the Trash?"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przenieść %lld oryginały do Kosza?"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przenieść %lld oryginałów do Kosza?"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przenieść %lld oryginał do Kosza?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przenieść %lld oryginałów do Kosza?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Move every file as shown in this preview": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś każdy plik tak, jak pokazano w tym podglądzie"
+          }
+        }
+      }
+    },
+    "Move step": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenoszenie"
+          }
+        }
+      }
+    },
+    "Move the originals whose identical copies are already on %@ to the Trash": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś do Kosza oryginały, których identyczne kopie są już na dysku %@"
+          }
+        }
+      }
+    },
+    "Move the ready files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś gotowe pliki"
+          }
+        }
+      }
+    },
+    "Move the ticked originals to the Trash and give their copies the original names": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś zaznaczone oryginały do Kosza i nadaj ich kopiom pierwotne nazwy"
+          }
+        }
+      }
+    },
+    "Move these files to the archive drive": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś te pliki na dysk archiwum"
+          }
+        }
+      }
+    },
+    "Move to External Drive": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenoszenie na dysk zewnętrzny"
+          }
+        }
+      }
+    },
+    "Move to Trash": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś do Kosza"
+          }
+        }
+      }
+    },
+    "Moved": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przeniesione"
+          }
+        }
+      }
+    },
+    "Moved %lld of %lld originals already on %@ to the Trash": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Moved %1$lld of %2$lld originals already on %3$@ to the Trash"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginały przeniesione do Kosza: %1$lld z %2$lld (kopie są już na dysku %3$@)"
+          }
+        }
+      }
+    },
+    "Moved %lld of %lld originals to the Trash": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Moved %1$lld of %2$lld originals to the Trash"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginały przeniesione do Kosza: %1$lld z %2$lld"
+          }
+        }
+      }
+    },
+    "Moved %lld of %lld to %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Moved %1$lld of %2$lld to %3$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przeniesiono %1$lld z %2$lld na %3$@"
+          }
+        }
+      }
+    },
+    "Moves remaining in the new preview": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozostałe przeniesienia w nowym podglądzie"
+          }
+        }
+      }
+    },
+    "Moves to %@, %@ from %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Moves to %1$@, %2$@ from %3$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trafi do %1$@, data: %2$@ (źródło: %3$@)"
+          }
+        }
+      }
+    },
+    "Moves to %@, renamed because the name is taken": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trafi do %@ (nazwa zmieniona, bo była zajęta)"
+          }
+        }
+      }
+    },
+    "Moves to album": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album docelowy"
+          }
+        }
+      }
+    },
+    "Moving files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenoszenie plików"
+          }
+        }
+      }
+    },
+    "Moving files to %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenoszenie plików na dysk %@"
+          }
+        }
+      }
+    },
+    "Moving originals already on %@ to the Trash": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenoszenie do Kosza oryginałów, które są już na dysku %@"
+          }
+        }
+      }
+    },
+    "MP4, widest compatibility": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MP4, największa zgodność"
+          }
+        }
+      }
+    },
+    "Need organizing": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do uporządkowania"
+          }
+        }
+      }
+    },
+    "Needed only for Export iCloud Photos": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potrzebna tylko do eksportu ze Zdjęć iCloud"
+          }
+        }
+      }
+    },
+    "Needs attention": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymaga uwagi"
+          }
+        }
+      }
+    },
+    "New done albums are created in this Photos folder. Leave it blank for the top level.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowe gotowe albumy są tworzone w tym folderze w Zdjęciach. Zostaw puste, aby tworzyć je na najwyższym poziomie."
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Co dalej"
+          }
+        }
+      }
+    },
+    "Next Album": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Następny album"
+          }
+        }
+      }
+    },
+    "No albums left without the “%@” suffix. Your library is caught up.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma albumów bez końcówki nazwy „%@”. Twoja biblioteka jest uporządkowana."
+          }
+        }
+      }
+    },
+    "No albums shown": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak widocznych albumów"
+          }
+        }
+      }
+    },
+    "No albums without the suffix": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak albumów bez tej końcówki nazwy"
+          }
+        }
+      }
+    },
+    "No exportable resource found": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znaleziono zasobu do wyeksportowania"
+          }
+        }
+      }
+    },
+    "No files match “%@”.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Żaden plik nie pasuje do „%@”."
+          }
+        }
+      }
+    },
+    "No incorrect dates found.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znaleziono błędnych dat."
+          }
+        }
+      }
+    },
+    "No media": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak multimediów"
+          }
+        }
+      }
+    },
+    "No media needs conversion.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Żadne pliki nie wymagają konwersji."
+          }
+        }
+      }
+    },
+    "No usable date": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak prawidłowej daty"
+          }
+        }
+      }
+    },
+    "Not allowed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak zezwolenia"
+          }
+        }
+      }
+    },
+    "Not asked yet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze nie zapytano"
+          }
+        }
+      }
+    },
+    "Not attempted": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie podjęto próby"
+          }
+        }
+      }
+    },
+    "Not checked yet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze nie sprawdzano"
+          }
+        }
+      }
+    },
+    "Not chosen": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie wybrano"
+          }
+        }
+      }
+    },
+    "Not connected": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niepodłączony"
+          }
+        }
+      }
+    },
+    "Not downloaded from iCloud": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie pobrano z iCloud"
+          }
+        }
+      }
+    },
+    "Not enough space on %@: %@ to move, %@ free.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Not enough space on %1$@: %2$@ to move, %3$@ free."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Za mało miejsca na dysku %1$@: do przeniesienia %2$@, wolne %3$@."
+          }
+        }
+      }
+    },
+    "Not found": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znaleziono"
+          }
+        }
+      }
+    },
+    "Not inside a year folder (choose a folder above the year folders)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik nie jest w folderze roku (wybierz folder nad folderami lat)"
+          }
+        }
+      }
+    },
+    "Not media, left in place": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To nie multimedia, zostają na miejscu"
+          }
+        }
+      }
+    },
+    "Not part of this run": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poza tym przenoszeniem"
+          }
+        }
+      }
+    },
+    "Not started": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie rozpoczęto"
+          }
+        }
+      }
+    },
+    "Nothing changed. Scan again to see the previews.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic się nie zmieniło. Zeskanuj ponownie, aby zobaczyć podglądy."
+          }
+        }
+      }
+    },
+    "Nothing changes during the check.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podczas sprawdzania nic się nie zmienia."
+          }
+        }
+      }
+    },
+    "Nothing changes during the scan.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podczas skanowania nic się nie zmienia."
+          }
+        }
+      }
+    },
+    "Nothing changes until you confirm.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic się nie zmieni, dopóki nie potwierdzisz."
+          }
+        }
+      }
+    },
+    "Nothing has changed. Check again to see what can move.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic się nie zmieniło. Sprawdź ponownie, aby zobaczyć, co można przenieść."
+          }
+        }
+      }
+    },
+    "Nothing is converted until you confirm.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic nie zostanie przekonwertowane, dopóki nie potwierdzisz."
+          }
+        }
+      }
+    },
+    "Nothing is ready to move.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic nie jest gotowe do przeniesienia."
+          }
+        }
+      }
+    },
+    "Nothing left to organize. Your library is caught up.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma już nic do uporządkowania. Biblioteka jest na bieżąco."
+          }
+        }
+      }
+    },
+    "Nothing organized": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic nie uporządkowano"
+          }
+        }
+      }
+    },
+    "Nothing to move": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma nic do przeniesienia"
+          }
+        }
+      }
+    },
+    "Nothing to organize": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma nic do uporządkowania"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Once a day. Nothing about you or your Mac is sent.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raz dziennie. Nie są wysyłane żadne informacje o Tobie ani o Macu."
+          }
+        }
+      }
+    },
+    "One file needs attention. Its original stays where it was.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden plik wymaga uwagi. Jego oryginał pozostaje na miejscu."
+          }
+        }
+      }
+    },
+    "Only matching files are scanned. Dates are set to the oldest valid date found in each file.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanowane są tylko pasujące pliki. Daty są ustawiane na najstarszą prawidłową datę znalezioną w pliku."
+          }
+        }
+      }
+    },
+    "Only their file-system date disagrees": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie zgadza się tylko ich data w systemie plików"
+          }
+        }
+      }
+    },
+    "Open in Local Media": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz w Porządkowaniu plików"
+          }
+        }
+      }
+    },
+    "Open Media Folder…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz folder z multimediami…"
+          }
+        }
+      }
+    },
+    "Open System Settings": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz Ustawienia systemowe"
+          }
+        }
+      }
+    },
+    "Open System Settings…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz Ustawienia systemowe…"
+          }
+        }
+      }
+    },
+    "Opens Move to External Drive": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwiera tryb „Przenoszenie na dysk zewnętrzny”"
+          }
+        }
+      }
+    },
+    "Organization": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkowanie"
+          }
+        }
+      }
+    },
+    "Organization cancelled. Files moved before cancellation remain organized.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkowanie anulowano. Pliki przeniesione przed anulowaniem zostają uporządkowane."
+          }
+        }
+      }
+    },
+    "Organize": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkuj"
+          }
+        }
+      }
+    },
+    "Organize %lld files?": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Organize %lld file?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Organize %lld files?"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uporządkować %lld pliki?"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uporządkować %lld plików?"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uporządkować %lld plik?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uporządkować %lld plików?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Organize %lld Files…": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Organize %lld File…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Organize %lld Files…"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uporządkuj %lld pliki…"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uporządkuj %lld plików…"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uporządkuj %lld plik…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uporządkuj %lld plików…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Organize Album": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkowanie albumu"
+          }
+        }
+      }
+    },
+    "Organize Album…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uporządkuj album…"
+          }
+        }
+      }
+    },
+    "Organize files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkowanie"
+          }
+        }
+      }
+    },
+    "Organize into year folders": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkuj w folderach lat"
+          }
+        }
+      }
+    },
+    "Organize is stopping after the item it is exporting. Wait a moment.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkowanie zatrzyma się po bieżącym elemencie. Poczekaj chwilę."
+          }
+        }
+      }
+    },
+    "Organize Local Media": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkowanie plików"
+          }
+        }
+      }
+    },
+    "Organized": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uporządkowane"
+          }
+        }
+      }
+    },
+    "Organized %@ of %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Organized %1$@ of %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uporządkowano %1$@ z %2$@"
+          }
+        }
+      }
+    },
+    "Organizing “%@” is in progress. Use Cancel in the progress window, or wait until it finishes.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trwa porządkowanie albumu „%@”. Użyj przycisku Anuluj w oknie postępu albo poczekaj na zakończenie."
+          }
+        }
+      }
+    },
+    "Organizing %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkowanie albumu: %@"
+          }
+        }
+      }
+    },
+    "Organizing album": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkowanie albumu"
+          }
+        }
+      }
+    },
+    "Organizing files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkowanie plików"
+          }
+        }
+      }
+    },
+    "Organizing the album is in progress. Use Cancel in the progress window, or wait until it finishes.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trwa porządkowanie albumu. Użyj przycisku Anuluj w oknie postępu albo poczekaj na zakończenie."
+          }
+        }
+      }
+    },
+    "Original Aspect Ratio": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginalne proporcje"
+          }
+        }
+      }
+    },
+    "Original goes to the Trash after verification": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał trafi do Kosza po sprawdzeniu"
+          }
+        }
+      }
+    },
+    "Original is kept": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał zostanie zachowany"
+          }
+        }
+      }
+    },
+    "Original no longer exists": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał już nie istnieje"
+          }
+        }
+      }
+    },
+    "Original trashed; copy kept as %@ because %@ exists": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał w Koszu, kopia zostaje pod nazwą %1$@, bo plik %2$@ już istnieje"
+          }
+        }
+      }
+    },
+    "Original trashed; copy kept as %@ because renaming it to %@ failed: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał w Koszu, kopia zostaje pod nazwą %1$@, bo zmiana nazwy na %2$@ się nie powiodła: %3$@"
+          }
+        }
+      }
+    },
+    "Originals go to the Trash after each file is verified.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginały trafiają do Kosza po sprawdzeniu każdego pliku."
+          }
+        }
+      }
+    },
+    "Originals were replaced, but previews could not refresh: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginały zastąpiono, ale nie udało się odświeżyć podglądów: %@"
+          }
+        }
+      }
+    },
+    "Part of this Live Photo is already on the drive": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Część tego zdjęcia Live Photo jest już na dysku"
+          }
+        }
+      }
+    },
+    "Photo": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdjęcie"
+          }
+        }
+      }
+    },
+    "Photo is no longer available in the library": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdjęcie nie jest już dostępne w bibliotece"
+          }
+        }
+      }
+    },
+    "Photos": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdjęcia"
+          }
+        }
+      }
+    },
+    "Photos access": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostęp do Zdjęć"
+          }
+        }
+      }
+    },
+    "Photos access required": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymagany dostęp do Zdjęć"
+          }
+        }
+      }
+    },
+    "Photos could not update albums.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacja Zdjęcia nie mogła zaktualizować albumów."
+          }
+        }
+      }
+    },
+    "Photos go into a folder for the year they were taken. When off, everything exports flat.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdjęcia trafiają do folderu roku, w którym zostały zrobione. Gdy wyłączone, wszystko jest eksportowane do jednego folderu."
+          }
+        }
+      }
+    },
+    "Photos library": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biblioteka Zdjęć"
+          }
+        }
+      }
+    },
+    "Photos library access was denied. Grant access in System Settings → Privacy & Security → Photos.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odmówiono dostępu do biblioteki Zdjęć. Przyznaj dostęp w Ustawieniach systemowych → Prywatność i ochrona → Zdjęcia."
+          }
+        }
+      }
+    },
+    "Preview": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podgląd"
+          }
+        }
+      }
+    },
+    "Previous Album": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poprzedni album"
+          }
+        }
+      }
+    },
+    "Problems": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problemy"
+          }
+        }
+      }
+    },
+    "Quick Look": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szybki podgląd"
+          }
+        }
+      }
+    },
+    "Quick Look Failed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szybki podgląd nie powiódł się"
+          }
+        }
+      }
+    },
+    "Ready": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe"
+          }
+        }
+      }
+    },
+    "Ready to move": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe do przeniesienia"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odśwież"
+          }
+        }
+      }
+    },
+    "Refresh Albums": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odśwież albumy"
+          }
+        }
+      }
+    },
+    "Refreshing preview…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odświeżanie podglądu…"
+          }
+        }
+      }
+    },
+    "Refreshing previews…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odświeżanie podglądów…"
+          }
+        }
+      }
+    },
+    "Reload albums from Photos (⌘R)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wczytaj albumy ze Zdjęć ponownie (⌘R)"
+          }
+        }
+      }
+    },
+    "Remove %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń: %@"
+          }
+        }
+      }
+    },
+    "Remove the files that are already fixed from the list": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń z listy pliki, które są już naprawione"
+          }
+        }
+      }
+    },
+    "Repair cancelled. Files completed before cancellation remain repaired.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naprawę anulowano. Pliki naprawione wcześniej zachowują nowe daty."
+          }
+        }
+      }
+    },
+    "Repair dates": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naprawa dat"
+          }
+        }
+      }
+    },
+    "Repairing dates": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naprawa dat"
+          }
+        }
+      }
+    },
+    "Replace": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastąp"
+          }
+        }
+      }
+    },
+    "Replace %lld originals?": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Replace %lld original?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Replace %lld originals?"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zastąpić %lld oryginały?"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zastąpić %lld oryginałów?"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zastąpić %lld oryginał?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zastąpić %lld oryginałów?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Replace %lld Originals…": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Replace %lld Original…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Replace %lld Originals…"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zastąp %lld oryginały…"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zastąp %lld oryginałów…"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zastąp %lld oryginał…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zastąp %lld oryginałów…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Replacement cancelled. Originals replaced before cancellation stay in the Trash. Rescan the folder to refresh the previews.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastępowanie anulowano. Oryginały zastąpione przed anulowaniem zostają w Koszu. Przeskanuj folder ponownie, aby odświeżyć podglądy."
+          }
+        }
+      }
+    },
+    "Replacing originals": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastępowanie oryginałów"
+          }
+        }
+      }
+    },
+    "Rescan": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanuj ponownie"
+          }
+        }
+      }
+    },
+    "Rescan Folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanuj folder ponownie"
+          }
+        }
+      }
+    },
+    "Restart Now": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uruchom ponownie teraz"
+          }
+        }
+      }
+    },
+    "Restore Defaults": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przywróć domyślne"
+          }
+        }
+      }
+    },
+    "Retry": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spróbuj ponownie"
+          }
+        }
+      }
+    },
+    "Reveal": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż"
+          }
+        }
+      }
+    },
+    "Reveal %@ in Finder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż %@ w Finderze"
+          }
+        }
+      }
+    },
+    "Reveal in Finder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż w Finderze"
+          }
+        }
+      }
+    },
+    "Reveal the log of every file in Finder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż w Finderze dziennik każdego pliku"
+          }
+        }
+      }
+    },
+    "Review": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przegląd"
+          }
+        }
+      }
+    },
+    "Review iCloud Photos albums and export them to a folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przeglądaj albumy Zdjęć iCloud i eksportuj je do folderu"
+          }
+        }
+      }
+    },
+    "Review…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejrzyj…"
+          }
+        }
+      }
+    },
+    "Run progress": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Postęp operacji"
+          }
+        }
+      }
+    },
+    "Saved next to the photo with the same name, e.g. IMG_0001.HEIC and IMG_0001.MOV.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisywane obok zdjęcia pod tą samą nazwą, np. IMG_0001.HEIC i IMG_0001.MOV."
+          }
+        }
+      }
+    },
+    "Scan": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanuj"
+          }
+        }
+      }
+    },
+    "Scan cancelled. Rescan the folder to refresh the previews.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanowanie anulowano. Przeskanuj folder ponownie, aby odświeżyć podglądy."
+          }
+        }
+      }
+    },
+    "Scan the folder again": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeskanuj folder ponownie"
+          }
+        }
+      }
+    },
+    "Scan the folder again (⌘R)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeskanuj folder ponownie (⌘R)"
+          }
+        }
+      }
+    },
+    "Scan the folder first (⌘R).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw przeskanuj folder (⌘R)."
+          }
+        }
+      }
+    },
+    "Scanning": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanowanie folderu"
+          }
+        }
+      }
+    },
+    "Scanning media": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanowanie plików"
+          }
+        }
+      }
+    },
+    "Select a photo first.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw zaznacz zdjęcie."
+          }
+        }
+      }
+    },
+    "Select an album": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz album"
+          }
+        }
+      }
+    },
+    "Select an album first.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw zaznacz album."
+          }
+        }
+      }
+    },
+    "Set an album suffix in Settings → Photos first; it names the album organized items move to.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw ustaw końcówkę nazwy albumu w Ustawieniach → Zdjęcia. Jest częścią nazwy albumu, do którego trafiają uporządkowane elementy."
+          }
+        }
+      }
+    },
+    "Set an album suffix in Settings → Photos first.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw ustaw końcówkę nazwy albumu w Ustawieniach → Zdjęcia."
+          }
+        }
+      }
+    },
+    "Show all %lld files": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Show all %lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Show all %lld files"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pokaż wszystkie %lld pliki"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pokaż wszystkie %lld plików"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pokaż %lld plik"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pokaż wszystkie %lld plików"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Show dates": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż daty"
+          }
+        }
+      }
+    },
+    "Show every date found in this file": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż wszystkie daty znalezione w tym pliku"
+          }
+        }
+      }
+    },
+    "Show every file again": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż ponownie wszystkie pliki"
+          }
+        }
+      }
+    },
+    "Show files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż pliki"
+          }
+        }
+      }
+    },
+    "Show Log": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż dziennik"
+          }
+        }
+      }
+    },
+    "Show the files in this folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż pliki w tym folderze"
+          }
+        }
+      }
+    },
+    "size": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rozmiar"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomiń"
+          }
+        }
+      }
+    },
+    "Skipped": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pominięte"
+          }
+        }
+      }
+    },
+    "Smaller Thumbnails": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mniejsze miniatury"
+          }
+        }
+      }
+    },
+    "Source folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder źródłowy"
+          }
+        }
+      }
+    },
+    "Square Thumbnails": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kwadratowe miniatury"
+          }
+        }
+      }
+    },
+    "Status": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stan"
+          }
+        }
+      }
+    },
+    "Stays in %@, %@ from %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stays in %1$@, %2$@ from %3$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zostaje w folderze %1$@ (data %2$@, źródło: %3$@)"
+          }
+        }
+      }
+    },
+    "Step %lld, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Step %1$lld, %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krok %1$lld, %2$@"
+          }
+        }
+      }
+    },
+    "Steps": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kroki"
+          }
+        }
+      }
+    },
+    "Stop after the current file": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatrzymaj po bieżącym pliku"
+          }
+        }
+      }
+    },
+    "Stop checking. Nothing has changed.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatrzymaj sprawdzanie. Nic się nie zmieniło."
+          }
+        }
+      }
+    },
+    "Stop now. The file being copied is rolled back; files already moved stay moved.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatrzymaj teraz. Kopiowany plik zostanie wycofany, a pliki już przeniesione zostaną na dysku."
+          }
+        }
+      }
+    },
+    "stopped": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zatrzymano"
+          }
+        }
+      }
+    },
+    "Summary": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podsumowanie"
+          }
+        }
+      }
+    },
+    "Supported files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obsługiwane pliki"
+          }
+        }
+      }
+    },
+    "System": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemowy"
+          }
+        }
+      }
+    },
+    "System (%@)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemowy (%@)"
+          }
+        }
+      }
+    },
+    "Temporary file left by an interrupted metadata update. It is safe to delete.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik tymczasowy pozostały po przerwanej aktualizacji metadanych. Można go bezpiecznie usunąć."
+          }
+        }
+      }
+    },
+    "The album is still loading.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album jest jeszcze wczytywany."
+          }
+        }
+      }
+    },
+    "The check did not finish": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzanie nie zostało ukończone"
+          }
+        }
+      }
+    },
+    "The converted copy couldn't be decoded": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zdekodować przekonwertowanej kopii"
+          }
+        }
+      }
+    },
+    "The converted copy is %@×%@ pixels, the original is %@×%@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekonwertowana kopia ma wymiary %1$@×%2$@ px, a oryginał %3$@×%4$@"
+          }
+        }
+      }
+    },
+    "The converted copy is incomplete": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekonwertowana kopia jest niekompletna"
+          }
+        }
+      }
+    },
+    "The converted copy is the original file": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekonwertowana kopia to ten sam plik co oryginał"
+          }
+        }
+      }
+    },
+    "The converted copy isn't playable": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekonwertowanej kopii nie da się odtworzyć"
+          }
+        }
+      }
+    },
+    "The converted copy's duration doesn't match the original's": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czas trwania przekonwertowanej kopii nie zgadza się z oryginałem"
+          }
+        }
+      }
+    },
+    "The converted copy's video doesn't decode": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obraz przekonwertowanej kopii nie daje się zdekodować"
+          }
+        }
+      }
+    },
+    "The converted copy's video doesn't decode to the end": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obraz przekonwertowanej kopii nie daje się zdekodować do końca"
+          }
+        }
+      }
+    },
+    "The converted file could not be verified.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się sprawdzić przekonwertowanego pliku."
+          }
+        }
+      }
+    },
+    "The directory could not be enumerated.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odczytać zawartości folderu."
+          }
+        }
+      }
+    },
+    "the drive": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dysk"
+          }
+        }
+      }
+    },
+    "The filesystem creation date could not be verified after writing.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zweryfikować daty utworzenia pliku po zapisie."
+          }
+        }
+      }
+    },
+    "The filesystem creation date did not match the target after writing.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data utworzenia pliku nie zgadza się z docelową po zapisie."
+          }
+        }
+      }
+    },
+    "The filesystem modification date could not be verified after writing.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zweryfikować daty modyfikacji pliku po zapisie."
+          }
+        }
+      }
+    },
+    "The filesystem modification date did not match the target after writing.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data modyfikacji pliku nie zgadza się z docelową po zapisie."
+          }
+        }
+      }
+    },
+    "The HEIC image could not be decoded.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zdekodować obrazu HEIC."
+          }
+        }
+      }
+    },
+    "The image metadata could not be read.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odczytać metadanych obrazu."
+          }
+        }
+      }
+    },
+    "The image metadata could not be updated without re-encoding (%@).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zaktualizować metadanych obrazu bez ponownego kodowania (%@)."
+          }
+        }
+      }
+    },
+    "The JPEG image could not be written.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zapisać obrazu JPEG."
+          }
+        }
+      }
+    },
+    "The language change applies after restart.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmiana języka zadziała po ponownym uruchomieniu."
+          }
+        }
+      }
+    },
+    "The modification date could not be read safely.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się bezpiecznie odczytać daty modyfikacji."
+          }
+        }
+      }
+    },
+    "The original couldn't be moved to the Trash: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się przenieść oryginału do Kosza: %@"
+          }
+        }
+      }
+    },
+    "The originals go to the Trash. Each copy is checked again first, and copies take the original’s name.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginały trafiają do Kosza. Każda kopia jest wcześniej sprawdzana ponownie, a kopie przejmują nazwę oryginału."
+          }
+        }
+      }
+    },
+    "The previewed destination now exists. Rescan first.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miejsce docelowe z podglądu już istnieje. Najpierw przeskanuj ponownie."
+          }
+        }
+      }
+    },
+    "The previewed destination now exists. Rescan to generate a new collision-safe name.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miejsce docelowe z podglądu już istnieje. Przeskanuj ponownie, aby wygenerować nową, niekolidującą nazwę."
+          }
+        }
+      }
+    },
+    "The rewrapped video could not be written.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zapisać przepakowanego filmu."
+          }
+        }
+      }
+    },
+    "The run couldn't start. Press Check Again (⌘R) and try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się rozpocząć przenoszenia. Kliknij „Sprawdź ponownie” (⌘R) i spróbuj jeszcze raz."
+          }
+        }
+      }
+    },
+    "The run was cancelled.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operację anulowano."
+          }
+        }
+      }
+    },
+    "The scan did not finish": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanowanie się nie zakończyło"
+          }
+        }
+      }
+    },
+    "The selected video output is unsupported for this file.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybrany format wyjściowy filmu nie jest obsługiwany dla tego pliku."
+          }
+        }
+      }
+    },
+    "The source file no longer exists. Rescan before organizing.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik źródłowy już nie istnieje. Przeskanuj ponownie przed porządkowaniem."
+          }
+        }
+      }
+    },
+    "The source folder could not be checked": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się sprawdzić folderu źródłowego"
+          }
+        }
+      }
+    },
+    "The summary appears after the files are organized.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podsumowanie pojawi się po uporządkowaniu plików."
+          }
+        }
+      }
+    },
+    "The synchronized image metadata could not be saved.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zapisać zsynchronizowanych metadanych obrazu."
+          }
+        }
+      }
+    },
+    "The two folders used by Move to External Drive.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dwa foldery używane w trybie „Przenoszenie na dysk zewnętrzny”."
+          }
+        }
+      }
+    },
+    "The video streams could not be copied.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się skopiować ścieżek filmu."
+          }
+        }
+      }
+    },
+    "There are no albums to show.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma albumów do wyświetlenia."
+          }
+        }
+      }
+    },
+    "There are no files in the source folder.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W folderze źródłowym nie ma plików."
+          }
+        }
+      }
+    },
+    "There are no steps here.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutaj nie ma kroków."
+          }
+        }
+      }
+    },
+    "There is no album %lld in the list.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na liście nie ma albumu %lld."
+          }
+        }
+      }
+    },
+    "There is no export folder yet. You choose it when you organize an album (⌘E).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma jeszcze folderu eksportu. Wybierasz go podczas porządkowania albumu (⌘E)."
+          }
+        }
+      }
+    },
+    "This album has no photos or videos.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten album nie zawiera zdjęć ani filmów."
+          }
+        }
+      }
+    },
+    "This album is hidden. Switch it on in Settings → Photos.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten album jest ukryty. Włącz go w Ustawieniach → Zdjęcia."
+          }
+        }
+      }
+    },
+    "This command": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To polecenie"
+          }
+        }
+      }
+    },
+    "This copy was built from source, so it does not update itself.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta kopia została zbudowana ze źródeł, więc nie aktualizuje się sama."
+          }
+        }
+      }
+    },
+    "This is the first album.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To jest pierwszy album."
+          }
+        }
+      }
+    },
+    "This is the first step. Press ⇧⌘H to leave. The scan results will be discarded.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To pierwszy krok. Naciśnij ⇧⌘H, aby wyjść. Wyniki skanowania zostaną odrzucone."
+          }
+        }
+      }
+    },
+    "This is the last album.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To jest ostatni album."
+          }
+        }
+      }
+    },
+    "This video cannot be converted by AVFoundation.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AVFoundation nie może przekonwertować tego filmu."
+          }
+        }
+      }
+    },
+    "Thumbnail display": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyświetlanie miniatur"
+          }
+        }
+      }
+    },
+    "Thumbnail size": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozmiar miniatur"
+          }
+        }
+      }
+    },
+    "Thumbnails are already at their largest.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miniatury mają już największy rozmiar."
+          }
+        }
+      }
+    },
+    "Thumbnails are already at their smallest.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miniatury mają już najmniejszy rozmiar."
+          }
+        }
+      }
+    },
+    "TIFF Date/Time": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data i godzina w TIFF"
+          }
+        }
+      }
+    },
+    "To": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do"
+          }
+        }
+      }
+    },
+    "Toggle Sidebar": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przełącz pasek boczny"
+          }
+        }
+      }
+    },
+    "Toggle square cropped or full aspect ratio thumbnails (⌘T)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przełącz między kwadratowymi miniaturami a miniaturami w pełnych proporcjach (⌘T)"
+          }
+        }
+      }
+    },
+    "Toggle Thumbnail Display": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przełącz wyświetlanie miniatur"
+          }
+        }
+      }
+    },
+    "Trash Originals…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś oryginały do Kosza…"
+          }
+        }
+      }
+    },
+    "Type an extension, then press Return or type a comma.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisz rozszerzenie, a następnie naciśnij Return lub wpisz przecinek."
+          }
+        }
+      }
+    },
+    "Unknown size": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieznany rozmiar"
+          }
+        }
+      }
+    },
+    "unsupported format": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nieobsługiwany format"
+          }
+        }
+      }
+    },
+    "Untick to leave this file unchanged": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odznacz, aby zostawić ten plik bez zmian"
+          }
+        }
+      }
+    },
+    "Update…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizuj…"
+          }
+        }
+      }
+    },
+    "Updates": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizacje"
+          }
+        }
+      }
+    },
+    "Updates and language.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizacje i język."
+          }
+        }
+      }
+    },
+    "Version %@ is available": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostępna jest wersja %@"
+          }
+        }
+      }
+    },
+    "Video": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wideo"
+          }
+        }
+      }
+    },
+    "Video codec": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodek wideo"
+          }
+        }
+      }
+    },
+    "video container": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "metadane filmu"
+          }
+        }
+      }
+    },
+    "video container to %@, no quality loss": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "przepakowanie filmu do %@, bez utraty jakości"
+          }
+        }
+      }
+    },
+    "Video folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder filmów"
+          }
+        }
+      }
+    },
+    "Video format": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format wideo"
+          }
+        }
+      }
+    },
+    "Videos are re-encoded at the highest available quality.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filmy są kodowane ponownie w najwyższej dostępnej jakości."
+          }
+        }
+      }
+    },
+    "Videos go into this folder in each year folder. Folders that already exist keep their names.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filmy trafiają do tego folderu w każdym folderze roku. Istniejące foldery zachowują swoje nazwy."
+          }
+        }
+      }
+    },
+    "Welcome to %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Witaj w aplikacji %@"
+          }
+        }
+      }
+    },
+    "What is scanned, where videos go and how files are converted.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Co jest skanowane, gdzie trafiają filmy i jak pliki są konwertowane."
+          }
+        }
+      }
+    },
+    "When off, originals go to the Trash after verification": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy wyłączone, oryginały trafiają do Kosza po sprawdzeniu"
+          }
+        }
+      }
+    },
+    "When off, the unmodified original is exported even if the photo was edited.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy wyłączone, eksportowany jest niezmieniony oryginał, nawet jeśli zdjęcie edytowano."
+          }
+        }
+      }
+    },
+    "Work in smaller chunks if you want to check the result as you go": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pracuj mniejszymi partiami, jeśli chcesz sprawdzać wynik na bieżąco"
+          }
+        }
+      }
+    },
+    "Wrong dates, conversions or folders": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Błędne daty, konwersje lub foldery"
+          }
+        }
+      }
+    },
+    "Wrong folder (→ %@)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powinien być w folderze: %@"
+          }
+        }
+      }
+    },
+    "You are already on the home screen.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jesteś już na ekranie startowym."
+          }
+        }
+      }
+    },
+    "You can cancel at any time. Files already converted are kept.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Możesz anulować w każdej chwili. Pliki już przekonwertowane zostają zachowane."
+          }
+        }
+      }
+    },
+    "You can cancel at any time. Files already fixed keep their new dates.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Możesz anulować w każdej chwili. Pliki z naprawionymi datami zachowują nowe daty."
+          }
+        }
+      }
+    },
+    "You can cancel at any time. Files already moved stay in their year folders.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Możesz anulować w każdej chwili. Pliki już przeniesione zostają w folderach lat."
+          }
+        }
+      }
+    },
+    "You can cancel at any time. Files already replaced stay replaced.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Możesz anulować w każdej chwili. Pliki już zastąpione pozostają zastąpione."
+          }
+        }
+      }
+    },
+    "You choose each one. No permission needed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierasz je samodzielnie. Zgoda nie jest potrzebna."
+          }
+        }
+      }
+    },
+    "Interface language": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Język interfejsu"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

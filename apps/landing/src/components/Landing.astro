@@ -1,0 +1,81 @@
+---
+import type { Copy } from "../i18n/copy";
+import Base from "../layouts/Base.astro";
+import { site } from "../site";
+import Demo from "./Demo.astro";
+import Flag from "./Flag.astro";
+import Landscape from "./Landscape.astro";
+import Mark from "./Mark.astro";
+import Sections from "./Sections.astro";
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { hero, nav, other } = copy;
+---
+
+<Base copy={copy}>
+  <main id="top">
+    <div class="first">
+      <Landscape id="first" />
+      <nav class="bar" aria-label={nav.label}>
+        <a class="name" href="#top"><Mark />Mediafold</a>
+        <a class="section" href="#workflows">{nav.workflows}</a>
+        <a class="section" href="#safety">{nav.safety}</a>
+        <a class="section" href="#privacy">{nav.privacy}</a>
+        <a class="section" href="#before">{nav.before}</a>
+        <a class="section" href="#install">{nav.install}</a>
+        <a
+          class="language"
+          href={other.path}
+          lang={other.lang}
+          hreflang={other.lang}
+          aria-label={other.label}
+          title={other.label}><Flag language={other.lang} /></a
+        >
+      </nav>
+      <div class="hero">
+        <h1>{hero.title}</h1>
+        <p class="lead">{hero.lead}</p>
+        <div class="get">
+          <div class="buttons">
+            {
+              site.release ? (
+                <a class="button" href="#install">
+                  {hero.download}
+                </a>
+              ) : (
+                <span class="button waiting">{copy.notYet}</span>
+              )
+            }
+            {
+              site.repoUrl && (
+                <a class="button second" href={site.repoUrl}>
+                  {hero.source}
+                </a>
+              )
+            }
+          </div>
+          <p class="fine">{hero.fine}</p>
+        </div>
+      </div>
+      <Demo copy={copy} />
+    </div>
+    <Sections copy={copy} />
+  </main>
+  <footer>
+    <div class="inner">
+      <p>{copy.credits}</p>
+      {
+        site.repoUrl && (
+          <p class="links">
+            <a href={site.repoUrl}>GitHub</a>
+            <a href={`${site.repoUrl}/blob/main/LICENSE`}>{copy.licence}</a>
+          </p>
+        )
+      }
+    </div>
+  </footer>
+</Base>

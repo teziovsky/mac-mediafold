@@ -1,0 +1,24 @@
+{
+  "configurations": [
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:mac-mediafold}/apps/mac",
+      "name": "Debug Mediafold",
+      "target": "Mediafold",
+      "configuration": "debug",
+      "preLaunchTask": "swift: Build Debug Mediafold"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:mac-mediafold}/apps/mac",
+      "name": "Release Mediafold",
+      "target": "Mediafold",
+      "configuration": "release",
+      "preLaunchTask": "swift: Build Release Mediafold"
+    }
+  ]
+}

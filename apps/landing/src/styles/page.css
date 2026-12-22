@@ -1,0 +1,697 @@
+:root {
+  color-scheme: light dark;
+  --ground: #eef4f7;
+  --raised: #ffffff;
+  --ink: #13222c;
+  --soft: #4d5e69;
+  --line: #d3dfe5;
+  --window: #ffffff;
+  --sidebar: #f1f3f7;
+  --accent: #005fcc;
+  --fill: #0a6fe0;
+  --green: #1a7a36;
+  --amber: #8f4b00;
+  --focus: #0a84ff;
+  /* The page's left edge: 1240px of content, or a side gutter on a narrower window. */
+  --edge: max(5vw, 16px, calc((100vw - 1240px) / 2));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #10181d;
+    --raised: #18232a;
+    --ink: #edf4f7;
+    --soft: #a5b5be;
+    --line: #2f3e47;
+    --window: #1d1d20;
+    --sidebar: #2c2d33;
+    --accent: #6cb6ff;
+    --green: #3ddc68;
+    --amber: #ffb340;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    17px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+svg {
+  display: block;
+  flex: none;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* White on the landscape: blue would not show there. */
+.bar :focus-visible,
+.hero :focus-visible,
+.install :focus-visible {
+  outline-color: #fff;
+}
+
+html:not(.js) .js-only {
+  display: none;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* First screen */
+
+.first {
+  position: relative;
+  padding: 34px var(--edge) 92px;
+  overflow: clip;
+  background: #0d6277;
+  color: #fff;
+}
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 max(14px, 2vw);
+  background: rgb(4 30 46 / 0.42);
+  font-size: 14px;
+}
+
+.bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bar a:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.bar :focus-visible {
+  outline-offset: -3px;
+}
+
+.bar .name {
+  margin-left: -10px;
+  font-weight: 700;
+}
+
+.bar .language {
+  margin-left: auto;
+}
+
+.flag {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 64px;
+  align-items: end;
+  padding: 58px 0 38px;
+}
+
+h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(42px, 5.9vw, 88px);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
+.hero .lead {
+  max-width: 60ch;
+  font-size: 19px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.get {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.fine {
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b4560;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+a.button:hover {
+  background: #dff1f8;
+}
+
+.button.second,
+.button.waiting {
+  border-color: rgb(255 255 255 / 0.65);
+  background: none;
+  color: #fff;
+  font-weight: 550;
+}
+
+a.button.second:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+/* Sections */
+
+.band {
+  position: relative;
+  padding: 92px var(--edge);
+}
+
+.band.raised {
+  background: var(--raised);
+}
+
+/* The first section is the folder's front: a tab, and an edge that covers the foot of the landscape. */
+.pocket {
+  margin-top: -28px;
+  padding-top: 72px;
+  border-radius: 28px 28px 0 0;
+  background: var(--ground);
+}
+
+.pocket::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 0;
+  width: calc(var(--edge) + 210px);
+  height: 60px;
+  border-radius: 0 22px 0 0;
+  background: var(--ground);
+}
+
+.pocket .inner {
+  position: relative;
+}
+
+h2,
+.missing h1 {
+  max-width: 20ch;
+  font-size: clamp(32px, 3.9vw, 56px);
+  font-weight: 720;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.band .lead {
+  max-width: 58ch;
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 19px;
+  text-wrap: pretty;
+}
+
+.missing p {
+  margin-top: 16px;
+}
+
+h3 {
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: #fff;
+}
+
+/* The app's own colors for its workflows. */
+.tile.home {
+  background: #1f8fa6;
+}
+.tile.export {
+  background: #d9730d;
+}
+.tile.local {
+  background: #0a7aff;
+}
+.tile.drive {
+  background: #78787f;
+}
+
+.workflows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 56px;
+  margin-top: 56px;
+}
+
+/* The three columns share their rows, so headings, texts and paths line up. */
+.workflow {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  align-content: start;
+}
+
+.workflow .in-app {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.workflow h3 {
+  margin-top: 18px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.workflow > p:not(.in-app) {
+  margin-top: 10px;
+  text-wrap: pretty;
+}
+
+.workflow .detail {
+  color: var(--soft);
+}
+
+/* Like Finder's path bar. */
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  align-items: center;
+  align-content: start;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.path li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.path li:last-child {
+  color: var(--ink);
+}
+
+.safety {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 88px;
+  align-items: center;
+}
+
+.promises,
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+  margin-top: 44px;
+}
+
+.promises p,
+.facts p,
+.permissions p {
+  margin-top: 6px;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.receipt {
+  padding: 22px 26px 24px;
+  border-radius: 22px;
+  background: var(--ground);
+}
+
+.receipt .file {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 18px;
+}
+
+.receipt .file svg {
+  width: 60px;
+  height: 60px;
+  border-radius: 9px;
+}
+
+.receipt b,
+.receipt span {
+  display: block;
+}
+
+.receipt .file span {
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.receipt li {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+}
+
+.receipt li svg {
+  color: var(--green);
+}
+
+.receipt .done {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--green);
+  font-weight: 650;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 88px;
+  align-items: start;
+}
+
+.permissions {
+  display: grid;
+  gap: 28px;
+  padding-top: 8px;
+}
+
+.facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 56px;
+}
+
+.install {
+  overflow: clip;
+  background: #0d6277;
+  color: #fff;
+}
+
+.install .inner {
+  position: relative;
+  align-items: center;
+}
+
+.install .buttons {
+  margin-top: 28px;
+}
+
+.homebrew {
+  margin-top: 22px;
+  font-size: 15px;
+}
+
+.command {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 4px 4px 4px 16px;
+  border-radius: 12px;
+  background: #17171b;
+  color: #e6e6ea;
+}
+
+.command code {
+  padding: 6px 0;
+  font:
+    14px/1.5 ui-monospace,
+    "SF Mono",
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+
+.command button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: #3a3a3f;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.command button:hover {
+  background: #505057;
+}
+
+html:not(.js) .command {
+  padding-right: 16px;
+}
+
+.install .fine {
+  margin-top: 16px;
+  font-size: 15px;
+}
+
+.install ol {
+  display: grid;
+  gap: 18px;
+  counter-reset: step;
+}
+
+.install li {
+  display: flex;
+  gap: 16px;
+  font-size: 19px;
+  line-height: 1.45;
+  counter-increment: step;
+}
+
+.install li::before {
+  content: counter(step);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  color: #0b4560;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+footer {
+  padding: 32px var(--edge) 40px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+footer .inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  justify-content: space-between;
+}
+
+.links {
+  display: flex;
+  gap: 20px;
+}
+
+@media (max-width: 1080px) {
+  .first {
+    padding: 44px var(--edge) 76px;
+  }
+
+  .bar,
+  .bar a {
+    height: 44px;
+  }
+
+  .bar .section {
+    display: none;
+  }
+
+  .bar .language {
+    min-width: 44px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 40px 0 30px;
+  }
+
+  .get {
+    justify-items: start;
+  }
+
+  .band {
+    padding-block: 64px;
+  }
+
+  .pocket {
+    padding-top: 48px;
+  }
+
+  .pocket::before {
+    width: calc(var(--edge) + 120px);
+  }
+
+  .workflows {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    max-width: 640px;
+    margin-top: 40px;
+  }
+
+  .workflow {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+
+  .safety,
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .promises,
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .get,
+  .buttons {
+    width: 100%;
+  }
+
+  .button {
+    flex: 1 1 auto;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
+}

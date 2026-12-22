@@ -1,0 +1,469 @@
+/* The two windows. [data-organized] is the only state; without JavaScript both sides are filled. */
+
+.demo {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 19fr) minmax(0, 13fr);
+  gap: 14px 22px;
+}
+
+.window {
+  position: relative;
+  display: flex;
+  border-radius: 20px;
+  background: var(--window);
+  box-shadow:
+    0 24px 54px rgb(3 24 48 / 0.42),
+    0 0 0 1px rgb(0 0 0 / 0.14);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+/* The window that pictures fly to is in front. */
+.demo[data-organized] .archive,
+.demo:not([data-organized]) .app {
+  z-index: 2;
+}
+
+.lights {
+  display: flex;
+  gap: 7px;
+}
+
+.lights i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.lights i:nth-child(2) {
+  background: #febc2e;
+}
+
+.lights i:nth-child(3) {
+  background: #28c840;
+}
+
+.item {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+}
+
+.item > svg {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.year,
+.duration {
+  position: absolute;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgb(12 18 24 / 0.78);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.year {
+  left: 6px;
+}
+
+.duration {
+  right: 6px;
+}
+
+/* At the top, so it can't cover the year on a narrow picture. */
+.pictures .duration {
+  top: 6px;
+  bottom: auto;
+}
+
+[data-wrong] {
+  outline: 3px solid #ffb340;
+  outline-offset: -3px;
+}
+
+[data-wrong] .year {
+  bottom: 9px;
+  left: 9px;
+  background: #ffb340;
+  color: #2b1900;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 6px 16px;
+}
+
+.note .wrong {
+  color: var(--amber);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* The app */
+
+.sidebar {
+  flex: none;
+  width: 208px;
+  margin: 8px 0 8px 8px;
+  padding: 13px 8px 10px;
+  border: 1px solid rgb(128 138 150 / 0.24);
+  border-radius: 14px;
+  background: var(--sidebar);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.sidebar .lights {
+  padding: 0 6px 13px;
+}
+
+.sidebar li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 3px 7px;
+  border-radius: 8px;
+}
+
+.sidebar .tile {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.sidebar .open {
+  font-weight: 650;
+}
+
+.sidebar .heading {
+  padding: 14px 7px 5px;
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sidebar .album svg {
+  color: var(--accent);
+}
+
+.sidebar .selected {
+  background: rgb(120 130 142 / 0.22);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 12px 8px 16px;
+}
+
+.toolbar .lights {
+  display: none;
+}
+
+.toolbar p {
+  flex: 1;
+  line-height: 1.25;
+}
+
+.toolbar b,
+.toolbar p span {
+  display: block;
+}
+
+.toolbar b {
+  font-size: 15px;
+}
+
+.toolbar p span {
+  color: var(--soft);
+  font-size: 13px;
+}
+
+.toolbar button {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  background: #0860c4;
+}
+
+/* Both labels share one cell, so the button never changes its width. */
+.toolbar button span {
+  grid-area: 1 / 1;
+}
+
+.library {
+  position: relative;
+  margin-left: 8px;
+}
+
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.emptied {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 16px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.emptied b {
+  font-size: 17px;
+}
+
+.emptied span {
+  color: var(--soft);
+}
+
+.demo[data-organized] .emptied {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s 0.5s;
+}
+
+/* The archive */
+
+.archive {
+  flex-direction: column;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.titlebar .lights {
+  margin-right: 8px;
+}
+
+.folders {
+  --thumb: clamp(44px, 4.2vw, 60px);
+  flex: 1;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.folder {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: calc(var(--thumb) + 18px);
+  padding: 6px 16px;
+}
+
+.folder + .folder {
+  border-top: 1px solid var(--line);
+}
+
+.folder.inside {
+  padding-left: 40px;
+}
+
+.folder p {
+  flex: 1;
+  line-height: 1.3;
+}
+
+.folder b,
+.folder p > span {
+  display: block;
+}
+
+.folder b {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.folder p > span {
+  color: var(--soft);
+  font-size: 13px;
+}
+
+.thumbs {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  width: calc(4 * var(--thumb) + 18px);
+}
+
+.thumbs .item {
+  width: var(--thumb);
+  border-radius: 7px;
+}
+
+.thumbs .duration {
+  right: 4px;
+  bottom: 4px;
+  padding: 3px 5px;
+}
+
+.archive .note {
+  border-top: 1px solid var(--line);
+}
+
+/* Above the windows' shadow. */
+.in-the-app {
+  position: relative;
+  z-index: 3;
+  grid-column: 1 / -1;
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+/* Before and after */
+
+.demo[data-organized] .before,
+.demo[data-organized] .pictures,
+.js .demo:not([data-organized]) .archive .item {
+  visibility: hidden;
+}
+
+.toolbar .after,
+.js .demo:not([data-organized]) .after {
+  visibility: hidden;
+}
+
+.demo[data-organized] .toolbar .after {
+  visibility: visible;
+}
+
+.folder .before {
+  display: none;
+}
+
+.js .demo:not([data-organized]) .folder .before {
+  display: block;
+}
+
+.js .demo:not([data-organized]) .folder .after {
+  display: none;
+}
+
+@media (max-width: 1180px) and (min-width: 1081px) {
+  .sidebar {
+    width: 184px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .app,
+  .archive {
+    scroll-margin: 16px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .toolbar .lights {
+    display: flex;
+    margin-right: 4px;
+  }
+
+  .toolbar button {
+    min-height: 44px;
+  }
+
+  .library {
+    margin-left: 0;
+  }
+
+  .pictures {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pictures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .folders {
+    --thumb: 44px;
+  }
+
+  .thumbs {
+    width: auto;
+  }
+
+  .folder {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .folder.inside {
+    padding-left: 28px;
+  }
+
+  .folder .folder-icon {
+    width: 27px;
+  }
+
+  .year,
+  .duration {
+    bottom: 4px;
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+
+  .year {
+    left: 4px;
+  }
+
+  [data-wrong] .year {
+    bottom: 6px;
+    left: 6px;
+  }
+}

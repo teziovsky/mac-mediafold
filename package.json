@@ -1,0 +1,37 @@
+{
+  "name": "mediafold",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native macOS app for exporting iCloud Photos, organizing local media and archiving it on an external drive",
+  "license": "MIT",
+  "author": "teziovsky",
+  "scripts": {
+    "open": "open apps/mac/Mediafold.xcodeproj",
+    "swift:build": "swift build --package-path apps/mac",
+    "swift:clean": "swift package --package-path apps/mac clean && rm -rf apps/mac/.build",
+    "clean": "rm -rf apps/mac/build apps/mac/dist && xcodebuild -project apps/mac/Mediafold.xcodeproj -scheme Mediafold -derivedDataPath apps/mac/build/DerivedData clean",
+    "build": "xcodebuild -project apps/mac/Mediafold.xcodeproj -scheme Mediafold -derivedDataPath apps/mac/build/DerivedData -configuration Debug build CODE_SIGNING_ALLOWED=NO",
+    "clean:build": "pnpm run clean && pnpm run build",
+    "build:production": "xcodebuild -project apps/mac/Mediafold.xcodeproj -scheme Mediafold -derivedDataPath apps/mac/build/DerivedData -configuration Release build CODE_SIGNING_ALLOWED=NO",
+    "run": "pnpm run build && open apps/mac/build/DerivedData/Build/Products/Debug/Mediafold.app",
+    "lint": "cd apps/mac && swiftlint lint",
+    "lint:fix": "cd apps/mac && swiftlint --fix && swiftlint lint",
+    "test": "swift test --package-path apps/mac",
+    "strings:sync": "pnpm run build && bash apps/mac/scripts/sync-strings.sh",
+    "strings:check": "bash apps/mac/scripts/check-strings.sh",
+    "install:app": "bash apps/mac/scripts/install-to-applications.sh",
+    "install:open": "bash apps/mac/scripts/install-to-applications.sh --open",
+    "release": "bash apps/mac/scripts/release.sh",
+    "landing:dev": "pnpm --filter @mediafold/landing dev",
+    "landing:build": "pnpm --filter @mediafold/landing build",
+    "landing:test": "pnpm --filter @mediafold/landing test",
+    "landing:deploy": "pnpm --filter @mediafold/landing build:deploy && pnpm --filter @mediafold/landing exec wrangler deploy"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "11.18.0",
+      "onFail": "download"
+    }
+  }
+}

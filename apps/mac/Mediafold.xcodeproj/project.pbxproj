@@ -1,0 +1,603 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9C795D2769CD4500B193EF0C /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BF803B324DB4B12919B1402 /* AppState.swift */; };
+		A0010000000000000000F0A2 /* AppCommands+ExternalDrive.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000F0A2 /* AppCommands+ExternalDrive.swift */; };
+		0231597251DC4E3B9B4ACF26 /* AppCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = A88A23AAD35C4F41857D6B37 /* AppCommands.swift */; };
+		13420944E3E4445E8A034E05 /* MediafoldApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B67B14C17024B3E8407CCCE /* MediafoldApp.swift */; };
+		166D2A828251492495D9CF73 /* MediaItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C7A00AAFB3B4075B2D47ED5 /* MediaItem.swift */; };
+		16B4F10D882242B684686880 /* OrganizeProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530AEEFA19934A4FA829453C /* OrganizeProgress.swift */; };
+		AAA573756E5843DAA8B4F485 /* PhotoAlbum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3088853AA6439AA0F74AB0 /* PhotoAlbum.swift */; };
+		B1C2D3E4F5A6478990ABCDEF /* ThumbnailDisplayMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6478990ABCDEF0 /* ThumbnailDisplayMode.swift */; };
+		4E2AFA3C045C47319CE7EACD /* OrganizeExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 022028CA8C2845F68A209161 /* OrganizeExporter.swift */; };
+		7B93AC732F16455E829ABC2A /* PhotosService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AB1CE809E09479BB2E18552 /* PhotosService.swift */; };
+		D988F41E5889443783213B93 /* QuickLookHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C7141389BA741AA8E197C48 /* QuickLookHelper.swift */; };
+		950A5883EA1547A794907F5F /* ThumbnailLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E91EBDB1C849DBBCB91309 /* ThumbnailLoader.swift */; };
+		667788990011223344556677 /* PhotoAssetExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 778899001122334455667788 /* PhotoAssetExporter.swift */; };
+		43FC5DB48FDF4016A45C899E /* AlbumNameFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45613F36B23F480EA04A4A49 /* AlbumNameFilter.swift */; };
+		D2E3F4A5B6C7488990ABCDEF2 /* OrganizeExportDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D2E3F4A5B6478990ABCDEF1 /* OrganizeExportDirectory.swift */; };
+		C06BBDDEA43E475C929DAC5A /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 610DCC74556F49B4987BC016 /* AppSettings.swift */; };
+		889900112233445566778899 /* FileDatePreservation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 990011223344556677889900 /* FileDatePreservation.swift */; };
+		AABBCCDDEEFF001122334455 /* SleepAssertion.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBCCDDEEFF00112233445566 /* SleepAssertion.swift */; };
+		F0A1D3E5C7B9A2468ACE1357 /* FormerNameMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A1D3E5C7B9A2468ACE1357 /* FormerNameMigration.swift */; };
+		F1E2D3C4B5A6978812345601 /* FileReplacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E2D3C4B5A6978812345602 /* FileReplacement.swift */; };
+		F1E2D3C4B5A6978812345607 /* SequentialRuns.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E2D3C4B5A6978812345608 /* SequentialRuns.swift */; };
+		F1E2D3C4B5A6978812345603 /* MediaFileClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E2D3C4B5A6978812345604 /* MediaFileClassifier.swift */; };
+		C3D4E5F6A7B84990A1B2C3D4 /* MainWindowKeyboardShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6A7498091A2B3C4 /* MainWindowKeyboardShortcuts.swift */; };
+		FDA1FFB081CD4AF180526F7A /* MediaGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8542DD10E74489281F31F8C /* MediaGridView.swift */; };
+		7ECD01CA2B604C1290A9B7DA /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E58F090FFBE4CD68111AA5E /* SettingsView.swift */; };
+		A1F2B3C4D5E6478990112233 /* SafeFilename.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6A7488990112234 /* SafeFilename.swift */; };
+		A30000000000000000000001 /* LocalMediaTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000000000000000000001 /* LocalMediaTree.swift */; };
+		045C8303A2124C4C98CDC620 /* ExifDateCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = B53584FA83D24DE4A697F2C1 /* ExifDateCodec.swift */; };
+		C3D4E5F6A7B8499001122334 /* MediaSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E5F6A7B8C9499001122335 /* MediaSummary.swift */; };
+		E5F6A7B8C9D0499001122336 /* ExportDirectoryAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A7B8C9D0E1499001122337 /* ExportDirectoryAccess.swift */; };
+		A00100000000000000000001 /* AppBranding.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000001 /* AppBranding.swift */; };
+		A00100000000000000000002 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000002 /* AppRoute.swift */; };
+		E1F2A3B4C5D6E7F800000000 /* UpdatesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F2A3B4C5D6E7F800000010 /* UpdatesModel.swift */; };
+		A00100000000000000000006 /* VideoMetadataTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000006 /* VideoMetadataTransfer.swift */; };
+		A0010000000000000000F002 /* FileMetadataFingerprint.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000F002 /* FileMetadataFingerprint.swift */; };
+		A0010000000000000000F004 /* ExternalDriveMover.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000F004 /* ExternalDriveMover.swift */; };
+		A0010000000000000000F005 /* ExternalDriveMoverFileSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000F005 /* ExternalDriveMoverFileSystem.swift */; };
+		A0010000000000000000F006 /* ExternalDriveTransferService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000F006 /* ExternalDriveTransferService.swift */; };
+		A0010000000000000000F007 /* ExternalDriveNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000F007 /* ExternalDriveNotifier.swift */; };
+		A00100000000000000000011 /* MediaMetadataReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000011 /* MediaMetadataReader.swift */; };
+		A00100000000000000000007 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000007 /* RootView.swift */; };
+		A00100000000000000000008 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000008 /* HomeView.swift */; };
+		A00100000000000000000009 /* PermissionsOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000009 /* PermissionsOnboardingView.swift */; };
+		A00200000000000000000A01 /* ExternalDriveModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00200000000000000000A01 /* ExternalDriveModels.swift */; };
+		A00100000000000000000A03 /* ExternalDriveLocations.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000A03 /* ExternalDriveLocations.swift */; };
+		A00100000000000000000A02 /* ExternalDriveClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000A02 /* ExternalDriveClassifier.swift */; };
+		A00200000000000000000001 /* FileDateRepairModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00200000000000000000001 /* FileDateRepairModels.swift */; };
+		A00200000000000000000B01 /* LocalMediaOrganizationPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00200000000000000000B01 /* LocalMediaOrganizationPlanner.swift */; };
+		A00200000000000000000E5F /* LocalMediaReplacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00200000000000000000E5F /* LocalMediaReplacement.swift */; };
+		A00200000000000000000002 /* FileDateRepairService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00200000000000000000002 /* FileDateRepairService.swift */; };
+		D1A2B3C4D5E6F70000000003 /* FileDateRepairScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A2B3C4D5E6F70000010003 /* FileDateRepairScanner.swift */; };
+		D1A2B3C4D5E6F70000000002 /* LocalPhotosService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A2B3C4D5E6F70000010002 /* LocalPhotosService.swift */; };
+		E1F2A3B4C5D6E7F800000001 /* SparkleUpdates.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F2A3B4C5D6E7F800000011 /* SparkleUpdates.swift */; };
+		D1A2B3C4D5E6F70000000010 /* LocalMediaOrganizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A2B3C4D5E6F70000010010 /* LocalMediaOrganizer.swift */; };
+		A0010000000000000000F0A3 /* ExternalDriveText.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000F0A3 /* ExternalDriveText.swift */; };
+		A00300000000000000000001 /* LocalMediaConversion.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00300000000000000000001 /* LocalMediaConversion.swift */; };
+		A00300000000000000000099 /* HEVCRetagger.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00300000000000000000099 /* HEVCRetagger.swift */; };
+		A003000000000000000000A0 /* LocalMediaRemuxVerifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B003000000000000000000A0 /* LocalMediaRemuxVerifier.swift */; };
+		A00200000000000000000E60 /* LocalMediaReplacer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00200000000000000000E60 /* LocalMediaReplacer.swift */; };
+		A00200000000000000000E61 /* LocalMediaReplacementRun.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00200000000000000000E61 /* LocalMediaReplacementRun.swift */; };
+		0FF1B5869E37421096AD477E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CCEC6AF34D2A457CA48F3ED4 /* Assets.xcassets */; };
+		A0E6553905486ADB024B2C8A /* AppCommands+Navigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0E6553905486ADB024B2C8A /* AppCommands+Navigation.swift */; };
+		A0ABB0E558F0D3DFAAC4A5E9 /* AppDateText.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0ABB0E558F0D3DFAAC4A5E9 /* AppDateText.swift */; };
+		A039E2A92AF9DB61BBDA737A /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = B039E2A92AF9DB61BBDA737A /* Controls.swift */; };
+		A0B6E530267D3CFC73315639 /* ExternalDriveBuckets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B6E530267D3CFC73315639 /* ExternalDriveBuckets.swift */; };
+		A072948198AA5B207F3070CE /* ExternalDriveReveal.swift in Sources */ = {isa = PBXBuildFile; fileRef = B072948198AA5B207F3070CE /* ExternalDriveReveal.swift */; };
+		A0A70056B942A0BDE9A3D2A8 /* ExternalDriveScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0A70056B942A0BDE9A3D2A8 /* ExternalDriveScreen.swift */; };
+		A0112A02761D4B9F9F91ABC8 /* HomeStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0112A02761D4B9F9F91ABC8 /* HomeStatus.swift */; };
+		A039605F49E33A7C37C4CE3C /* IssueRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B039605F49E33A7C37C4CE3C /* IssueRow.swift */; };
+		A0630BAEB7E4A396530F727B /* LocalMediaScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0630BAEB7E4A396530F727B /* LocalMediaScreen.swift */; };
+		A04977B4C97C2F44301588CE /* LocalMediaSteps.swift in Sources */ = {isa = PBXBuildFile; fileRef = B04977B4C97C2F44301588CE /* LocalMediaSteps.swift */; };
+		A0A537276ADD1A7B863BF10F /* LocalMediaText.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0A537276ADD1A7B863BF10F /* LocalMediaText.swift */; };
+		A06CD8DE20BD913A07A5D2E5 /* LocalMediaTreeGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B06CD8DE20BD913A07A5D2E5 /* LocalMediaTreeGroup.swift */; };
+		A03B52C3B67E6EFD669D2FAA /* OrganizeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B03B52C3B67E6EFD669D2FAA /* OrganizeSheet.swift */; };
+		A0947557942E3F20B5DACBDF /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0947557942E3F20B5DACBDF /* Palette.swift */; };
+		A041069F0BAD9E8995D600A2 /* PhotosScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B041069F0BAD9E8995D600A2 /* PhotosScreen.swift */; };
+		A07DDD8BCF0E1B330F4CC9FD /* RowGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B07DDD8BCF0E1B330F4CC9FD /* RowGroup.swift */; };
+		A021A2E89EC98C63A124C1A7 /* ScreenParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B021A2E89EC98C63A124C1A7 /* ScreenParts.swift */; };
+		A02B9A09CB81768718B7FEAF /* SettingsExternalDrive.swift in Sources */ = {isa = PBXBuildFile; fileRef = B02B9A09CB81768718B7FEAF /* SettingsExternalDrive.swift */; };
+		A0DB62EA906A083106CA3C66 /* SettingsLocalMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0DB62EA906A083106CA3C66 /* SettingsLocalMedia.swift */; };
+		A0BC1D8B40C8F2E4B778A815 /* SettingsPhotos.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0BC1D8B40C8F2E4B778A815 /* SettingsPhotos.swift */; };
+		E1F2A3B4C5D6E7F800000002 /* SettingsGeneral.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F2A3B4C5D6E7F800000012 /* SettingsGeneral.swift */; };
+		A02B73552DBD5FB6B0AA88FF /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B02B73552DBD5FB6B0AA88FF /* SidebarView.swift */; };
+		A07223F931C2115C30123650 /* WorkflowSteps.swift in Sources */ = {isa = PBXBuildFile; fileRef = B07223F931C2115C30123650 /* WorkflowSteps.swift */; };
+		A0337BF89D625C87436A4E3D /* RouteTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0337BF89D625C87436A4E3D /* RouteTile.swift */; };
+		A0BA0C175D4BC1AFA4924A04 /* Glyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0BA0C175D4BC1AFA4924A04 /* Glyph.swift */; };
+		E1F2A3B4C5D6E7F800000102 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = E1F2A3B4C5D6E7F800000101 /* Sparkle */; };
+		A0F100000000000000000001 /* AppStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F100000000000000000001 /* AppStrings.swift */; };
+		A0F900000000000000000001 /* LanguageOverride.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F900000000000000000001 /* LanguageOverride.swift */; };
+		A0F100000000000000000002 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B0F100000000000000000002 /* Localizable.xcstrings */; };
+		A0F100000000000000000003 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B0F100000000000000000003 /* InfoPlist.xcstrings */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		34B5C4B0A1734D6E9FABAC79 /* Mediafold.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mediafold.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8CFB453D98264CF289BB3BBF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CCEC6AF34D2A457CA48F3ED4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7BF803B324DB4B12919B1402 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		B0010000000000000000F0A2 /* AppCommands+ExternalDrive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppCommands+ExternalDrive.swift"; sourceTree = "<group>"; };
+		A88A23AAD35C4F41857D6B37 /* AppCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCommands.swift; sourceTree = "<group>"; };
+		4B67B14C17024B3E8407CCCE /* MediafoldApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediafoldApp.swift; sourceTree = "<group>"; };
+		6C7A00AAFB3B4075B2D47ED5 /* MediaItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaItem.swift; sourceTree = "<group>"; };
+		530AEEFA19934A4FA829453C /* OrganizeProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrganizeProgress.swift; sourceTree = "<group>"; };
+		0C3088853AA6439AA0F74AB0 /* PhotoAlbum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAlbum.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6478990ABCDEF0 /* ThumbnailDisplayMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailDisplayMode.swift; sourceTree = "<group>"; };
+		022028CA8C2845F68A209161 /* OrganizeExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrganizeExporter.swift; sourceTree = "<group>"; };
+		9AB1CE809E09479BB2E18552 /* PhotosService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotosService.swift; sourceTree = "<group>"; };
+		0C7141389BA741AA8E197C48 /* QuickLookHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLookHelper.swift; sourceTree = "<group>"; };
+		F8E91EBDB1C849DBBCB91309 /* ThumbnailLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailLoader.swift; sourceTree = "<group>"; };
+		778899001122334455667788 /* PhotoAssetExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAssetExporter.swift; sourceTree = "<group>"; };
+		45613F36B23F480EA04A4A49 /* AlbumNameFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumNameFilter.swift; sourceTree = "<group>"; };
+		C1D2E3F4A5B6478990ABCDEF1 /* OrganizeExportDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrganizeExportDirectory.swift; sourceTree = "<group>"; };
+		610DCC74556F49B4987BC016 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		990011223344556677889900 /* FileDatePreservation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileDatePreservation.swift; sourceTree = "<group>"; };
+		BBCCDDEEFF00112233445566 /* SleepAssertion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepAssertion.swift; sourceTree = "<group>"; };
+		F1A1D3E5C7B9A2468ACE1357 /* FormerNameMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormerNameMigration.swift; sourceTree = "<group>"; };
+		F1E2D3C4B5A6978812345602 /* FileReplacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileReplacement.swift; sourceTree = "<group>"; };
+		F1E2D3C4B5A6978812345608 /* SequentialRuns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SequentialRuns.swift; sourceTree = "<group>"; };
+		F1E2D3C4B5A6978812345604 /* MediaFileClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaFileClassifier.swift; sourceTree = "<group>"; };
+		B2C3D4E5F6A7498091A2B3C4 /* MainWindowKeyboardShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowKeyboardShortcuts.swift; sourceTree = "<group>"; };
+		C8542DD10E74489281F31F8C /* MediaGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaGridView.swift; sourceTree = "<group>"; };
+		0E58F090FFBE4CD68111AA5E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B2C3D4E5F6A7488990112234 /* SafeFilename.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeFilename.swift; sourceTree = "<group>"; };
+		B30000000000000000000001 /* LocalMediaTree.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaTree.swift; sourceTree = "<group>"; };
+		B53584FA83D24DE4A697F2C1 /* ExifDateCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExifDateCodec.swift; sourceTree = "<group>"; };
+		D4E5F6A7B8C9499001122335 /* MediaSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaSummary.swift; sourceTree = "<group>"; };
+		F6A7B8C9D0E1499001122337 /* ExportDirectoryAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportDirectoryAccess.swift; sourceTree = "<group>"; };
+		B00100000000000000000001 /* AppBranding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBranding.swift; sourceTree = "<group>"; };
+		B00100000000000000000002 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRoute.swift; sourceTree = "<group>"; };
+		E1F2A3B4C5D6E7F800000010 /* UpdatesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatesModel.swift; sourceTree = "<group>"; };
+		B00100000000000000000006 /* VideoMetadataTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoMetadataTransfer.swift; sourceTree = "<group>"; };
+		B0010000000000000000F002 /* FileMetadataFingerprint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileMetadataFingerprint.swift; sourceTree = "<group>"; };
+		B0010000000000000000F004 /* ExternalDriveMover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveMover.swift; sourceTree = "<group>"; };
+		B0010000000000000000F005 /* ExternalDriveMoverFileSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveMoverFileSystem.swift; sourceTree = "<group>"; };
+		B0010000000000000000F006 /* ExternalDriveTransferService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveTransferService.swift; sourceTree = "<group>"; };
+		B0010000000000000000F007 /* ExternalDriveNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveNotifier.swift; sourceTree = "<group>"; };
+		B00100000000000000000011 /* MediaMetadataReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaMetadataReader.swift; sourceTree = "<group>"; };
+		B00100000000000000000007 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		B00100000000000000000008 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		B00100000000000000000009 /* PermissionsOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsOnboardingView.swift; sourceTree = "<group>"; };
+		B00200000000000000000A01 /* ExternalDriveModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveModels.swift; sourceTree = "<group>"; };
+		B00100000000000000000A03 /* ExternalDriveLocations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveLocations.swift; sourceTree = "<group>"; };
+		B00100000000000000000A02 /* ExternalDriveClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveClassifier.swift; sourceTree = "<group>"; };
+		B00200000000000000000001 /* FileDateRepairModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileDateRepairModels.swift; sourceTree = "<group>"; };
+		B00200000000000000000B01 /* LocalMediaOrganizationPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaOrganizationPlanner.swift; sourceTree = "<group>"; };
+		B00200000000000000000E5F /* LocalMediaReplacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaReplacement.swift; sourceTree = "<group>"; };
+		B00200000000000000000002 /* FileDateRepairService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileDateRepairService.swift; sourceTree = "<group>"; };
+		D1A2B3C4D5E6F70000010003 /* FileDateRepairScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileDateRepairScanner.swift; sourceTree = "<group>"; };
+		D1A2B3C4D5E6F70000010002 /* LocalPhotosService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPhotosService.swift; sourceTree = "<group>"; };
+		E1F2A3B4C5D6E7F800000011 /* SparkleUpdates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkleUpdates.swift; sourceTree = "<group>"; };
+		D1A2B3C4D5E6F70000010010 /* LocalMediaOrganizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaOrganizer.swift; sourceTree = "<group>"; };
+		B0010000000000000000F0A3 /* ExternalDriveText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveText.swift; sourceTree = "<group>"; };
+		B00300000000000000000001 /* LocalMediaConversion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaConversion.swift; sourceTree = "<group>"; };
+		B00300000000000000000099 /* HEVCRetagger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HEVCRetagger.swift; sourceTree = "<group>"; };
+		B003000000000000000000A0 /* LocalMediaRemuxVerifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaRemuxVerifier.swift; sourceTree = "<group>"; };
+		B00200000000000000000E60 /* LocalMediaReplacer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaReplacer.swift; sourceTree = "<group>"; };
+		B00200000000000000000E61 /* LocalMediaReplacementRun.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaReplacementRun.swift; sourceTree = "<group>"; };
+		334455667788990011223344 /* Mediafold.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Mediafold.entitlements; sourceTree = "<group>"; };
+		B0E6553905486ADB024B2C8A /* AppCommands+Navigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppCommands+Navigation.swift"; sourceTree = "<group>"; };
+		B0ABB0E558F0D3DFAAC4A5E9 /* AppDateText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDateText.swift; sourceTree = "<group>"; };
+		B039E2A92AF9DB61BBDA737A /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Controls.swift; path = Design/Controls.swift; sourceTree = "<group>"; };
+		B0B6E530267D3CFC73315639 /* ExternalDriveBuckets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveBuckets.swift; sourceTree = "<group>"; };
+		B072948198AA5B207F3070CE /* ExternalDriveReveal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveReveal.swift; sourceTree = "<group>"; };
+		B0A70056B942A0BDE9A3D2A8 /* ExternalDriveScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveScreen.swift; sourceTree = "<group>"; };
+		B0112A02761D4B9F9F91ABC8 /* HomeStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStatus.swift; sourceTree = "<group>"; };
+		B039605F49E33A7C37C4CE3C /* IssueRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IssueRow.swift; path = Design/IssueRow.swift; sourceTree = "<group>"; };
+		B0630BAEB7E4A396530F727B /* LocalMediaScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaScreen.swift; sourceTree = "<group>"; };
+		B04977B4C97C2F44301588CE /* LocalMediaSteps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaSteps.swift; sourceTree = "<group>"; };
+		B0A537276ADD1A7B863BF10F /* LocalMediaText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaText.swift; sourceTree = "<group>"; };
+		B06CD8DE20BD913A07A5D2E5 /* LocalMediaTreeGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMediaTreeGroup.swift; sourceTree = "<group>"; };
+		B03B52C3B67E6EFD669D2FAA /* OrganizeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrganizeSheet.swift; sourceTree = "<group>"; };
+		B0947557942E3F20B5DACBDF /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Palette.swift; path = Design/Palette.swift; sourceTree = "<group>"; };
+		B041069F0BAD9E8995D600A2 /* PhotosScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotosScreen.swift; sourceTree = "<group>"; };
+		B07DDD8BCF0E1B330F4CC9FD /* RowGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RowGroup.swift; path = Design/RowGroup.swift; sourceTree = "<group>"; };
+		B021A2E89EC98C63A124C1A7 /* ScreenParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScreenParts.swift; path = Design/ScreenParts.swift; sourceTree = "<group>"; };
+		B02B9A09CB81768718B7FEAF /* SettingsExternalDrive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsExternalDrive.swift; sourceTree = "<group>"; };
+		B0DB62EA906A083106CA3C66 /* SettingsLocalMedia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsLocalMedia.swift; sourceTree = "<group>"; };
+		B0BC1D8B40C8F2E4B778A815 /* SettingsPhotos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPhotos.swift; sourceTree = "<group>"; };
+		E1F2A3B4C5D6E7F800000012 /* SettingsGeneral.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsGeneral.swift; sourceTree = "<group>"; };
+		B02B73552DBD5FB6B0AA88FF /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		B07223F931C2115C30123650 /* WorkflowSteps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowSteps.swift; sourceTree = "<group>"; };
+		B0337BF89D625C87436A4E3D /* RouteTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RouteTile.swift; path = Design/RouteTile.swift; sourceTree = "<group>"; };
+		B0BA0C175D4BC1AFA4924A04 /* Glyph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Glyph.swift; path = Design/Glyph.swift; sourceTree = "<group>"; };
+		B0F900000000000000000001 /* LanguageOverride.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageOverride.swift; sourceTree = "<group>"; };
+		B0F100000000000000000001 /* AppStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStrings.swift; sourceTree = "<group>"; };
+		B0F100000000000000000002 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		B0F100000000000000000003 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		19098EA2A350455486BBB3E0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1F2A3B4C5D6E7F800000102 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7053E6AD45144FC3BE686725 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				34B5C4B0A1734D6E9FABAC79 /* Mediafold.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5982603DBB044DE39769C2B3 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				7BF803B324DB4B12919B1402 /* AppState.swift */,
+				A88A23AAD35C4F41857D6B37 /* AppCommands.swift */,
+				B0010000000000000000F0A2 /* AppCommands+ExternalDrive.swift */,
+				4B67B14C17024B3E8407CCCE /* MediafoldApp.swift */,
+				B0E6553905486ADB024B2C8A /* AppCommands+Navigation.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F93BA27968F545659A7F0432 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				6C7A00AAFB3B4075B2D47ED5 /* MediaItem.swift */,
+				530AEEFA19934A4FA829453C /* OrganizeProgress.swift */,
+				0C3088853AA6439AA0F74AB0 /* PhotoAlbum.swift */,
+				A1B2C3D4E5F6478990ABCDEF0 /* ThumbnailDisplayMode.swift */,
+				B00100000000000000000002 /* AppRoute.swift */,
+				E1F2A3B4C5D6E7F800000010 /* UpdatesModel.swift */,
+				B00200000000000000000A01 /* ExternalDriveModels.swift */,
+				B00200000000000000000001 /* FileDateRepairModels.swift */,
+				B00200000000000000000B01 /* LocalMediaOrganizationPlanner.swift */,
+				B00200000000000000000E5F /* LocalMediaReplacement.swift */,
+				B07223F931C2115C30123650 /* WorkflowSteps.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CF5854CF439F4816937DA449 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				022028CA8C2845F68A209161 /* OrganizeExporter.swift */,
+				9AB1CE809E09479BB2E18552 /* PhotosService.swift */,
+				0C7141389BA741AA8E197C48 /* QuickLookHelper.swift */,
+				F8E91EBDB1C849DBBCB91309 /* ThumbnailLoader.swift */,
+				778899001122334455667788 /* PhotoAssetExporter.swift */,
+				B00100000000000000000006 /* VideoMetadataTransfer.swift */,
+				B0010000000000000000F002 /* FileMetadataFingerprint.swift */,
+				B0010000000000000000F004 /* ExternalDriveMover.swift */,
+				B0010000000000000000F005 /* ExternalDriveMoverFileSystem.swift */,
+				B0010000000000000000F006 /* ExternalDriveTransferService.swift */,
+				B0010000000000000000F007 /* ExternalDriveNotifier.swift */,
+				B00100000000000000000011 /* MediaMetadataReader.swift */,
+				B00200000000000000000002 /* FileDateRepairService.swift */,
+				D1A2B3C4D5E6F70000010003 /* FileDateRepairScanner.swift */,
+				D1A2B3C4D5E6F70000010002 /* LocalPhotosService.swift */,
+				E1F2A3B4C5D6E7F800000011 /* SparkleUpdates.swift */,
+				D1A2B3C4D5E6F70000010010 /* LocalMediaOrganizer.swift */,
+				B00300000000000000000001 /* LocalMediaConversion.swift */,
+				B00300000000000000000099 /* HEVCRetagger.swift */,
+				B003000000000000000000A0 /* LocalMediaRemuxVerifier.swift */,
+				B00200000000000000000E60 /* LocalMediaReplacer.swift */,
+				B00200000000000000000E61 /* LocalMediaReplacementRun.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		C1E0218640A34641AFA10F00 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				45613F36B23F480EA04A4A49 /* AlbumNameFilter.swift */,
+				C1D2E3F4A5B6478990ABCDEF1 /* OrganizeExportDirectory.swift */,
+				610DCC74556F49B4987BC016 /* AppSettings.swift */,
+				990011223344556677889900 /* FileDatePreservation.swift */,
+				BBCCDDEEFF00112233445566 /* SleepAssertion.swift */,
+				F1A1D3E5C7B9A2468ACE1357 /* FormerNameMigration.swift */,
+				F1E2D3C4B5A6978812345602 /* FileReplacement.swift */,
+				F1E2D3C4B5A6978812345608 /* SequentialRuns.swift */,
+				F1E2D3C4B5A6978812345604 /* MediaFileClassifier.swift */,
+				B2C3D4E5F6A7488990112234 /* SafeFilename.swift */,
+				B30000000000000000000001 /* LocalMediaTree.swift */,
+				B53584FA83D24DE4A697F2C1 /* ExifDateCodec.swift */,
+				D4E5F6A7B8C9499001122335 /* MediaSummary.swift */,
+				F6A7B8C9D0E1499001122337 /* ExportDirectoryAccess.swift */,
+				B00100000000000000000001 /* AppBranding.swift */,
+				B00100000000000000000A02 /* ExternalDriveClassifier.swift */,
+				B00100000000000000000A03 /* ExternalDriveLocations.swift */,
+				B0010000000000000000F0A3 /* ExternalDriveText.swift */,
+				B0ABB0E558F0D3DFAAC4A5E9 /* AppDateText.swift */,
+				B0112A02761D4B9F9F91ABC8 /* HomeStatus.swift */,
+				B0A537276ADD1A7B863BF10F /* LocalMediaText.swift */,
+				B0F900000000000000000001 /* LanguageOverride.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		C0F100000000000000000001 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				B0F100000000000000000001 /* AppStrings.swift */,
+				B0F100000000000000000002 /* Localizable.xcstrings */,
+			);
+			path = Localization;
+			sourceTree = "<group>";
+		};
+		007CBEF38E6D498999500B4B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B2C3D4E5F6A7498091A2B3C4 /* MainWindowKeyboardShortcuts.swift */,
+				C8542DD10E74489281F31F8C /* MediaGridView.swift */,
+				0E58F090FFBE4CD68111AA5E /* SettingsView.swift */,
+				B00100000000000000000007 /* RootView.swift */,
+				B00100000000000000000008 /* HomeView.swift */,
+				B00100000000000000000009 /* PermissionsOnboardingView.swift */,
+				B039E2A92AF9DB61BBDA737A /* Controls.swift */,
+				B0B6E530267D3CFC73315639 /* ExternalDriveBuckets.swift */,
+				B072948198AA5B207F3070CE /* ExternalDriveReveal.swift */,
+				B0A70056B942A0BDE9A3D2A8 /* ExternalDriveScreen.swift */,
+				B039605F49E33A7C37C4CE3C /* IssueRow.swift */,
+				B0630BAEB7E4A396530F727B /* LocalMediaScreen.swift */,
+				B04977B4C97C2F44301588CE /* LocalMediaSteps.swift */,
+				B06CD8DE20BD913A07A5D2E5 /* LocalMediaTreeGroup.swift */,
+				B03B52C3B67E6EFD669D2FAA /* OrganizeSheet.swift */,
+				B0947557942E3F20B5DACBDF /* Palette.swift */,
+				B041069F0BAD9E8995D600A2 /* PhotosScreen.swift */,
+				B07DDD8BCF0E1B330F4CC9FD /* RowGroup.swift */,
+				B021A2E89EC98C63A124C1A7 /* ScreenParts.swift */,
+				B02B9A09CB81768718B7FEAF /* SettingsExternalDrive.swift */,
+				B0DB62EA906A083106CA3C66 /* SettingsLocalMedia.swift */,
+				B0BC1D8B40C8F2E4B778A815 /* SettingsPhotos.swift */,
+				E1F2A3B4C5D6E7F800000012 /* SettingsGeneral.swift */,
+				B02B73552DBD5FB6B0AA88FF /* SidebarView.swift */,
+				B0337BF89D625C87436A4E3D /* RouteTile.swift */,
+				B0BA0C175D4BC1AFA4924A04 /* Glyph.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		7E97D5175DBD4D33AC959FBB /* Mediafold */ = {
+			isa = PBXGroup;
+			children = (
+				8CFB453D98264CF289BB3BBF /* Info.plist */,
+				334455667788990011223344 /* Mediafold.entitlements */,
+				CCEC6AF34D2A457CA48F3ED4 /* Assets.xcassets */,
+				B0F100000000000000000003 /* InfoPlist.xcstrings */,
+				5982603DBB044DE39769C2B3 /* App */,
+				C0F100000000000000000001 /* Localization */,
+				F93BA27968F545659A7F0432 /* Models */,
+				CF5854CF439F4816937DA449 /* Services */,
+				C1E0218640A34641AFA10F00 /* Utilities */,
+				007CBEF38E6D498999500B4B /* Views */,
+			);
+			path = Mediafold;
+			sourceTree = "<group>";
+		};
+		76CB2111043F4E3CAF7CF08C = {
+			isa = PBXGroup;
+			children = (
+				7E97D5175DBD4D33AC959FBB /* Mediafold */,
+				7053E6AD45144FC3BE686725 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DDCA7B284FAE47B894E4F7F3 /* Mediafold */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CF23A07885BD4BFD886F45A3 /* Build configuration list for PBXNativeTarget "Mediafold" */;
+			buildPhases = (
+				D2FCF6CDCFFA4F5FB37316EE /* Sources */,
+				19098EA2A350455486BBB3E0 /* Frameworks */,
+				6C07445700A54477A31C9EAE /* Resources */,
+				F7A8B9C0D1E24356A7B8C9D2 /* SwiftLint */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Mediafold;
+			packageProductDependencies = (
+				E1F2A3B4C5D6E7F800000101 /* Sparkle */,
+			);
+			productName = Mediafold;
+			productReference = 34B5C4B0A1734D6E9FABAC79 /* Mediafold.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FA4A3D028F5F4257A58F2621 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = 38CB0A3263FD42C08938B9A7 /* Build configuration list for PBXProject "Mediafold" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				pl,
+				Base,
+			);
+			mainGroup = 76CB2111043F4E3CAF7CF08C;
+			packageReferences = (
+				F7A8B9C0D1E24356A7B8C9D0 /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */,
+				E1F2A3B4C5D6E7F800000100 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
+			productRefGroup = 7053E6AD45144FC3BE686725 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DDCA7B284FAE47B894E4F7F3 /* Mediafold */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6C07445700A54477A31C9EAE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0FF1B5869E37421096AD477E /* Assets.xcassets in Resources */,
+				A0F100000000000000000002 /* Localizable.xcstrings in Resources */,
+				A0F100000000000000000003 /* InfoPlist.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D2FCF6CDCFFA4F5FB37316EE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9C795D2769CD4500B193EF0C /* AppState.swift in Sources */,
+				0231597251DC4E3B9B4ACF26 /* AppCommands.swift in Sources */,
+				A0010000000000000000F0A2 /* AppCommands+ExternalDrive.swift in Sources */,
+				13420944E3E4445E8A034E05 /* MediafoldApp.swift in Sources */,
+				166D2A828251492495D9CF73 /* MediaItem.swift in Sources */,
+				16B4F10D882242B684686880 /* OrganizeProgress.swift in Sources */,
+				AAA573756E5843DAA8B4F485 /* PhotoAlbum.swift in Sources */,
+				B1C2D3E4F5A6478990ABCDEF /* ThumbnailDisplayMode.swift in Sources */,
+				4E2AFA3C045C47319CE7EACD /* OrganizeExporter.swift in Sources */,
+				7B93AC732F16455E829ABC2A /* PhotosService.swift in Sources */,
+				D988F41E5889443783213B93 /* QuickLookHelper.swift in Sources */,
+				950A5883EA1547A794907F5F /* ThumbnailLoader.swift in Sources */,
+				667788990011223344556677 /* PhotoAssetExporter.swift in Sources */,
+				43FC5DB48FDF4016A45C899E /* AlbumNameFilter.swift in Sources */,
+				D2E3F4A5B6C7488990ABCDEF2 /* OrganizeExportDirectory.swift in Sources */,
+				C06BBDDEA43E475C929DAC5A /* AppSettings.swift in Sources */,
+				889900112233445566778899 /* FileDatePreservation.swift in Sources */,
+				AABBCCDDEEFF001122334455 /* SleepAssertion.swift in Sources */,
+				F0A1D3E5C7B9A2468ACE1357 /* FormerNameMigration.swift in Sources */,
+				F1E2D3C4B5A6978812345601 /* FileReplacement.swift in Sources */,
+				F1E2D3C4B5A6978812345607 /* SequentialRuns.swift in Sources */,
+				F1E2D3C4B5A6978812345603 /* MediaFileClassifier.swift in Sources */,
+				C3D4E5F6A7B84990A1B2C3D4 /* MainWindowKeyboardShortcuts.swift in Sources */,
+				FDA1FFB081CD4AF180526F7A /* MediaGridView.swift in Sources */,
+				7ECD01CA2B604C1290A9B7DA /* SettingsView.swift in Sources */,
+				A1F2B3C4D5E6478990112233 /* SafeFilename.swift in Sources */,
+				A30000000000000000000001 /* LocalMediaTree.swift in Sources */,
+				045C8303A2124C4C98CDC620 /* ExifDateCodec.swift in Sources */,
+				C3D4E5F6A7B8499001122334 /* MediaSummary.swift in Sources */,
+				E5F6A7B8C9D0499001122336 /* ExportDirectoryAccess.swift in Sources */,
+				A00100000000000000000001 /* AppBranding.swift in Sources */,
+				A00100000000000000000002 /* AppRoute.swift in Sources */,
+				E1F2A3B4C5D6E7F800000000 /* UpdatesModel.swift in Sources */,
+				A00100000000000000000006 /* VideoMetadataTransfer.swift in Sources */,
+				A0010000000000000000F002 /* FileMetadataFingerprint.swift in Sources */,
+				A0010000000000000000F004 /* ExternalDriveMover.swift in Sources */,
+				A0010000000000000000F005 /* ExternalDriveMoverFileSystem.swift in Sources */,
+				A0010000000000000000F006 /* ExternalDriveTransferService.swift in Sources */,
+				A0010000000000000000F007 /* ExternalDriveNotifier.swift in Sources */,
+				A00100000000000000000011 /* MediaMetadataReader.swift in Sources */,
+				A00100000000000000000007 /* RootView.swift in Sources */,
+				A00100000000000000000008 /* HomeView.swift in Sources */,
+				A00100000000000000000009 /* PermissionsOnboardingView.swift in Sources */,
+				A00200000000000000000A01 /* ExternalDriveModels.swift in Sources */,
+				A00100000000000000000A02 /* ExternalDriveClassifier.swift in Sources */,
+				A00100000000000000000A03 /* ExternalDriveLocations.swift in Sources */,
+				A00200000000000000000001 /* FileDateRepairModels.swift in Sources */,
+				A00200000000000000000B01 /* LocalMediaOrganizationPlanner.swift in Sources */,
+				A00200000000000000000E5F /* LocalMediaReplacement.swift in Sources */,
+				A00200000000000000000002 /* FileDateRepairService.swift in Sources */,
+				D1A2B3C4D5E6F70000000003 /* FileDateRepairScanner.swift in Sources */,
+				D1A2B3C4D5E6F70000000002 /* LocalPhotosService.swift in Sources */,
+				E1F2A3B4C5D6E7F800000001 /* SparkleUpdates.swift in Sources */,
+				D1A2B3C4D5E6F70000000010 /* LocalMediaOrganizer.swift in Sources */,
+				A0010000000000000000F0A3 /* ExternalDriveText.swift in Sources */,
+				A00300000000000000000001 /* LocalMediaConversion.swift in Sources */,
+				A00300000000000000000099 /* HEVCRetagger.swift in Sources */,
+				A003000000000000000000A0 /* LocalMediaRemuxVerifier.swift in Sources */,
+				A00200000000000000000E60 /* LocalMediaReplacer.swift in Sources */,
+				A00200000000000000000E61 /* LocalMediaReplacementRun.swift in Sources */,
+				A0E6553905486ADB024B2C8A /* AppCommands+Navigation.swift in Sources */,
+				A0ABB0E558F0D3DFAAC4A5E9 /* AppDateText.swift in Sources */,
+				A0F100000000000000000001 /* AppStrings.swift in Sources */,
+				A0F900000000000000000001 /* LanguageOverride.swift in Sources */,
+				A039E2A92AF9DB61BBDA737A /* Controls.swift in Sources */,
+				A0B6E530267D3CFC73315639 /* ExternalDriveBuckets.swift in Sources */,
+				A072948198AA5B207F3070CE /* ExternalDriveReveal.swift in Sources */,
+				A0A70056B942A0BDE9A3D2A8 /* ExternalDriveScreen.swift in Sources */,
+				A0112A02761D4B9F9F91ABC8 /* HomeStatus.swift in Sources */,
+				A039605F49E33A7C37C4CE3C /* IssueRow.swift in Sources */,
+				A0630BAEB7E4A396530F727B /* LocalMediaScreen.swift in Sources */,
+				A04977B4C97C2F44301588CE /* LocalMediaSteps.swift in Sources */,
+				A0A537276ADD1A7B863BF10F /* LocalMediaText.swift in Sources */,
+				A06CD8DE20BD913A07A5D2E5 /* LocalMediaTreeGroup.swift in Sources */,
+				A03B52C3B67E6EFD669D2FAA /* OrganizeSheet.swift in Sources */,
+				A0947557942E3F20B5DACBDF /* Palette.swift in Sources */,
+				A041069F0BAD9E8995D600A2 /* PhotosScreen.swift in Sources */,
+				A07DDD8BCF0E1B330F4CC9FD /* RowGroup.swift in Sources */,
+				A021A2E89EC98C63A124C1A7 /* ScreenParts.swift in Sources */,
+				A02B9A09CB81768718B7FEAF /* SettingsExternalDrive.swift in Sources */,
+				A0DB62EA906A083106CA3C66 /* SettingsLocalMedia.swift in Sources */,
+				A0BC1D8B40C8F2E4B778A815 /* SettingsPhotos.swift in Sources */,
+				E1F2A3B4C5D6E7F800000002 /* SettingsGeneral.swift in Sources */,
+				A02B73552DBD5FB6B0AA88FF /* SidebarView.swift in Sources */,
+				A07223F931C2115C30123650 /* WorkflowSteps.swift in Sources */,
+				A0337BF89D625C87436A4E3D /* RouteTile.swift in Sources */,
+				A0BA0C175D4BC1AFA4924A04 /* Glyph.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F7A8B9C0D1E24356A7B8C9D2 /* SwiftLint */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = SwiftLint;
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "SWIFT_PACKAGE_DIR=\"${SWIFT_PACKAGE_DIR:-${BUILD_DIR%Build/*}SourcePackages}\"\nSWIFTLINT_CMD=\"$SWIFT_PACKAGE_DIR/artifacts/swiftlintplugins/SwiftLintBinary/SwiftLintBinary.artifactbundle/macos/swiftlint\"\n\nif [[ \"$(uname -m)\" == arm64 ]]; then\n  export PATH=\"/opt/homebrew/bin:$PATH\"\nfi\n\nif test -f \"$SWIFTLINT_CMD\"; then\n  \"$SWIFTLINT_CMD\"\nelif command -v swiftlint >/dev/null 2>&1; then\n  swiftlint\nelse\n  echo \"warning: swiftlint not found — install via Homebrew or resolve SwiftLintPlugins in Xcode\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		8E2FE48FAA6D4118B74173A8 /* Debug */ = { isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = dwarf; GCC_DYNAMIC_NO_PIC = NO; GCC_OPTIMIZATION_LEVEL = 0; MACOSX_DEPLOYMENT_TARGET = 26.0; SDKROOT = macosx; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		3AC4BF0363FF405EBB3FFAA3 /* Release */ = { isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; MACOSX_DEPLOYMENT_TARGET = 26.0; SDKROOT = macosx; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+		50F8E5EDF5FC4F1DA671B1DA /* Debug */ = { isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_ENTITLEMENTS = Mediafold/Mediafold.entitlements; CODE_SIGN_STYLE = Automatic; COMBINE_HIDPI_IMAGES = YES; CURRENT_PROJECT_VERSION = 1; ENABLE_APP_SANDBOX = NO; ENABLE_HARDENED_RUNTIME = YES; ENABLE_USER_SCRIPT_SANDBOXING = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Mediafold/Info.plist; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks"); MARKETING_VERSION = 1.0.0; PRODUCT_BUNDLE_IDENTIFIER = com.teziovsky.mediafold; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 6.0; }; name = Debug; };
+		B09F66805AE74C5DAE319563 /* Release */ = { isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_ENTITLEMENTS = Mediafold/Mediafold.entitlements; CODE_SIGN_STYLE = Automatic; COMBINE_HIDPI_IMAGES = YES; CURRENT_PROJECT_VERSION = 1; ENABLE_APP_SANDBOX = NO; ENABLE_HARDENED_RUNTIME = YES; ENABLE_USER_SCRIPT_SANDBOXING = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Mediafold/Info.plist; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks"); MARKETING_VERSION = 1.0.0; PRODUCT_BUNDLE_IDENTIFIER = com.teziovsky.mediafold; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 6.0; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		38CB0A3263FD42C08938B9A7 /* Build configuration list for PBXProject "Mediafold" */ = { isa = XCConfigurationList; buildConfigurations = (8E2FE48FAA6D4118B74173A8 /* Debug */, 3AC4BF0363FF405EBB3FFAA3 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		CF23A07885BD4BFD886F45A3 /* Build configuration list for PBXNativeTarget "Mediafold" */ = { isa = XCConfigurationList; buildConfigurations = (50F8E5EDF5FC4F1DA671B1DA /* Debug */, B09F66805AE74C5DAE319563 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F7A8B9C0D1E24356A7B8C9D0 /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SimplyDanny/SwiftLintPlugins";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.63.3;
+			};
+		};
+		E1F2A3B4C5D6E7F800000100 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E1F2A3B4C5D6E7F800000101 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E1F2A3B4C5D6E7F800000100 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+	};
+	rootObject = FA4A3D028F5F4257A58F2621 /* Project object */;
+}

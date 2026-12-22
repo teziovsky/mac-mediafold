@@ -1,0 +1,36 @@
+---
+interface Props {
+  /** Keeps the gradient ids apart when the page has two landscapes. */
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+{/* The view from the app icon's photo, wide enough for a window. */}
+<svg class="landscape" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b6b7b"></stop>
+      <stop offset=".55" stop-color="#1f5f9f"></stop>
+      <stop offset="1" stop-color="#2a44b8"></stop>
+    </linearGradient>
+    <linearGradient id={`${id}-far`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fb0c4"></stop>
+      <stop offset="1" stop-color="#2b7fa8"></stop>
+    </linearGradient>
+    <linearGradient id={`${id}-near`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15627f"></stop>
+      <stop offset="1" stop-color="#103f66"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill={`url(#${id}-sky)`}></rect>
+  <circle cx="1310" cy="112" r="42" fill="#d9f1f6" opacity=".22"></circle>
+  <path
+    d="M0 640 150 520Q176 500 202 520L380 664 560 470Q590 440 620 470L800 650 990 440Q1020 408 1050 440L1240 636 1360 540Q1384 522 1408 540L1440 566V900H0z"
+    fill={`url(#${id}-far)`}
+    opacity=".55"></path>
+  <path
+    d="M0 760 90 690Q116 672 142 690L330 826 640 640Q672 622 704 640L960 812 1190 640Q1220 618 1250 640L1440 782V900H0z"
+    fill={`url(#${id}-near)`}></path>
+</svg>
