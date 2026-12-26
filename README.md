@@ -26,7 +26,8 @@ Mediafold is not released yet. Until it is, [build it yourself](apps/mac/README.
 
 - Browse non-empty albums (hide albums ending with a configurable suffix, default `_exported`)
 - Lazy thumbnail **views** for large albums (PhotoKit loads item metadata per album; grid rows render on demand)
-- Choose an export folder and **Organize** to copy files with progress and cancel
+- Choose an export folder and **Organize** to copy files with progress and cancel; each exported item then moves from its album to `<album><suffix>` and stays in your library
+- Optionally sort the export into year folders (Settings → Photos, off by default)
 - Files are written byte-for-byte as stored in Photos (no re-encoding, no metadata rewrite); only Finder Created/Modified are set, from the file's own EXIF capture time
 - Edited photos export their edited render by default; turn this off in Settings → Photos to export unmodified originals
 - Live Photo motion (`.MOV`) and RAW alternates are saved next to the photo with the same base name (Settings → Photos)
@@ -51,7 +52,7 @@ For organization, a file outside any year folder uses that same oldest valid dat
 
 ### Move to External Drive
 
-Start it from the home screen (it never runs on its own). Choose the two folders in Settings → External Drive: the source folder to move from and the folder on the drive to move to. Both are remembered as sandbox bookmarks; ⌘O picks another source folder for the current session only. Files keep their relative path, so `2024/IMG_0001.jpg` goes to the same place on the drive.
+Start it from the home screen, the sidebar or the summary of Organize Local Media, which uses the folder you just organized as the source for that session (it never runs on its own). Choose the two folders in Settings → External Drive: the source folder to move from and the folder on the drive to move to. Both are remembered as bookmarks; ⌘O picks another source folder for the current session only. Files keep their relative path, so `2024/IMG_0001.jpg` goes to the same place on the drive.
 
 **The check.** Opening the workflow checks the source folder with the Organize Local Media scanner and sorts every file into a bucket: *ready to move*, *need organizing*, *already on the drive*, *not media* (left in place) and *problems*. A file is ready only if it sits in the right `YYYY` (or `YYYY/Videos`) folder, its dates are consistent (a file kept in its year folder because only its file-system dates disagree counts as organized), no conversion is pending and a usable date was found. A file with no year folder above it (for example when the chosen source is a year folder itself) needs organizing: choose a folder above the year folders. Files that need work can be opened in Organize Local Media. A Live Photo's still and motion part move together as one unit.
 
@@ -76,7 +77,7 @@ Every workflow uses the same shortcuts, all listed in the menu bar. When a short
 | ⌘O | File → Open … Folder | — (folder is chosen when organizing) | choose & scan a media folder | File → Choose Source Folder for This Session…: another source for this session only (the review's Choose Source Folder… saves it in Settings) |
 | ⇧⌘R | File → Reveal in Finder | export folder | media folder | source folder |
 | ⌘R | View → Refresh | reload albums | rescan the folder | Check Again |
-| ↩ | Primary action of the current step | — | continue / convert… / organize… (confirmed first) | Choose Source Folder… (or Choose Drive Folder…) until both are set; Move N Files… (confirmed first) when files are ready; otherwise Check Again; Done on the summary |
+| ↩ | Primary action of the current step | Organize the open album (choose the export folder first) | continue / convert… / organize… (confirmed first) | Choose Source Folder… (or Choose Drive Folder…) until both are set; Move N Files… (confirmed first) when files are ready; otherwise Check Again; Done on the summary |
 | ⌘S | View → Toggle Sidebar | ✓ | ✓ | ✓ |
 | ⌘T | View → Toggle Thumbnail Display | ✓ | — | — |
 | ⌘+ / ⌘= and ⌘− | View → Larger / Smaller Thumbnails | ✓ | — | — |
@@ -85,6 +86,7 @@ Every workflow uses the same shortcuts, all listed in the menu bar. When a short
 | ⌘1…⌘9 | Albums → album 1–9 | ✓ | — | — |
 | ⌘↓ / ⌘↑ | Albums → Next / Previous Album (bound in this window only, so text fields keep them) | ✓ | — | — |
 | ←↑↓→ | Move the selection in the grid | ✓ | — | — |
+| ↑↓ or typing a name | Select an album, while the sidebar's album list has focus | ✓ | — | — |
 
 Home and Back are blocked while work that must finish (or be cancelled with its Cancel button) is running: organizing an album, scanning/converting/repairing/organizing local media or replacing its originals, or checking or moving files to the external drive.
 
@@ -104,6 +106,7 @@ On first launch (before Photos access is granted) the app shows a short explaine
 - **Excluded album suffix** — albums whose names end with this suffix are hidden (default: `_exported`); organized items move to `<album><suffix>`, so Organize is disabled while it is empty
 - **Folder for done albums** — Photos folder new `<album><suffix>` albums are created in (default: `_exported`); the folder is created if missing, existing albums are not moved, blank keeps new albums at the top level
 - **Albums shown in Export iCloud Photos** — switch an album off to hide it from the sidebar and disable Organize for it
+- **Organize into year folders** — export into a folder for the year each item was taken (default off); if the export folder's name already contains a year, everything goes directly into it
 - **Export edited versions when available** — export the edited render (default) or the unmodified original
 - **Include Live Photo videos and RAW originals** — save companion files next to the exported photo (default on)
 - **External Drive → Source / Drive folder** — the folder to move from and the folder on the drive to move to (remembered as bookmarks)

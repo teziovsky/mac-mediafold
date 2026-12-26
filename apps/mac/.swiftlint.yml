@@ -1,5 +1,5 @@
 # SwiftLint — https://realm.github.io/SwiftLint/
-# Run: npm run lint  (or build in Xcode after adding SwiftLintPlugins)
+# Run: pnpm lint  (or build in Xcode)
 
 included:
   - Mediafold

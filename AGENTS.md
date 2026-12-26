@@ -40,7 +40,8 @@ Photos, Organize Local Media, Move to External Drive) behaving the same way.
   - window-scoped keys in `Views/MainWindowKeyboardShortcuts.swift` (Esc, the ⌘= alias,
     ⌘↑/⌘↓ bound only while Export iCloud Photos is open);
   - `.defaultAction` on a step's primary button, and `.cancelAction` inside dialogs;
-  - `onKeyPress` for in-view navigation (grid arrows, Space for Quick Look, home cards).
+  - `onKeyPress` for in-view navigation (grid arrows, Space for Quick Look, arrows and typing a name in the
+    sidebar's album list).
 - **Don't take keys away from text fields.** Never make ⌘↑/⌘↓/⌘←/⌘→ or other
   text-editing keys menu shortcuts; bind them in a window that has no text fields.
 - **Esc and Back only navigate.** They never cancel running work and never change files.
@@ -54,7 +55,8 @@ Photos, Organize Local Media, Move to External Drive) behaving the same way.
 ### Workflow step screens
 
 The design mockups (43 screens, light and dark) live outside the repo, in
-`~/Developer/personal/projects/mac-mediafold-media/redesign-mockups`. Match them.
+`~/Developer/personal/projects/mac-mediafold-media/redesign-mockups`. Match them, except the `Drone*` and
+`SettingsDrone` ones: that workflow was removed. Settings → General is newer than the mockups and has none.
 
 - **Actions live in the toolbar.** Back (`BackToolbarItem`) is on the left; secondary actions
   (`SecondaryToolbarItem`, `FilterToolbarItem`), then the prominent primary action
@@ -97,8 +99,8 @@ The design mockups (43 screens, light and dark) live outside the repo, in
   from the repository root: `npm run …` is rejected by the `devEngines` check in `package.json`.
 - SwiftLint (`pnpm lint`) adds no new warnings compared with `main`.
 - `pnpm strings:check` passes (the String Catalog matches the code); `pnpm test` checks that every key has Polish.
-- Register new Swift files in `Mediafold.xcodeproj/project.pbxproj`, and remove
-  deleted ones from it.
+- Register new Swift files from `Mediafold/` in `Mediafold.xcodeproj/project.pbxproj`, and remove
+  deleted ones from it. Tests are only in the Swift package, so they need no entry.
 - Offscreen snapshots (`NSHostingView` + `cacheDisplay`) only show layout: Liquid Glass,
   materials, SF Symbols, controls and dark mode don't render. Keep such scratch tests out
   of git (`.git/info/exclude`) and delete them afterwards. Check visuals in the running
@@ -114,8 +116,9 @@ macOS-only frameworks). The Cursor Cloud VM is **Linux (Ubuntu x86_64) with no
 Xcode/Swift toolchain**, so the following **cannot** run here and require a macOS
 host with Xcode 26+:
 
-- Build: `npm run build` / `npm run run` (`xcodebuild`), and `swift build` (`swift` is absent and the module links macOS-only frameworks)
-- Tests: `npm run test` (`swift test`) — the test target links the macOS-only app module
+- Build: `pnpm build` / `pnpm run run` (`xcodebuild`), and `swift build` (`swift` is absent and the module links macOS-only frameworks)
+- Strings: `pnpm strings:sync` and `pnpm strings:check`, which build the app first
+- Tests: `pnpm test` (`swift test`): the test target links the macOS-only app module
 - Running the GUI app itself
 
 Do not attempt these on the cloud VM; they will fail on missing `xcodebuild`/`swift`
@@ -123,9 +126,11 @@ or unavailable Apple frameworks. Run build/test/run on macOS + Xcode (see `apps/
 
 ### What DOES work on the Linux cloud VM
 
-- **Lint:** `npm run lint` (and `npm run lint:fix`) work. They shell out to `swiftlint`,
+- **Lint:** `pnpm lint` (and `pnpm lint:fix`) work. They shell out to `swiftlint`,
   which has a Linux binary. SwiftLint lints Swift source as text/AST and does not need
-  the macOS frameworks, so this is the primary runnable dev task here.
+  the macOS frameworks, so this is the primary check for app code here.
+- **Website:** `pnpm install`, `pnpm landing:dev` and `pnpm landing:build` work. `pnpm landing:test` also needs
+  Playwright's Chromium and WebKit: `pnpm --filter @mediafold/landing exec playwright install --with-deps chromium webkit`.
 
 ### Gotchas
 
