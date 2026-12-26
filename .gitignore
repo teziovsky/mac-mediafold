@@ -7,8 +7,8 @@ node_modules/
 build/
 dist/
 DerivedData/
-*.xcodeproj/project.xcworkspace/xcuserdata/
-*.xcodeproj/xcuserdata/
+**/*.xcodeproj/project.xcworkspace/xcuserdata/
+**/*.xcodeproj/xcuserdata/
 *.xcuserstate
 .swiftpm
 .build/
