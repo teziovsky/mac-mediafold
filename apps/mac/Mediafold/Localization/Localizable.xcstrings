@@ -1518,6 +1518,16 @@
         }
       }
     },
+    "Albums are being exported to this folder. Try again when the export finishes.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do tego folderu trwa eksport albumów. Spróbuj ponownie po jego zakończeniu."
+          }
+        }
+      }
+    },
     "Albums are still being exported": {
       "localizations": {
         "pl": {
@@ -1930,6 +1940,16 @@
         }
       }
     },
+    "Changed since the comparison. Compare the files again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik zmienił się od porównania. Porównaj pliki jeszcze raz."
+          }
+        }
+      }
+    },
     "Check": {
       "localizations": {
         "pl": {
@@ -2336,6 +2356,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zwinięte"
+          }
+        }
+      }
+    },
+    "Compare %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównaj %@"
+          }
+        }
+      }
+    },
+    "Compare…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównaj…"
+          }
+        }
+      }
+    },
+    "Comparing the files…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównywanie plików…"
           }
         }
       }
@@ -2816,6 +2866,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie udało się utworzyć folderu %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Couldn't find a free name on the drive.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się znaleźć wolnej nazwy na dysku."
           }
         }
       }
@@ -3916,16 +3976,6 @@
         }
       }
     },
-    "Identical copies, the originals can go": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Identyczne kopie, oryginały można przenieść do Kosza"
-          }
-        }
-      }
-    },
     "If the export folder name already contains a year, everything goes directly into it.": {
       "localizations": {
         "pl": {
@@ -4212,6 +4262,16 @@
         }
       }
     },
+    "Look at both files side by side": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobacz oba pliki obok siebie"
+          }
+        }
+      }
+    },
     "macOS can read but not re-encode this video. Convert it with HandBrake or ffmpeg.": {
       "localizations": {
         "pl": {
@@ -4458,12 +4518,42 @@
         }
       }
     },
+    "Move a different file to the Trash?": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieść do Kosza inny plik?"
+          }
+        }
+      }
+    },
     "Move every file as shown in this preview": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Przenieś każdy plik tak, jak pokazano w tym podglądzie"
+          }
+        }
+      }
+    },
+    "Move Original to Trash": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś oryginał do Kosza"
+          }
+        }
+      }
+    },
+    "Move Original to Trash…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś oryginał do Kosza…"
           }
         }
       }
@@ -4481,6 +4571,32 @@
           "stringUnit": {
             "state": "translated",
             "value": "Przenoszenie"
+          }
+        }
+      }
+    },
+    "Move the original to %@/%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the original to %1$@/%2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś oryginał do %1$@/%2$@"
+          }
+        }
+      }
+    },
+    "Move the original to the Trash. The file on %@ stays.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś oryginał do Kosza. Plik na dysku %@ zostaje."
           }
         }
       }
@@ -4541,6 +4657,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Przenieś do Kosza"
+          }
+        }
+      }
+    },
+    "Move with New Name": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś z nową nazwą"
           }
         }
       }
@@ -4665,6 +4791,32 @@
           "stringUnit": {
             "state": "translated",
             "value": "Przenoszenie do Kosza oryginałów, które są już na dysku %@"
+          }
+        }
+      }
+    },
+    "Moving the original to the Trash": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenoszenie oryginału do Kosza"
+          }
+        }
+      }
+    },
+    "Moving to %@/%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moving to %1$@/%2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenoszenie do %1$@/%2$@"
           }
         }
       }
@@ -4845,6 +4997,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Żadne pliki nie wymagają konwersji."
+          }
+        }
+      }
+    },
+    "No preview": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak podglądu"
           }
         }
       }
@@ -5135,6 +5297,16 @@
         }
       }
     },
+    "On %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na dysku %@"
+          }
+        }
+      }
+    },
     "Once a day. Nothing about you or your Mac is sent.": {
       "localizations": {
         "pl": {
@@ -5165,12 +5337,32 @@
         }
       }
     },
+    "Only the names match, so look at both.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgadzają się tylko nazwy, więc obejrzyj oba."
+          }
+        }
+      }
+    },
     "Only their file-system date disagrees": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Nie zgadza się tylko ich data w systemie plików"
+          }
+        }
+      }
+    },
+    "Only these details differ: %@.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Różnią się tylko te informacje: %@."
           }
         }
       }
@@ -5543,6 +5735,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Porządkowanie plików"
+          }
+        }
+      }
+    },
+    "Original": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał"
           }
         }
       }
@@ -6695,6 +6897,16 @@
         }
       }
     },
+    "The content is the same": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zawartość jest taka sama"
+          }
+        }
+      }
+    },
     "The converted copy couldn't be decoded": {
       "localizations": {
         "pl": {
@@ -6811,6 +7023,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "dysk"
+          }
+        }
+      }
+    },
+    "The drive has files with the same names": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na dysku są pliki o tych samych nazwach"
+          }
+        }
+      }
+    },
+    "The file on %@ is not a copy of “%@”. When you empty the Trash, the original is gone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file on %1$@ is not a copy of “%2$@”. When you empty the Trash, the original is gone."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik na dysku %1$@ nie jest kopią pliku „%2$@”. Po opróżnieniu Kosza oryginał zniknie."
+          }
+        }
+      }
+    },
+    "The files are identical": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki są identyczne"
           }
         }
       }
@@ -6951,6 +7199,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie udało się bezpiecznie odczytać daty modyfikacji."
+          }
+        }
+      }
+    },
+    "The new name was taken in the meantime. Compare the files again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowa nazwa została w międzyczasie zajęta. Porównaj pliki jeszcze raz."
+          }
+        }
+      }
+    },
+    "The original can go to the Trash. The copy on %@ stays.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał może trafić do Kosza. Kopia na dysku %@ zostaje."
           }
         }
       }
@@ -7151,6 +7419,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie ma jeszcze folderu eksportu. Wybierasz go podczas porządkowania albumu (⌘E)."
+          }
+        }
+      }
+    },
+    "These are two different files": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To dwa różne pliki"
           }
         }
       }
@@ -7607,6 +7885,16 @@
         }
       }
     },
+    "With a new name, the original moves to %@.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z nową nazwą oryginał trafi do %@."
+          }
+        }
+      }
+    },
     "Work in smaller chunks if you want to check the result as you go": {
       "localizations": {
         "pl": {
@@ -7693,6 +7981,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wybierasz je samodzielnie. Zgoda nie jest potrzebna."
+          }
+        }
+      }
+    },
+    "You compared the rest, so nothing needs attention.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resztę już porównano, więc nic nie wymaga uwagi."
           }
         }
       }

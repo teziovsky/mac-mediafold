@@ -79,10 +79,10 @@ struct ExternalDriveMover: Sendable {
     static let defaultDeviceID: @Sendable (URL) -> dev_t? = { ExternalDriveMoverFileSystem.deviceID(of: $0) }
 
     private let copier: ExternalDriveCopying
-    private let trash: @Sendable (URL) throws -> Void
+    let trash: @Sendable (URL) throws -> Void
     private let flush: @Sendable (_ files: [URL], _ destinationRoot: URL) throws -> Void
     private let deviceID: @Sendable (URL) -> dev_t?
-    private let log: @Sendable (String) -> Void
+    let log: @Sendable (String) -> Void
     private let renameStrategy: ExternalDriveRenameStrategy
 
     init(copier: ExternalDriveCopying = CopyfileCopier(),
@@ -130,19 +130,21 @@ struct ExternalDriveMover: Sendable {
     }
 
     /// False when another volume now sits at the drive folder's path (the drive was swapped mid-run).
-    private func isPinnedVolume(_ destinationRoot: URL, _ destinationDevice: dev_t?) -> Bool {
+    func isPinnedVolume(_ destinationRoot: URL, _ destinationDevice: dev_t?) -> Bool {
         guard let destinationDevice else { return true }
         return deviceID(destinationRoot) == destinationDevice
     }
 
+    /// `newPaths` gives files another name on the drive, in the same folder.
     func move(_ unit: ExternalDriveUnit, sourceRoot: URL, destinationRoot: URL, destinationDevice: dev_t? = nil,
-              checkedFingerprints: [String: FileMetadataFingerprint],
+              checkedFingerprints: [String: FileMetadataFingerprint], newPaths: [String: String] = [:],
               progress: @Sendable (Int64) -> Bool) -> ExternalDriveUnitOutcome {
         guard !unit.relativePaths.isEmpty else { return .failed(Self.nothingToMoveMessage) }
         var members: [Member] = []
         for path in unit.relativePaths {
+            let destination = destinationRoot.appendingPathComponent(newPaths[path] ?? path)
             guard let checked = checkedFingerprints[path],
-                  let member = currentMember(path, sourceRoot: sourceRoot, destinationRoot: destinationRoot),
+                  let member = currentMember(path, sourceRoot: sourceRoot, destination: destination),
                   Self.sameAsChecked(member.fingerprint, checked) else {
                 return .failed(Self.changedMessage)
             }
@@ -194,14 +196,13 @@ struct ExternalDriveMover: Sendable {
         return nil
     }
 
-    private func currentMember(_ path: String, sourceRoot: URL, destinationRoot: URL) -> Member? {
+    private func currentMember(_ path: String, sourceRoot: URL, destination: URL) -> Member? {
         let source = sourceRoot.appendingPathComponent(path)
         guard let fingerprint = try? FileMetadataFingerprint.read(source, includeContent: false) else { return nil }
-        return Member(relativePath: path, source: source,
-                      destination: destinationRoot.appendingPathComponent(path), fingerprint: fingerprint)
+        return Member(relativePath: path, source: source, destination: destination, fingerprint: fingerprint)
     }
 
-    private static func sameAsChecked(_ current: FileMetadataFingerprint, _ checked: FileMetadataFingerprint) -> Bool {
+    static func sameAsChecked(_ current: FileMetadataFingerprint, _ checked: FileMetadataFingerprint) -> Bool {
         let current = FileMetadataFingerprint(
             size: current.size, creationNanoseconds: current.creationNanoseconds,
             modificationNanoseconds: current.modificationNanoseconds, flags: current.flags,

@@ -24,8 +24,8 @@ final class ExternalDriveTransferService {
     private(set) var step: ExternalDriveStep = .review
     private(set) var sourceURL: URL?
     private(set) var destination: ExternalDriveFolderResolution = .notChosen
-    private(set) var preflightState: ExternalDrivePreflight = .notChosen
-    private(set) var review: ExternalDriveReview?
+    var preflightState: ExternalDrivePreflight = .notChosen
+    var review: ExternalDriveReview?
     private(set) var isChecking = false
     /// Albums are being exported to one of the folders. `check()` runs again when an export ends.
     private(set) var isWaitingForExports = false
@@ -33,16 +33,16 @@ final class ExternalDriveTransferService {
     private(set) var checkProgress = FileDateRepairProgress()
     /// Why the last check produced no review although both folders were usable (e.g. unreadable source).
     private(set) var checkFailure: String?
-    private(set) var isTransferring = false
-    private(set) var progress = ExternalDriveProgress()
-    private(set) var summary: ExternalDriveRunSummary?
+    var isTransferring = false
+    var progress = ExternalDriveProgress()
+    var summary: ExternalDriveRunSummary?
 
-    private let mover: ExternalDriveMover
-    private let preflight: (ExternalDriveFolderResolution) -> ExternalDrivePreflight
+    let mover: ExternalDriveMover
+    let preflight: (ExternalDriveFolderResolution) -> ExternalDrivePreflight
     private let folders: (ExternalDriveFolderRole) -> ExternalDriveFolderResolution
     private let notify: @MainActor (String, String) -> Void
     private let requestNotificationPermission: @MainActor () -> Void
-    private let log: @Sendable (String) -> Void
+    let log: @Sendable (String) -> Void
 
     private var sourceOverride: URL?
     private var checkedFingerprints: [String: FileMetadataFingerprint] = [:]
@@ -50,12 +50,12 @@ final class ExternalDriveTransferService {
     /// and the runs refuse while `isRunning`, so a run's ID only changes when that run finishes.
     @ObservationIgnored
     private var operationTask: Task<Void, Never>?
-    private var operationID: UUID?
+    var operationID: UUID?
     /// `reset()` arrived during a run: clear everything once the in-flight unit has returned.
-    private var resetAfterRun = false
-    private var runControl: ExternalDriveRunControl?
-    private var runKind: ExternalDriveRunSummary.Kind?
-    private let sleepAssertion = SleepAssertion()
+    var resetAfterRun = false
+    var runControl: ExternalDriveRunControl?
+    var runKind: ExternalDriveRunSummary.Kind?
+    let sleepAssertion = SleepAssertion()
 
     init(
         mover: ExternalDriveMover = ExternalDriveMover(log: { ExternalDriveLog.shared.append($0) }),
@@ -421,7 +421,7 @@ extension ExternalDriveTransferService {
         progress.estimatedRemaining = estimatedRemaining()
     }
 
-    private func reportUnitBytes(_ bytes: Int64, base: Int64, index: Int, operationID: UUID) {
+    func reportUnitBytes(_ bytes: Int64, base: Int64, index: Int, operationID: UUID) {
         // A late, throttled report must not move the bars backwards or into the next unit.
         guard self.operationID == operationID, progress.unitIndex == index else { return }
         progress.currentFileBytesDone = max(progress.currentFileBytesDone, min(bytes, progress.currentFileBytesTotal))

@@ -5,11 +5,13 @@ struct IssueRow: View {
     let path: String
     let message: String
     var reveal: (() -> Void)?
+    var compare: ((String) -> Void)?
 
     var body: some View {
         GroupRow(path.isEmpty ? message : path, subtitle: path.isEmpty ? nil : message, minHeight: 50) {
             RowIcon(.warning, color: Palette.orange)
         } trailing: {
+            if let compare { CompareButton(path: path, compare: compare) }
             if let reveal {
                 Button("Reveal", action: reveal)
                     .buttonStyle(.small)
@@ -18,6 +20,19 @@ struct IssueRow: View {
             }
         }
         .accessibilityElement(children: .contain)
+    }
+}
+
+/// Opens the original next to the file with its name on the drive.
+struct CompareButton: View {
+    let path: String
+    let compare: (String) -> Void
+
+    var body: some View {
+        Button("Compare…") { compare(path) }
+            .buttonStyle(.small)
+            .help("Look at both files side by side")
+            .accessibilityLabel("Compare \(path)")
     }
 }
 

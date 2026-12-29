@@ -5,6 +5,8 @@ struct ExternalDriveScreen: View {
     @Environment(AppState.self) private var appState
     var service: ExternalDriveTransferService
     @State private var confirmation: Confirmation?
+    /// The files open in the Compare sheet.
+    @State private var compared: ExternalDriveUnit?
 
     private enum Phase {
         case notChosen
@@ -32,7 +34,7 @@ struct ExternalDriveScreen: View {
             switch service.step {
             case .review: review
             case .moving: ExternalDriveMoving(service: service)
-            case .summary: ExternalDriveSummary(service: service)
+            case .summary: ExternalDriveSummary(service: service, compare: compare)
             }
         }
         .toolbar {
@@ -54,6 +56,11 @@ struct ExternalDriveScreen: View {
             }
         }
         .confirmation($confirmation)
+        .sheet(item: $compared) { ExternalDriveCompareSheet(service: service, unit: $0) }
+    }
+
+    private func compare(_ relativePath: String) {
+        compared = service.unit(containing: relativePath)
     }
 
     // MARK: Review
@@ -100,7 +107,8 @@ struct ExternalDriveScreen: View {
                 ExternalDriveBuckets(
                     title: L("Files"), review: review,
                     buckets: [.ready, .needsOrganizing, .alreadyOnDestination, .notMedia, .problem],
-                    sourceURL: service.sourceURL, destinationName: name, trashOriginals: confirmTrash
+                    sourceURL: service.sourceURL, destinationName: name, compare: compare,
+                    trashOriginals: confirmTrash
                 )
             }
         }
@@ -293,6 +301,7 @@ private struct ExternalDriveMoving: View {
 
 private struct ExternalDriveSummary: View {
     var service: ExternalDriveTransferService
+    let compare: (String) -> Void
 
     private var name: String { service.destinationName }
 
@@ -304,11 +313,11 @@ private struct ExternalDriveSummary: View {
             let items = ExternalDriveText.attentionItems(summary, destinationName: name)
             if !items.isEmpty {
                 LazyRowGroup(L("Needs attention"), items: items) { item in
-                    IssueRow(path: item.relativePath, message: item.message) {
+                    IssueRow(path: item.relativePath, message: item.message, reveal: {
                         ExternalDriveReveal.file(
                             item.relativePath, source: service.sourceURL, destination: service.destination
                         )
-                    }
+                    }, compare: item.canCompare ? compare : nil)
                 }
             }
             // The buckets this run didn't touch, so nothing left behind goes unmentioned.
@@ -318,7 +327,7 @@ private struct ExternalDriveSummary: View {
                     buckets: summary.kind == .move
                         ? [.needsOrganizing, .alreadyOnDestination, .notMedia, .problem]
                         : [.needsOrganizing, .notMedia, .problem],
-                    sourceURL: service.sourceURL, destinationName: name
+                    sourceURL: service.sourceURL, destinationName: name, compare: compare
                 )
             }
         }

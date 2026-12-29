@@ -33,6 +33,15 @@ struct ExternalDriveReview: Sendable, Equatable {
         entries.filter { $0.bucket == bucket }
     }
 
+    /// Without a unit that was dealt with on its own.
+    func removing(_ unit: ExternalDriveUnit) -> ExternalDriveReview {
+        ExternalDriveReview(
+            entries: entries.filter { !unit.relativePaths.contains($0.relativePath) },
+            readyUnits: readyUnits.filter { $0.id != unit.id },
+            existingUnits: existingUnits.filter { $0.id != unit.id }
+        )
+    }
+
     var readyByteCount: Int64 {
         readyUnits.reduce(0) { $0 + $1.byteCount }
     }
@@ -79,7 +88,9 @@ struct ExternalDriveRunSummary: Equatable {
     let notAttempted: [String]
     let wasCancelled: Bool
     let stoppedReason: String?
+    /// Ids of the units the owner compared and dealt with after the run.
+    var resolved: Set<String> = []
 
-    /// Attempted units that didn't succeed, plus the ones never attempted.
-    var needAttentionCount: Int { attemptedUnits - succeededUnits + notAttempted.count }
+    /// Attempted units that didn't succeed, plus the ones never attempted, less the ones dealt with since.
+    var needAttentionCount: Int { attemptedUnits - succeededUnits + notAttempted.count - resolved.count }
 }

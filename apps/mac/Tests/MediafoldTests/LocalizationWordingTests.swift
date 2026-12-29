@@ -62,7 +62,7 @@ final class LocalizationWordingTests: XCTestCase {
         XCTAssertEqual(L("Language"), "Język")
         XCTAssertEqual(L("Not media, left in place"), "To nie multimedia, zostają na miejscu")
         XCTAssertEqual(
-            L("Identical copies, the originals can go"), "Identyczne kopie, oryginały można przenieść do Kosza"
+            L("The drive has files with the same names"), "Na dysku są pliki o tych samych nazwach"
         )
         XCTAssertEqual(
             L("The run couldn't start. Press Check Again (⌘R) and try again."),

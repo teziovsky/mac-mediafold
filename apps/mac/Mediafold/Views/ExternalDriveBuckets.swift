@@ -8,6 +8,7 @@ struct ExternalDriveBuckets: View {
     let buckets: [ExternalDriveBucket]
     let sourceURL: URL?
     let destinationName: String
+    let compare: (String) -> Void
     /// nil after a run, when the rows only say what was left out.
     var trashOriginals: (() -> Void)?
     @State private var expanded: Set<ExternalDriveBucket> = [.problem]
@@ -96,6 +97,7 @@ struct ExternalDriveBuckets: View {
             EmptyView()
         } trailing: {
             RowValue(AppText.size(entry.byteCount))
+            if bucket == .alreadyOnDestination { CompareButton(path: entry.relativePath, compare: compare) }
             Button("Reveal") { ExternalDriveReveal.file(entry.relativePath, source: sourceURL) }
                 .buttonStyle(.small)
                 .help("Reveal in Finder")
@@ -116,7 +118,7 @@ struct ExternalDriveBuckets: View {
     private func bucketSubtitle(_ bucket: ExternalDriveBucket) -> String? {
         switch bucket {
         case .needsOrganizing: L("Wrong dates, conversions or folders")
-        case .alreadyOnDestination: L("Identical copies, the originals can go")
+        case .alreadyOnDestination: L("The drive has files with the same names")
         case .ready, .notMedia, .problem: nil
         }
     }

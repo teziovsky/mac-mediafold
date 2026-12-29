@@ -137,6 +137,7 @@ struct FileMetadataFingerprint: Equatable, Sendable {
         defer { try? handle.close() }
         var hasher = SHA256()
         while let chunk = try handle.read(upToCount: chunkSize), !chunk.isEmpty {
+            try Task.checkCancellation()
             hasher.update(data: chunk)
         }
         return Data(hasher.finalize())
