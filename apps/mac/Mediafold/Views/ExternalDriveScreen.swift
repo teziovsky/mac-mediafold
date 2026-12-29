@@ -6,7 +6,7 @@ struct ExternalDriveScreen: View {
     var service: ExternalDriveTransferService
     @State private var confirmation: Confirmation?
     /// The files open in the Compare sheet.
-    @State private var compared: ExternalDriveUnit?
+    @State private var compared: ExternalDriveCompareQueue?
 
     private enum Phase {
         case notChosen
@@ -56,11 +56,16 @@ struct ExternalDriveScreen: View {
             }
         }
         .confirmation($confirmation)
-        .sheet(item: $compared) { ExternalDriveCompareSheet(service: service, unit: $0) }
+        .sheet(item: $compared) { ExternalDriveCompareSheet(service: service, queue: $0) }
     }
 
-    private func compare(_ relativePath: String) {
-        compared = service.unit(containing: relativePath)
+    private func compare(_ relativePaths: [String]) {
+        let units = service.units(containing: relativePaths)
+        guard !units.isEmpty else { return }
+        let size = appState.mainWindow.flatMap { window in
+            window.screen.map { CompareSheetSize.fitting(window: window.frame, in: $0.visibleFrame) }
+        }
+        compared = ExternalDriveCompareQueue(units: units, size: size ?? .minimum)
     }
 
     // MARK: Review
@@ -301,7 +306,7 @@ private struct ExternalDriveMoving: View {
 
 private struct ExternalDriveSummary: View {
     var service: ExternalDriveTransferService
-    let compare: (String) -> Void
+    let compare: ([String]) -> Void
 
     private var name: String { service.destinationName }
 
@@ -318,6 +323,11 @@ private struct ExternalDriveSummary: View {
                             item.relativePath, source: service.sourceURL, destination: service.destination
                         )
                     }, compare: item.canCompare ? compare : nil)
+                } trailer: {
+                    EmptyView()
+                } accessory: {
+                    let comparable = items.filter(\.canCompare).map(\.relativePath)
+                    if comparable.count > 1 { CompareAllButton { compare(comparable) } }
                 }
             }
             // The buckets this run didn't touch, so nothing left behind goes unmentioned.

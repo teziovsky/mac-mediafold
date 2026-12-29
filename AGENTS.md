@@ -77,8 +77,9 @@ The design mockups (43 screens, light and dark) live outside the repo, in
   `.confirmation($item)`, where both Return and Esc cancel. The button label ends with
   "…" (e.g. "Organize 12 Files…"). Export iCloud Photos is the exception (owner's choice): Organize
   on an album linked to a folder, and "Organize N Albums", start without a question.
-  The *Compare…* sheet of Move to External Drive is itself such a question (Return and Esc close it); it
-  asks once more only before trashing an original that differs from the file on the drive.
+  The *Compare…* sheet of Move to External Drive is itself such a question (Return and Esc close it, and
+  in *Compare All…* Return skips to the next file); it asks once more only before trashing an original that
+  differs from the file on the drive.
 - Step state lives in the service or coordinator (`LocalPhotosService.workflowStep`,
   `ExternalDriveTransferService.step`), not in view `@State`, so commands can drive it.
 - Home and Back buttons stay enabled and go through `appState.run(...)`, so a blocked

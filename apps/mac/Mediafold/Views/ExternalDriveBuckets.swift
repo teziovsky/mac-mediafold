@@ -8,7 +8,7 @@ struct ExternalDriveBuckets: View {
     let buckets: [ExternalDriveBucket]
     let sourceURL: URL?
     let destinationName: String
-    let compare: (String) -> Void
+    let compare: ([String]) -> Void
     /// nil after a run, when the rows only say what was left out.
     var trashOriginals: (() -> Void)?
     @State private var expanded: Set<ExternalDriveBucket> = [.problem]
@@ -66,6 +66,9 @@ struct ExternalDriveBuckets: View {
                 Button("Open in Local Media", action: appState.openSourceInLocalMedia)
                     .buttonStyle(.small)
                     .help("Fix dates, conversions and folders for the files that need organizing")
+            }
+            if bucket == .alreadyOnDestination, count > 1 {
+                CompareAllButton { compare(review.entries(in: bucket).map(\.relativePath)) }
             }
             if bucket == .alreadyOnDestination, let trashOriginals {
                 Button("Trash Originals…", action: trashOriginals)

@@ -9,6 +9,12 @@ extension ExternalDriveTransferService {
         return (review.existingUnits + review.readyUnits).first { $0.relativePaths.contains(relativePath) }
     }
 
+    /// The units of the listed files, each once and in the order of the list.
+    func units(containing relativePaths: [String]) -> [ExternalDriveUnit] {
+        var seen: Set<String> = []
+        return relativePaths.compactMap(unit(containing:)).filter { seen.insert($0.id).inserted }
+    }
+
     func compare(_ unit: ExternalDriveUnit) async -> Result<ExternalDriveComparison, ExternalDriveCompareFailure> {
         guard let source = sourceURL, case let .resolved(destinationRoot) = destination else {
             return .failure(.init(message: L("\(destinationName) wasn't reachable")))

@@ -59,4 +59,18 @@ enum ComparedFilePreview {
             fileAt: url, size: size, scale: scale, representationTypes: .thumbnail)
         return try? await QLThumbnailGenerator.shared.generateBestRepresentation(for: request).nsImage
     }
+
+    /// The picture with its own pixels, turned upright, for looking at details. nil for a video.
+    @concurrent
+    static func fullSize(of url: URL) async -> NSImage? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            // Enough for a 48 megapixel picture; a larger panorama is scaled down to it.
+            kCGImageSourceThumbnailMaxPixelSize: 8_064
+        ]
+        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+        return NSImage(cgImage: image, size: CGSize(width: image.width, height: image.height))
+    }
 }

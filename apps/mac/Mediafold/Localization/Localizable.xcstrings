@@ -2370,6 +2370,32 @@
         }
       }
     },
+    "Compare %@, %lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare %1$@, %2$lld of %3$lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównaj %1$@, %2$lld z %3$lld"
+          }
+        }
+      }
+    },
+    "Compare All…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównaj wszystkie…"
+          }
+        }
+      }
+    },
     "Compare…": {
       "localizations": {
         "pl": {
@@ -3612,6 +3638,16 @@
         }
       }
     },
+    "Fit": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopasuj"
+          }
+        }
+      }
+    },
     "Fix %lld dates?": {
       "localizations": {
         "en": {
@@ -4116,6 +4152,16 @@
         }
       }
     },
+    "Leave this file as it is and go on (↩)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zostaw ten plik bez zmian i przejdź dalej (↩)"
+          }
+        }
+      }
+    },
     "legacy video to %@ with %@": {
       "localizations": {
         "en": {
@@ -4268,6 +4314,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zobacz oba pliki obok siebie"
+          }
+        }
+      }
+    },
+    "Look at each pair of files, one after another": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobacz każdą parę plików, jedną po drugiej"
           }
         }
       }
@@ -5939,6 +5995,16 @@
         }
       }
     },
+    "Pinch or double-click to zoom. Both pictures move together.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozsuń palce albo kliknij dwa razy, żeby powiększyć. Oba zdjęcia przesuwają się razem."
+          }
+        }
+      }
+    },
     "Preview": {
       "localizations": {
         "pl": {
@@ -6651,6 +6717,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pokaż pliki w tym folderze"
+          }
+        }
+      }
+    },
+    "Show the whole pictures": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż całe zdjęcia"
           }
         }
       }
@@ -7991,6 +8067,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resztę już porównano, więc nic nie wymaga uwagi."
+          }
+        }
+      }
+    },
+    "Zoom in": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiększ"
+          }
+        }
+      }
+    },
+    "Zoom in. You can also pinch or double-click a picture.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiększ. Możesz też rozsunąć palce na gładziku albo kliknąć zdjęcie dwa razy."
+          }
+        }
+      }
+    },
+    "Zoom out": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomniejsz"
           }
         }
       }

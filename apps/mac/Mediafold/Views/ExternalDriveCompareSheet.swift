@@ -1,12 +1,43 @@
 import SwiftUI
 
-/// An original and the file with its name on the drive, side by side. The owner looks at both, then trashes
-/// the original, moves it with a new name, or closes the sheet and changes nothing.
+/// The files the Compare sheet goes through, and how large it can be on this screen.
+struct ExternalDriveCompareQueue: Identifiable {
+    let id = UUID()
+    let units: [ExternalDriveUnit]
+    var size = CompareSheetSize.minimum
+}
+
+/// Compares one file, or several one after another: each decision (or Skip) opens the next one.
 struct ExternalDriveCompareSheet: View {
     @Environment(\.dismiss) private var dismiss
     var service: ExternalDriveTransferService
+    let queue: ExternalDriveCompareQueue
+    @State private var index = 0
+
+    var body: some View {
+        ComparePage(service: service, unit: queue.units[index], size: queue.size, index: index,
+                    count: queue.units.count) {
+            if index + 1 < queue.units.count { index += 1 } else { dismiss() }
+        }
+        .id(index)
+    }
+}
+
+/// An original and the file with its name on the drive, side by side. The owner looks at both, then trashes
+/// the original, moves it with a new name, or goes on and changes nothing.
+private struct ComparePage: View {
+    /// Two pages look alike, so a double click on a button must not also press it on the next page.
+    private static let shortestComparing = Duration.milliseconds(600)
+
+    @Environment(\.dismiss) private var dismiss
+    var service: ExternalDriveTransferService
     let unit: ExternalDriveUnit
+    let size: CompareSheetSize
+    let index: Int
+    let count: Int
+    let next: () -> Void
     @State private var phase = Phase.comparing
+    @State private var zoom = PictureZoom()
     @State private var confirmation: Confirmation?
 
     private enum Phase: Equatable {
@@ -20,22 +51,35 @@ struct ExternalDriveCompareSheet: View {
     private var name: String { service.destinationName }
 
     var body: some View {
-        SheetFrame(title: L("Compare \((unit.id as NSString).lastPathComponent)"), width: 780) {
+        SheetFrame(title: title, width: size.width) {
             HStack(alignment: .top, spacing: 14) {
-                ComparedFile(title: L("Original"), url: service.sourceURL?.appendingPathComponent(unit.id))
-                ComparedFile(title: L("On \(name)"), url: driveFile)
+                ComparedFile(
+                    title: L("Original"), url: service.sourceURL?.appendingPathComponent(unit.id),
+                    height: size.pictureHeight, zoom: zoom)
+                ComparedFile(title: L("On \(name)"), url: driveFile, height: size.pictureHeight, zoom: zoom)
             }
-            status
+            HStack(alignment: .top, spacing: 14) {
+                status
+                zoomButtons
+            }
         } buttons: {
             buttons
         }
         .task {
-            switch await service.compare(unit) {
+            async let pause: Void? = try? Task.sleep(for: index == 0 ? .zero : Self.shortestComparing)
+            let result = await service.compare(unit)
+            _ = await pause
+            switch result {
             case let .success(comparison): phase = .compared(comparison)
             case let .failure(failure): phase = .failed(failure.message)
             }
         }
         .confirmation($confirmation)
+    }
+
+    private var title: String {
+        let file = (unit.id as NSString).lastPathComponent
+        return count == 1 ? L("Compare \(file)") : L("Compare \(file), \(index + 1) of \(count)")
     }
 
     private var driveFile: URL? {
@@ -99,13 +143,31 @@ struct ExternalDriveCompareSheet: View {
 
     // MARK: Buttons
 
+    private var zoomButtons: some View {
+        HStack(spacing: 6) {
+            Button("Fit", action: zoom.fit)
+                .disabled(!zoom.canZoomOut)
+                .help("Show the whole pictures")
+            Button(action: zoom.zoomOut) { Image(systemName: "minus.magnifyingglass") }
+                .disabled(!zoom.canZoomOut)
+                .help("Zoom out")
+                .accessibilityLabel("Zoom out")
+            Button(action: zoom.zoomIn) { Image(systemName: "plus.magnifyingglass") }
+                .disabled(!zoom.canZoomIn)
+                .help("Zoom in. You can also pinch or double-click a picture.")
+                .accessibilityLabel("Zoom in")
+        }
+        .buttonStyle(.small)
+        .fixedSize()
+    }
+
     @ViewBuilder
     private var buttons: some View {
         switch phase {
         case .comparing, .failed:
-            closeButton(L("Close")) { dismiss() }
+            leaveButtons(L("Close"))
         case let .compared(comparison):
-            closeButton(L("Cancel")) { dismiss() }
+            leaveButtons(L("Cancel"))
             switch comparison.verdict {
             case .identical:
                 trashButton(comparison).prominentGlass(isDestructive: true)
@@ -121,7 +183,22 @@ struct ExternalDriveCompareSheet: View {
         }
     }
 
-    /// Return and Esc both leave the files alone.
+    /// Neither key touches the files: Esc closes the sheet, Return closes it too or goes on to the next file.
+    @ViewBuilder
+    private func leaveButtons(_ title: String) -> some View {
+        if count == 1 {
+            closeButton(title) { dismiss() }
+        } else {
+            Button("Close", role: .cancel) { dismiss() }
+                .plainGlass()
+                .keyboardShortcut(.cancelAction)
+            Button("Skip", action: next)
+                .plainGlass()
+                .keyboardShortcut(.defaultAction)
+                .help("Leave this file as it is and go on (↩)")
+        }
+    }
+
     private func closeButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(title, role: .cancel, action: action)
             .plainGlass()
@@ -154,7 +231,7 @@ struct ExternalDriveCompareSheet: View {
         phase = .working(comparison, action)
         Task {
             switch await service.resolve(comparison, action) {
-            case .done: dismiss()
+            case .done: next()
             case .cancelled: phase = .compared(comparison)
             case let .failed(message): phase = .failed(message)
             }
@@ -164,20 +241,21 @@ struct ExternalDriveCompareSheet: View {
 
 /// One side: where the file is, how it looks and what it says about itself.
 private struct ComparedFile: View {
-    private static let height: CGFloat = 300
-
     @Environment(\.displayScale) private var displayScale
     let title: String
     let url: URL?
+    let height: CGFloat
+    let zoom: PictureZoom
     @State private var image: NSImage?
     @State private var details: ComparedFileDetails?
     @State private var isLoading = true
+    @State private var isSharp = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             picture
                 .frame(maxWidth: .infinity)
-                .frame(height: Self.height)
+                .frame(height: height)
                 .background(Palette.window)
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             HStack(alignment: .top, spacing: 8) {
@@ -202,16 +280,15 @@ private struct ComparedFile: View {
         .padding(12)
         .background(Palette.group)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .task(id: url) { await load() }
+        .task { await load() }
+        .task(id: zoom.canZoomOut) { await sharpen() }
     }
 
     @ViewBuilder
     private var picture: some View {
         if let image {
-            Image(nsImage: image)
-                .resizable()
-                .scaledToFit()
-                .accessibilityLabel(title)
+            ComparePicture(image: image, label: title, zoom: zoom)
+                .help("Pinch or double-click to zoom. Both pictures move together.")
         } else if isLoading {
             ProgressView().controlSize(.small)
         } else {
@@ -226,9 +303,18 @@ private struct ComparedFile: View {
     private func load() async {
         guard let url else { return isLoading = false }
         async let details = ComparedFileDetails.read(url)
-        image = await ComparedFilePreview.image(
-            of: url, size: CGSize(width: 340, height: Self.height), scale: displayScale)
+        let preview = await ComparedFilePreview.image(
+            of: url, size: CGSize(width: height * 1.5, height: height), scale: displayScale)
+        if !isSharp { image = preview }
         isLoading = false
         self.details = await details
+    }
+
+    /// The preview is as large as the view; the file's own pixels are read once they can be seen.
+    private func sharpen() async {
+        guard zoom.canZoomOut, !isSharp, let url,
+              let full = await ComparedFilePreview.fullSize(of: url) else { return }
+        isSharp = true
+        image = full
     }
 }

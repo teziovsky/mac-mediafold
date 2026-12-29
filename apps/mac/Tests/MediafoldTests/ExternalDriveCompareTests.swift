@@ -63,6 +63,19 @@ extension ExternalDriveTransferServiceTests {
         XCTAssertTrue(error.message.hasPrefix("Couldn't compare 2024/a.jpg with the drive: "), error.message)
     }
 
+    /// Compare All goes through the listed files in order; a Live Photo's two rows are one comparison.
+    func testUnitsOfTheListedFilesComeOnceAndInOrder() async throws {
+        let (still, motion) = ("2024/b.HEIC", "2024/b.MOV")
+        let service = makeService()
+        service.review = ExternalDriveReview(entries: [], readyUnits: [], existingUnits: [
+            ExternalDriveUnit(relativePaths: ["2024/a.jpg"], byteCount: 1),
+            ExternalDriveUnit(relativePaths: [still, motion], byteCount: 2),
+            ExternalDriveUnit(relativePaths: ["2024/c.jpg"], byteCount: 3)
+        ])
+        XCTAssertEqual(service.units(containing: ["2024/a.jpg", still, motion, "gone.jpg", "2024/c.jpg"]).map(\.id),
+                       ["2024/a.jpg", still, "2024/c.jpg"])
+    }
+
     // MARK: Trashing the original
 
     func testTrashingTheOriginalKeepsTheCopyAndClearsTheRow() async throws {

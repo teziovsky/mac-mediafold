@@ -5,7 +5,7 @@ struct IssueRow: View {
     let path: String
     let message: String
     var reveal: (() -> Void)?
-    var compare: ((String) -> Void)?
+    var compare: (([String]) -> Void)?
 
     var body: some View {
         GroupRow(path.isEmpty ? message : path, subtitle: path.isEmpty ? nil : message, minHeight: 50) {
@@ -26,13 +26,24 @@ struct IssueRow: View {
 /// Opens the original next to the file with its name on the drive.
 struct CompareButton: View {
     let path: String
-    let compare: (String) -> Void
+    let compare: ([String]) -> Void
 
     var body: some View {
-        Button("Compare…") { compare(path) }
+        Button("Compare…") { compare([path]) }
             .buttonStyle(.small)
             .help("Look at both files side by side")
             .accessibilityLabel("Compare \(path)")
+    }
+}
+
+/// Goes through every listed file, one after another.
+struct CompareAllButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button("Compare All…", action: action)
+            .buttonStyle(.small)
+            .help("Look at each pair of files, one after another")
     }
 }
 
