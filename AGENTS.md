@@ -46,8 +46,11 @@ Photos, Organize Local Media, Move to External Drive) behaving the same way.
   text-editing keys menu shortcuts; bind them in a window that has no text fields.
 - **Esc and Back only navigate.** They never cancel running work and never change files.
   While work runs they show the "busy" banner, so add every new long-running operation to
-  `busyReason()`. Esc in a text field first just leaves the field. No per-view Esc
-  handlers (`onExitCommand`, `onKeyPress(.escape)`, extra `.cancelAction` buttons).
+  `busyReason()`. Exports are the one exception: they run in `ExportQueue`, in the background, and
+  block nothing. An operation that reads or changes a whole folder must first ask
+  `exportNotice(for:)`, so it never meets an export into the same folder. Esc in a text field first
+  just leaves the field. No per-view Esc handlers (`onExitCommand`, `onKeyPress(.escape)`,
+  extra `.cancelAction` buttons).
 - Sheets, dialogs and other windows already block commands centrally
   (`modalUIIsPresented()`); views don't re-check this.
 - Keep the **Keyboard shortcuts** table in the root `README.md` in sync with any change.
@@ -61,6 +64,8 @@ The design mockups (43 screens, light and dark) live outside the repo, in
 - **Actions live in the toolbar.** Back (`BackToolbarItem`) is on the left; secondary actions
   (`SecondaryToolbarItem`, `FilterToolbarItem`), then the prominent primary action
   (`PrimaryToolbarItem`) are on the right. Never put step navigation in the content.
+- `ExportsToolbarItem()` goes right after `ToolbarSpacer(.flexible)` on every screen, so the ring of
+  the background exports is always there.
 - The content is a `ScreenColumn(step:)`: a `StepHeader` (title and one-line summary), then
   `RowGroup`s. The column starts again from the top when `step` changes, so pass the step.
 - Use `LazyRowGroup` for lists that can be long, and `EmptyScreen` when there is nothing to list yet.
@@ -70,7 +75,8 @@ The design mockups (43 screens, light and dark) live outside the repo, in
   only one per visible step.
 - Actions that change files (convert, repair, organize, replace, move) ask first with
   `.confirmation($item)`, where both Return and Esc cancel. The button label ends with
-  "…" (e.g. "Organize 12 Files…").
+  "…" (e.g. "Organize 12 Files…"). Export iCloud Photos is the exception (owner's choice): Organize
+  on an album linked to a folder, and "Organize N Albums", start without a question.
 - Step state lives in the service or coordinator (`LocalPhotosService.workflowStep`,
   `ExternalDriveTransferService.step`), not in view `@State`, so commands can drive it.
 - Home and Back buttons stay enabled and go through `appState.run(...)`, so a blocked

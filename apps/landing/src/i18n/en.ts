@@ -43,7 +43,7 @@ export const en: Copy = {
     corrected: "One file said 2025. An older date in it says 2019.",
     organized: "Organized. 2019: 4 items. 2023: 3 items. 2023/Videos: 1 item. 2024: 4 items.",
     startedOver: "All 12 files are back in the album.",
-    inTheApp: "In the app these are separate steps: export, fix dates, organize. You confirm each one.",
+    inTheApp: "In the app these are separate steps: export, fix dates, organize. Date fixes and moves wait for your OK.",
   },
   workflowsTitle: "Out of iCloud, into folders, onto a drive.",
   workflowsLead: "Three workflows. Use them one after another, or only the one you need.",

@@ -43,7 +43,7 @@ export const pl: Copy = {
     corrected: "W jednym pliku był rok 2025. Starsza data w nim to 2019.",
     organized: "Uporządkowano. 2019: 4 pliki. 2023: 3 pliki. 2023/Videos: 1 plik. 2024: 4 pliki.",
     startedOver: "Wszystkie 12 plików wróciło do albumu.",
-    inTheApp: "W aplikacji to osobne kroki: eksport, naprawa dat i porządkowanie. Każdy potwierdzasz.",
+    inTheApp: "W aplikacji to osobne kroki: eksport, naprawa dat, porządkowanie. Naprawę dat i przenoszenie najpierw potwierdzasz.",
   },
   workflowsTitle: "Z iCloud do folderów, z folderów na dysk.",
   workflowsLead: "Trzy tryby. Użyj ich po kolei albo tylko tego, którego potrzebujesz.",
