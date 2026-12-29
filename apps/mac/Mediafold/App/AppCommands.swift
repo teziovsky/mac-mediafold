@@ -15,6 +15,8 @@ enum AppCommand: Equatable {
     case toggleSidebar
     case toggleThumbnails
     case organize
+    /// Every linked album whose folder is available.
+    case organizeLinked
     case quickLook
     case largerThumbnails
     case smallerThumbnails
@@ -34,6 +36,7 @@ enum AppCommand: Equatable {
         switch self {
         case .toggleThumbnails: return L("Thumbnail display")
         case .organize: return L("Organize Album")
+        case .organizeLinked: return L("Organize Linked Albums")
         case .quickLook: return L("Quick Look")
         case .largerThumbnails, .smallerThumbnails: return L("Thumbnail size")
         case .selectAlbum, .nextAlbum, .previousAlbum: return L("Album switching")
@@ -43,7 +46,7 @@ enum AppCommand: Equatable {
 
     fileprivate var isPhotosOnly: Bool {
         switch self {
-        case .toggleThumbnails, .organize, .quickLook, .largerThumbnails, .smallerThumbnails,
+        case .toggleThumbnails, .organize, .organizeLinked, .quickLook, .largerThumbnails, .smallerThumbnails,
              .selectAlbum, .nextAlbum, .previousAlbum:
             return true
         default:
@@ -193,8 +196,11 @@ extension AppState {
     private func photosDecision(for command: AppCommand) -> CommandDecision {
         switch command {
         case .organize:
-            guard let album = selectedAlbum else { return .notice(L("Select an album first.")) }
-            return organizeDecision(for: album)
+            if let album = selectedAlbum { return organizeDecision(for: album) }
+            return .notice(albumSections.ready.isEmpty
+                ? L("Select an album first.") : L("Select an album, or press ↩ to organize every linked one."))
+        case .organizeLinked:
+            return organizeLinkedDecision()
         case .quickLook:
             return selectedMediaID == nil ? .notice(L("Select a photo first.")) : .perform
         case .toggleThumbnails, .largerThumbnails, .smallerThumbnails:
@@ -398,7 +404,10 @@ extension AppState {
     private func refreshCurrentMode() {
         switch route {
         case .photos:
-            Task { await photosService.reloadAlbums() }
+            Task {
+                await photosService.reloadAlbums()
+                await refreshSuggestions()
+            }
         case .localPhotos:
             if let directory = localPhotosService.directory {
                 localPhotosService.scan(directory: directory)
@@ -429,6 +438,8 @@ extension AppState {
             toggleThumbnailDisplayMode()
         case .organize:
             if let album = selectedAlbum { organize(album) }
+        case .organizeLinked:
+            organizeLinkedAlbums()
         case .quickLook:
             if QuickLookHelper.isPanelVisible {
                 QuickLookHelper.closePreview()

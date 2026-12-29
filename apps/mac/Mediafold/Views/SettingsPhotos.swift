@@ -17,6 +17,7 @@ struct PhotosSettings: View {
             L("Export"),
             footer: L("If the export folder name already contains a year, everything goes directly into it.")
         ) {
+            MainFolderRow(hint: L("Not chosen"))
             SettingsToggle(
                 title: L("Organize into year folders"),
                 isOn: $organizesByYear.saving { AppSettings.organizeByYearEnabled = $0 }

@@ -768,6 +768,58 @@
         }
       }
     },
+    "%lld folders have this name": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld folder has this name"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld folders have this name"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld foldery mają tę nazwę"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld folderów ma tę nazwę"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld folder ma tę nazwę"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld folderów ma tę nazwę"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld have a wrong date": {
       "localizations": {
         "en": {
@@ -958,6 +1010,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "zachowano nazwę kopii: %lld"
+          }
+        }
+      }
+    },
+    "%lld linked albums are ready": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld linked album is ready"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld linked albums are ready"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld powiązane albumy są gotowe"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld powiązanych albumów jest gotowych"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld powiązany album jest gotowy"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld powiązanych albumów jest gotowych"
+                }
+              }
+            }
           }
         }
       }
@@ -1248,6 +1352,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Na dysku %1$@ jest inny plik o tej nazwie: %2$@"
+          }
+        }
+      }
+    },
+    "A folder with this name exists: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Istnieje folder o tej nazwie: %@"
           }
         }
       }
@@ -1910,6 +2024,16 @@
         }
       }
     },
+    "Choose a folder for %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder dla albumu %@"
+          }
+        }
+      }
+    },
     "Choose a media folder": {
       "localizations": {
         "pl": {
@@ -1950,16 +2074,6 @@
         }
       }
     },
-    "Choose an album from the sidebar to review its photos before organizing.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wybierz album na pasku bocznym, aby przejrzeć jego zdjęcia przed uporządkowaniem."
-          }
-        }
-      }
-    },
     "Choose another folder (⌘O)": {
       "localizations": {
         "pl": {
@@ -1976,6 +2090,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wybierz folder na dysku…"
+          }
+        }
+      }
+    },
+    "Choose Folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder"
+          }
+        }
+      }
+    },
+    "Choose Folder…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder…"
           }
         }
       }
@@ -2010,6 +2144,16 @@
         }
       }
     },
+    "Choose the folder that holds the folders of your albums.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder, w którym są foldery Twoich albumów."
+          }
+        }
+      }
+    },
     "Choose the folder this album is always exported to.": {
       "localizations": {
         "pl": {
@@ -2036,6 +2180,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wybierz folder, do którego zostaną wyeksportowane zdjęcia i filmy z tego albumu."
+          }
+        }
+      }
+    },
+    "Choose the main folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder główny"
           }
         }
       }
@@ -3010,6 +3164,16 @@
         }
       }
     },
+    "Export every linked album, one after another": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuj wszystkie powiązane albumy, jeden po drugim"
+          }
+        }
+      }
+    },
     "Export finished": {
       "localizations": {
         "pl": {
@@ -3646,6 +3810,16 @@
         }
       }
     },
+    "Holds the folders of your albums. Folders are matched by name.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zawiera foldery Twoich albumów. Foldery są dopasowywane po nazwie."
+          }
+        }
+      }
+    },
     "Home": {
       "localizations": {
         "pl": {
@@ -3852,12 +4026,82 @@
         }
       }
     },
+    "Link": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiąż"
+          }
+        }
+      }
+    },
+    "Link %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiąż %@"
+          }
+        }
+      }
+    },
+    "Link All Matches (%@)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiąż wszystkie pasujące (%@)"
+          }
+        }
+      }
+    },
+    "Link an album to a folder, and organizing it takes one click.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiąż album z folderem, a uporządkujesz go jednym kliknięciem."
+          }
+        }
+      }
+    },
+    "Link every album that has exactly one folder with its name": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiąż każdy album, który ma dokładnie jeden folder o swojej nazwie"
+          }
+        }
+      }
+    },
+    "Linked albums are being exported.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiązane albumy są eksportowane."
+          }
+        }
+      }
+    },
     "linked to a folder": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "powiązany z folderem"
+          }
+        }
+      }
+    },
+    "Linked to a folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiązane z folderem"
           }
         }
       }
@@ -3918,6 +4162,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS nie potrafi odczytać tego filmu (nieobsługiwany kontener lub kodek). Przekonwertuj go w HandBrake lub ffmpeg."
+          }
+        }
+      }
+    },
+    "Main folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder główny"
           }
         }
       }
@@ -4469,12 +4723,32 @@
         }
       }
     },
+    "No folder yet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez folderu"
+          }
+        }
+      }
+    },
     "No incorrect dates found.": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Nie znaleziono błędnych dat."
+          }
+        }
+      }
+    },
+    "No linked albums are ready to organize.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Żaden powiązany album nie jest gotowy do uporządkowania."
           }
         }
       }
@@ -4611,6 +4885,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plik nie jest w folderze roku (wybierz folder nad folderami lat)"
+          }
+        }
+      }
+    },
+    "Not linked": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niepowiązany"
           }
         }
       }
@@ -4855,6 +5139,16 @@
         }
       }
     },
+    "Open this album": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz ten album"
+          }
+        }
+      }
+    },
     "Opens Move to External Drive": {
       "localizations": {
         "pl": {
@@ -4891,6 +5185,68 @@
           "stringUnit": {
             "state": "translated",
             "value": "Porządkuj"
+          }
+        }
+      }
+    },
+    "Organize %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkuj %@"
+          }
+        }
+      }
+    },
+    "Organize %lld Albums": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Organize %lld Album"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Organize %lld Albums"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Porządkuj %lld albumy"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Porządkuj %lld albumów"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Porządkuj %lld album"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Porządkuj %lld albumów"
+                }
+              }
+            }
           }
         }
       }
@@ -5049,6 +5405,16 @@
         }
       }
     },
+    "Organize Linked Albums": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkuj powiązane albumy"
+          }
+        }
+      }
+    },
     "Organize Local Media": {
       "localizations": {
         "pl": {
@@ -5181,6 +5547,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oryginały zastąpiono, ale nie udało się odświeżyć podglądów: %@"
+          }
+        }
+      }
+    },
+    "Other…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inny…"
           }
         }
       }
@@ -5819,22 +6195,22 @@
         }
       }
     },
-    "Select an album": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wybierz album"
-          }
-        }
-      }
-    },
     "Select an album first.": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Najpierw zaznacz album."
+          }
+        }
+      }
+    },
+    "Select an album, or press ↩ to organize every linked one.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz album albo naciśnij ↩, żeby uporządkować wszystkie powiązane."
           }
         }
       }
@@ -6389,6 +6765,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Folder %@ jest niedostępny. Podłącz dysk albo wybierz inny folder."
+          }
+        }
+      }
+    },
+    "The folder of “%@” isn't available. Connect its drive, or use Change Folder… to pick another.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder albumu „%@” jest niedostępny. Podłącz dysk albo wybierz inny za pomocą opcji „Zmień folder…”."
+          }
+        }
+      }
+    },
+    "The folders of linked albums are not available.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foldery powiązanych albumów są niedostępne."
           }
         }
       }
@@ -7003,6 +7399,16 @@
         }
       }
     },
+    "Waiting": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czeka"
+          }
+        }
+      }
+    },
     "Waiting, %lld items": {
       "localizations": {
         "en": {
@@ -7181,16 +7587,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wybierasz je samodzielnie. Zgoda nie jest potrzebna."
-          }
-        }
-      }
-    },
-    "The folder of “%@” isn't available. Connect its drive, or use Change Folder… to pick another.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Folder albumu „%@” jest niedostępny. Podłącz dysk albo wybierz inny za pomocą opcji „Zmień folder…”."
           }
         }
       }

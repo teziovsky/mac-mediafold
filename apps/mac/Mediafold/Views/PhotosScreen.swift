@@ -34,6 +34,10 @@ struct PhotosScreen: View {
                         appState.albumLinks.folders[album.id] == nil ? L("Organize…") : L("Organize"),
                         help: L("Export, move to the done album and remove from this one (⌘E)")
                     ) { appState.run(.organize) }
+                } else if readyCount > 0 {
+                    PrimaryToolbarItem(
+                        L("Organize \(readyCount) Albums"), help: L("Export every linked album, one after another")
+                    ) { appState.run(.organizeLinked) }
                 }
             }
             .alert("Quick Look Failed", isPresented: quickLookErrorBinding) {
@@ -41,6 +45,10 @@ struct PhotosScreen: View {
             } message: {
                 Text(appState.quickLookError ?? "")
             }
+    }
+
+    private var readyCount: Int {
+        photos.canAccessLibrary ? appState.albumSections.ready.count : 0
     }
 
     @ViewBuilder
@@ -72,10 +80,7 @@ struct PhotosScreen: View {
     @ViewBuilder
     private var albumPlaceholder: some View {
         if !appState.selectableAlbums.isEmpty {
-            EmptyScreen(
-                .photo, title: L("Select an album"),
-                message: L("Choose an album from the sidebar to review its photos before organizing.")
-            )
+            AlbumListView()
         } else if photos.isLoadingAlbums {
             PhotosLoadingView(message: L("Loading albums…"))
         } else {

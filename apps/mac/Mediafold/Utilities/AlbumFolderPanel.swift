@@ -27,6 +27,13 @@ enum AlbumFolderPanel {
         return panel.runModal() == .OK ? panel.url : nil
     }
 
+    static func chooseMainFolder(startingAt folder: URL?) -> URL? {
+        let panel = makePanel(startingAt: folder)
+        panel.prompt = L("Choose")
+        panel.message = L("Choose the folder that holds the folders of your albums.")
+        return panel.runModal() == .OK ? panel.url : nil
+    }
+
     private static func makePanel(startingAt folder: URL?) -> NSOpenPanel {
         let panel = NSOpenPanel()
         panel.canChooseDirectories = true

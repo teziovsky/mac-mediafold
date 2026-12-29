@@ -13,9 +13,7 @@ extension AppState {
         case nil:
             guard let choice = chooseExportFolder(panelStart(for: album)) else { return }
             setExportDirectory(choice.folder)
-            if choice.remember {
-                albumLinks.link(albumID: album.id, albumName: album.name, to: choice.folder)
-            }
+            if choice.remember { link(album, to: choice.folder) }
             exportQueue.add(album, to: choice.folder)
         }
     }
@@ -30,6 +28,12 @@ extension AppState {
     func changeFolder(for album: PhotoAlbum) {
         if case let .notice(message) = linkChangeDecision(for: album) { return showNotice(message) }
         guard let folder = chooseLinkFolder(panelStart(for: album)) else { return }
+        link(album, to: folder)
+    }
+
+    /// Also forgets the link of an album that had this name before it was deleted in Photos.
+    func link(_ album: PhotoAlbum, to folder: URL) {
+        if let old = orphanedLink(for: album) { albumLinks.unlink(albumID: old.albumID) }
         albumLinks.link(albumID: album.id, albumName: album.name, to: folder)
     }
 
@@ -64,6 +68,94 @@ extension AppState {
     }
 
     private func panelStart(for album: PhotoAlbum) -> URL? {
-        albumLinks.folders[album.id]?.url ?? albumLinks.mainFolder?.url ?? AppSettings.resolveExportDirectory()
+        albumLinks.folders[album.id]?.url ?? suggestedFolder(for: album)
+            ?? albumLinks.mainFolder?.url ?? AppSettings.resolveExportDirectory()
+    }
+}
+
+/// The album list: suggested folders, and organizing every linked album at once.
+extension AppState {
+    var albumSections: AlbumListSections {
+        let albums = selectableAlbums
+        let unlinked = albums.filter { albumLinks.folders[$0.id] == nil }
+        return .make(
+            albums: albums, folders: albumLinks.folders,
+            suggestions: Dictionary(uniqueKeysWithValues: unlinked.map { ($0.id, suggestion(for: $0)) }),
+            jobs: exportQueue.jobs
+        )
+    }
+
+    /// The one folder that has the album's name; nil when there is none, or more than one.
+    func suggestedFolder(for album: PhotoAlbum) -> URL? {
+        guard case let .one(folder) = suggestion(for: album) else { return nil }
+        return folder
+    }
+
+    private func suggestion(for album: PhotoAlbum) -> FolderSuggestion {
+        if let old = orphanedLink(for: album), let folder = albumLinks.folders[old.albumID]?.url {
+            return .one(folder)
+        }
+        return FolderSuggestion(folderIndex?.matches(albumNamed: album.name) ?? [])
+    }
+
+    private func orphanedLink(for album: PhotoAlbum) -> AlbumLink? {
+        existingLinkedAlbumIDs.flatMap { albumLinks.orphanedLink(albumNamed: album.name, existingIDs: $0) }
+    }
+
+    /// Searches the main folder again. A search that a newer one has replaced is dropped.
+    func refreshSuggestions() async {
+        suggestionsGeneration += 1
+        let generation = suggestionsGeneration
+        albumLinks.refresh()
+        let mainFolder = albumLinks.mainFolder?.url
+        let videoFolderName = AppSettings.videoFolderName
+        let linkedIDs = albumLinks.linkedAlbumIDs
+        let findExisting = existingAlbumIDs
+        let (index, existing) = await Task.detached(priority: .userInitiated) {
+            let index = mainFolder.map { folder in
+                let access = ExportDirectoryAccess(folder)
+                defer { access.end() }
+                return AlbumFolderIndex.build(root: folder, videoFolderName: videoFolderName)
+            }
+            return (index, findExisting(linkedIDs))
+        }.value
+        guard generation == suggestionsGeneration else { return }
+        // Albums linked during the search are not in the answer, but they do exist.
+        existingLinkedAlbumIDs = existing.union(albumLinks.linkedAlbumIDs.subtracting(linkedIDs))
+        folderIndex = index
+    }
+
+    /// Links every album that has exactly one folder with its name.
+    func linkAllMatches() {
+        for (album, folder) in albumSections.singleMatches { link(album, to: folder) }
+    }
+
+    /// The album list searches the new folder by itself. Returns whether one was chosen.
+    @discardableResult
+    func chooseMainFolder() -> Bool {
+        let source = AppSettings.resolveExternalDriveFolder(.source).path
+            ?? ExternalDriveFolderRole.source.suggestedPath
+        let start = albumLinks.mainFolder?.url ?? URL(fileURLWithPath: source, isDirectory: true)
+        guard let folder = askForMainFolder(start) else { return false }
+        albumLinks.setMainFolder(folder)
+        return true
+    }
+
+    func organizeLinkedDecision() -> CommandDecision {
+        if !photosService.canAccessLibrary { return .notice(L("Allow access to Photos first.")) }
+        if PhotosService.destinationAlbumTitle(forSourceAlbumNamed: "") == nil {
+            return .notice(L("Set an album suffix in Settings → Photos first."))
+        }
+        return albumSections.ready.isEmpty ? .notice(L("No linked albums are ready to organize.")) : .perform
+    }
+
+    /// Exports every linked album, one after another. One whose folder is gone stays behind, marked in the list.
+    func organizeLinkedAlbums() {
+        albumLinks.refresh()
+        let ready = albumSections.ready
+        for album in ready {
+            if let folder = albumLinks.folders[album.id]?.url { exportQueue.add(album, to: folder) }
+        }
+        if ready.isEmpty { showNotice(L("No linked albums are ready to organize.")) }
     }
 }

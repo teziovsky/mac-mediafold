@@ -38,6 +38,7 @@ final class AlbumLinkCommandTests: XCTestCase {
             self?.panels.append(start)
             return self?.answer?.folder
         }
+        state.askForMainFolder = { [weak self] _ in self?.answer?.folder }
     }
 
     override func tearDown() async throws {
@@ -143,6 +144,107 @@ final class AlbumLinkCommandTests: XCTestCase {
         XCTAssertTrue(panels.isEmpty)
     }
 
+    // MARK: Suggestions
+
+    func testSuggestionsComeFromTheMainFolder() async throws {
+        let albums = ["Nero", "Rozne", "Wakacje"].map { PhotoAlbum.test($0) }
+        try showList(of: albums)
+        let nero = try makeFolder("Main/Psy/Nero")
+        _ = try makeFolder("Main/Rozne")
+        _ = try makeFolder("Main/Imprezy/rozne")
+        await state.refreshSuggestions()
+        XCTAssertEqual(state.albumSections.singleMatches.map(\.1.path), [nero.path])
+        XCTAssertEqual(state.suggestedFolder(for: albums[0])?.path, nero.path)
+        XCTAssertNil(state.suggestedFolder(for: albums[1]))
+        XCTAssertNil(state.suggestedFolder(for: albums[2]))
+
+        state.organize(albums[0])
+        XCTAssertEqual(panels.map { $0?.path }, [nero.path], "the panel starts at the match")
+    }
+
+    /// The album was deleted in Photos and made again, so it has a new identifier.
+    func testAPreviousLinkComesFirst() async throws {
+        let nero = PhotoAlbum.test("Nero")
+        try showList(of: [nero])
+        _ = try makeFolder("Main/Nero")
+        let old = try makeFolder("Elsewhere/Nero")
+        state.albumLinks.link(albumID: "old-id", albumName: "Nero", to: old)
+        state.existingAlbumIDs = { $0.subtracting(["old-id"]) }
+        await state.refreshSuggestions()
+        XCTAssertEqual(state.suggestedFolder(for: nero)?.path, old.path)
+
+        state.link(nero, to: old)
+        XCTAssertEqual(state.albumLinks.linkedAlbumIDs, [nero.id])
+    }
+
+    func testAnEmptiedAlbumKeepsItsLink() async throws {
+        let nero = PhotoAlbum.test("Nero")
+        try showList(of: [nero])
+        state.albumLinks.link(albumID: "empty-id", albumName: "Nero", to: try makeFolder("Elsewhere/Nero"))
+        await state.refreshSuggestions()
+        XCTAssertNil(state.suggestedFolder(for: nero))
+        state.link(nero, to: try makeFolder("New"))
+        XCTAssertEqual(state.albumLinks.linkedAlbumIDs, ["empty-id", nero.id])
+    }
+
+    func testLinkAllMatchesLeavesAmbiguousAlbumsAlone() async throws {
+        let albums = ["Mia", "Nero", "Rozne"].map { PhotoAlbum.test($0) }
+        try showList(of: albums)
+        for path in ["Main/Psy/Nero", "Main/Psy/Mia", "Main/Rozne", "Main/Imprezy/Rozne"] { _ = try makeFolder(path) }
+        await state.refreshSuggestions()
+        state.linkAllMatches()
+        XCTAssertEqual(state.albumLinks.linkedAlbumIDs, ["id-Mia", "id-Nero"])
+        XCTAssertEqual(state.albumSections.unlinked.map(\.album.name), ["Rozne"])
+    }
+
+    func testChooseMainFolder() throws {
+        let main = try makeFolder("Main")
+        XCTAssertFalse(state.chooseMainFolder())
+        XCTAssertNil(state.albumLinks.mainFolder)
+        answer = (main, true)
+        XCTAssertTrue(state.chooseMainFolder())
+        XCTAssertEqual(state.albumLinks.mainFolder?.path, main.path)
+    }
+
+    // MARK: Organize Linked Albums
+
+    func testOrganizeLinkedAddsEveryReadyAlbum() async throws {
+        let albums = ["Mia", "Nero", "Psy", "Rozne"].map { PhotoAlbum.test($0) }
+        try showList(of: albums)
+        for album in [albums[3], albums[2], albums[0]] {
+            state.albumLinks.link(albumID: album.id, albumName: album.name, to: try makeFolder(album.name))
+        }
+        try FileManager.default.removeItem(at: root.appendingPathComponent("Psy"))
+        XCTAssertEqual(state.decision(for: .organizeLinked), .perform)
+
+        state.run(.organizeLinked)
+
+        XCTAssertEqual(state.exportQueue.jobs.map(\.album.name), ["Mia", "Rozne"])
+        XCTAssertTrue(panels.isEmpty)
+        assertNotice(state.decision(for: .organizeLinked), contains: "No linked albums are ready")
+    }
+
+    func testOrganizeLinkedExplainsItself() throws {
+        try showList(of: [.test("Mia")])
+        assertNotice(state.decision(for: .organizeLinked), contains: "No linked albums are ready")
+        state.albumLinks.link(albumID: "id-Mia", albumName: "Mia", to: try makeFolder("Mia"))
+        state.route = .localPhotos
+        assertNotice(state.decision(for: .organizeLinked), contains: "Export iCloud Photos")
+        state.route = .photos
+        let suffix = AppSettings.excludedAlbumSuffix
+        defer { AppSettings.excludedAlbumSuffix = suffix }
+        AppSettings.excludedAlbumSuffix = " "
+        assertNotice(state.decision(for: .organizeLinked), contains: "Set an album suffix")
+    }
+
+    func testOrganizeWithoutAnAlbumPointsToReturn() throws {
+        try showList(of: [.test("Mia")])
+        assertNotice(state.decision(for: .organize), contains: "Select an album first")
+        state.albumLinks.link(albumID: "id-Mia", albumName: "Mia", to: try makeFolder("Mia"))
+        assertNotice(state.decision(for: .organize), contains: "Select an album")
+        assertNotice(state.decision(for: .organize), contains: "↩")
+    }
+
     // MARK: Reveal
 
     func testRevealUsesTheAlbumsFolder() throws {
@@ -170,6 +272,14 @@ final class AlbumLinkCommandTests: XCTestCase {
 
     private func link(_ folder: URL) {
         state.albumLinks.link(albumID: album.id, albumName: album.name, to: folder)
+    }
+
+    /// The album list, with a main folder.
+    private func showList(of albums: [PhotoAlbum]) throws {
+        state.selectedAlbum = nil
+        state.photosService.setStateForTesting(authorization: .authorized, albums: albums)
+        state.albumLinks.setMainFolder(try makeFolder("Main"))
+        state.existingAlbumIDs = { $0 }
     }
 
     private func makeFolder(_ name: String) throws -> URL {

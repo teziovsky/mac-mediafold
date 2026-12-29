@@ -58,6 +58,13 @@ final class AppState {
     /// Asks for an album's folder, starting at the given one; injectable for tests.
     @ObservationIgnored var chooseExportFolder = AlbumFolderPanel.chooseForExport(startingAt:)
     @ObservationIgnored var chooseLinkFolder = AlbumFolderPanel.chooseLink(startingAt:)
+    @ObservationIgnored var askForMainFolder = AlbumFolderPanel.chooseMainFolder(startingAt:)
+    /// The folders below the main folder, and which linked albums are still in Photos; see `refreshSuggestions()`.
+    var folderIndex: AlbumFolderIndex?
+    var existingLinkedAlbumIDs: Set<String>?
+    @ObservationIgnored var suggestionsGeneration = 0
+    @ObservationIgnored var existingAlbumIDs: @Sendable (Set<String>) -> Set<String> =
+        PhotosService.existingAlbumIDs(among:)
     /// The export whose issues are shown in a sheet.
     var exportIssues: ExportJob?
     /// How long the green check of a clean run stays in the toolbar.
