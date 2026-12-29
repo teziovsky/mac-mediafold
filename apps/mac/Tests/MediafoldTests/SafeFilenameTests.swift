@@ -25,4 +25,18 @@ final class SafeFilenameTests: XCTestCase {
         let url = SafeFilename.fileURL(in: directory, filename: "normal.jpg")
         XCTAssertNotNil(url)
     }
+
+    /// macOS shortens /private/tmp to /tmp only for files that exist, so the new file must not be compared that way.
+    func testFileURLAcceptsNewFileInFolderUnderPrivate() throws {
+        let directory = URL(fileURLWithPath: "/private/tmp/mediafold-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        XCTAssertNotNil(SafeFilename.fileURL(in: directory, filename: "new.jpg"))
+    }
+
+    func testIsContainedRejectsPathThatClimbsOut() {
+        let directory = URL(fileURLWithPath: "/tmp/exports", isDirectory: true)
+        XCTAssertFalse(SafeFilename.isContained(directory.appendingPathComponent("../other/a.jpg"), in: directory))
+    }
 }

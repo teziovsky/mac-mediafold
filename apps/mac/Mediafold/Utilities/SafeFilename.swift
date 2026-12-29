@@ -23,8 +23,9 @@ enum SafeFilename {
     }
 
     static func isContained(_ fileURL: URL, in directory: URL) -> Bool {
-        let base = directory.standardizedFileURL.path
-        let path = fileURL.standardizedFileURL.path
+        // Not `standardizedFileURL`: it shortens /private/tmp only for files that exist, and a new file doesn't.
+        let base = directory.standardized.path
+        let path = fileURL.standardized.path
         return path == base || path.hasPrefix(base + "/")
     }
 }
