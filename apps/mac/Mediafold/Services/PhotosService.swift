@@ -273,6 +273,15 @@ final class PhotosService: NSObject {
         ).firstObject
     }
 
+    /// Which of these albums are still in Photos. Unlike `albums`, it counts empty and hidden ones.
+    nonisolated static func existingAlbumIDs(among ids: Set<String>) -> Set<String> {
+        guard !ids.isEmpty else { return [] }
+        let collections = PHAssetCollection.fetchAssetCollections(withLocalIdentifiers: Array(ids), options: nil)
+        var found: Set<String> = []
+        collections.enumerateObjects { collection, _, _ in found.insert(collection.localIdentifier) }
+        return found
+    }
+
     nonisolated private static func fetchCollection(title: String) -> PHAssetCollection? {
         let collections = PHAssetCollection.fetchAssetCollections(
             with: .album,
