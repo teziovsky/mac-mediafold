@@ -217,6 +217,22 @@ final class ExportCommandTests: XCTestCase {
         return ExportText.detail(job)
     }
 
+    /// An emptied album gives way to the album list, and its toolbar takes the popover with it.
+    func testCheckStaysWhenTheScreenChangesUnderThePopover() async {
+        let state = makeState(clearDelay: .milliseconds(200))
+        state.selectedAlbum = .test("Rozne")
+        await startExport(state, "Rozne")
+        state.isShowingExports = true
+
+        fake.finish("Rozne")
+        await eventually("Rozne ends") { state.exportQueue.status == .finished }
+        state.selectedAlbum = nil
+        state.isShowingExports = false
+
+        XCTAssertEqual(state.exportQueue.status, .finished)
+        await eventually("the check goes away") { state.exportQueue.status == .idle }
+    }
+
     private func startExport(_ state: AppState, _ name: String, count: Int = 1) async {
         state.exportQueue.add(.test(name, count: count), to: folder)
         await eventually("\(name) starts") { self.fake.started.last == name }

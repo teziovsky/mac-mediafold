@@ -11,7 +11,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 enum StopExportsAlert {
-    private static let escape: UInt16 = 53
+    /// Return, Enter on the number pad, and Esc.
+    private static let cancelKeys: Set<UInt16> = [36, 76, 53]
 
     /// True for Stop and Quit. Return and Esc both cancel.
     @MainActor
@@ -26,9 +27,9 @@ enum StopExportsAlert {
         alert.informativeText = "\(first) \(rest)"
         let cancel = alert.addButton(withTitle: L("Cancel"))
         alert.addButton(withTitle: L("Stop and Quit")).hasDestructiveAction = true
-        // A button has one key, and AppKit gives Esc only to a button named "Cancel" in English.
+        // A button has one key, and AppKit picks it by the button's name, which depends on the language.
         let monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
-            guard event.keyCode == escape else { return event }
+            guard cancelKeys.contains(event.keyCode) else { return event }
             cancel.performClick(nil)
             return nil
         }

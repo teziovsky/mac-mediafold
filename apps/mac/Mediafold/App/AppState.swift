@@ -52,9 +52,12 @@ final class AppState {
     /// The popover below the toolbar's progress ring.
     var isShowingExports = false {
         didSet {
+            if !oldValue, isShowingExports { exportsPopoverScreen = exportsScreen }
             if oldValue, !isShowingExports { exportsPopoverClosed() }
         }
     }
+    /// The screen the popover was opened on.
+    @ObservationIgnored var exportsPopoverScreen: ExportsScreen?
     /// Asks for an album's folder, starting at the given one; injectable for tests.
     @ObservationIgnored var chooseExportFolder = AlbumFolderPanel.chooseForExport(startingAt:)
     @ObservationIgnored var chooseLinkFolder = AlbumFolderPanel.chooseLink(startingAt:)

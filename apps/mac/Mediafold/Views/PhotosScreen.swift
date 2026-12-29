@@ -6,16 +6,23 @@ struct PhotosScreen: View {
     @Environment(AppState.self) private var appState
     @Environment(\.openSettings) private var openSettings
 
+    @State private var contentWidth = AlbumToolbarWidths.smallestContent
+
     private var photos: PhotosService { appState.photosService }
 
     var body: some View {
         content
+            .onGeometryChange(for: CGFloat.self, of: \.size.width) { contentWidth = $0 }
             .toolbar {
                 BackToolbarItem(help: L("Back (⌘[ or Esc)"), action: appState.closeAlbumFromToolbar)
                 if let album = appState.selectedAlbum {
-                    albumTitle(album)
-                    if let folder = appState.albumLinks.folders[album.id] {
-                        ToolbarItem(placement: .navigation) { AlbumFolderMenu(album: album, folder: folder) }
+                    let folder = appState.albumLinks.folders[album.id]
+                    let widths = AlbumToolbarWidths(contentWidth: contentWidth, hasFolder: folder != nil)
+                    albumTitle(album, maxWidth: widths.title)
+                    if let folder {
+                        ToolbarItem(placement: .navigation) {
+                            AlbumFolderMenu(album: album, folder: folder, maxWidth: widths.folder)
+                        }
                     }
                 }
                 ToolbarSpacer(.flexible)
@@ -94,7 +101,7 @@ struct PhotosScreen: View {
         }
     }
 
-    private func albumTitle(_ album: PhotoAlbum) -> some ToolbarContent {
+    private func albumTitle(_ album: PhotoAlbum, maxWidth: CGFloat) -> some ToolbarContent {
         ToolbarItem(placement: .navigation) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(album.name)
@@ -106,7 +113,11 @@ struct PhotosScreen: View {
                     .frame(height: 14)
             }
             .lineLimit(1)
+            .truncationMode(.middle)
             .padding(.leading, 6)
+            .frame(maxWidth: maxWidth, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .help(album.name)
             .accessibilityElement(children: .combine)
         }
         .sharedBackgroundVisibility(.hidden)

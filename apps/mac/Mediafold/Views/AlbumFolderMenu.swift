@@ -1,9 +1,31 @@
 import SwiftUI
 
+/// How wide the names in an album's toolbar may be. The toolbar doesn't shorten them by itself: a long one
+/// would push the buttons on the right out of a small window.
+struct AlbumToolbarWidths {
+    static let smallestContent: CGFloat = 652
+    /// The buttons on both sides, the exports' ring and the gaps.
+    private static let buttons: CGFloat = 390
+    private static let widestFolder: CGFloat = 176
+
+    let title: CGFloat
+    let folder: CGFloat
+
+    init(contentWidth: CGFloat, hasFolder: Bool) {
+        let free = max(contentWidth, Self.smallestContent) - Self.buttons
+        folder = hasFolder ? min(free / 2, Self.widestFolder) : 0
+        title = free - folder
+    }
+}
+
 /// The folder of the open album, beside its title.
 struct AlbumFolderMenu: View {
+    /// The capsule around the label, with its arrow.
+    private static let edges: CGFloat = 26
+
     let album: PhotoAlbum
     let folder: FolderAvailability
+    let maxWidth: CGFloat
 
     private var name: String { (folder.path as NSString).lastPathComponent }
 
@@ -26,8 +48,7 @@ struct AlbumFolderMenu: View {
             }
             .font(.system(size: 12))
             .padding(.horizontal, 4)
-            // Long names would push the buttons on the right out of a small window.
-            .frame(maxWidth: 150)
+            .frame(maxWidth: maxWidth - Self.edges)
         }
         .help(folder.path)
         .accessibilityLabel("Folder of this album")

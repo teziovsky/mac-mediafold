@@ -20,8 +20,16 @@ extension AppState {
 
     /// The owner has seen how a clean run ended. One with issues stays until Clear.
     func exportsPopoverClosed() {
-        if exportQueue.status.isClean { exportQueue.clear() }
+        guard exportQueue.status.isClean else { return }
+        if exportsPopoverScreen == exportsScreen {
+            exportQueue.clear()
+        } else {
+            // The screen changed and its toolbar took the popover along, perhaps before the result was seen.
+            clearExportsLater()
+        }
     }
+
+    var exportsScreen: ExportsScreen { ExportsScreen(route: route, albumID: selectedAlbum?.id) }
 
     /// The open album changes only if it is the one that ended: its items have moved to the done album.
     func albumEnded(_ albumID: String) async {
@@ -46,6 +54,11 @@ extension AppState {
     func exportsChanged() {
         // Checks the folders again, and goes on waiting when another album is exported there.
         if externalDriveService.isWaitingForExports { externalDriveService.check() }
+        clearExportsLater()
+    }
+
+    /// The check of a clean run stays for a while.
+    private func clearExportsLater() {
         exportsClearTask?.cancel()
         guard exportQueue.status.isClean else { return }
         exportsClearTask = Task {
@@ -61,6 +74,12 @@ extension AppState {
         guard let keyWindow, !(keyWindow is QLPreviewPanel) else { return false }
         return !sequence(first: keyWindow, next: \.parent).contains { $0 === mainWindow }
     }
+}
+
+/// What the toolbar with the ring belongs to: another one replaces it, and closes the popover.
+struct ExportsScreen: Equatable {
+    let route: AppRoute
+    let albumID: String?
 }
 
 /// Quitting while albums are being exported.

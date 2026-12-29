@@ -84,6 +84,8 @@ private struct ExportsPopover: View {
         .font(.system(size: 13))
         .foregroundStyle(Palette.text)
         .frame(width: 310)
+        // Glass alone takes the color of the photos below it, and the text can be hard to read.
+        .presentationBackground(Palette.sheet.opacity(0.85))
     }
 
     private var rows: some View {

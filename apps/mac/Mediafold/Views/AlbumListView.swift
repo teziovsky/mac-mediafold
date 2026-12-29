@@ -125,12 +125,17 @@ private struct UnlinkedAlbumRow: View {
     }
 
     private func folderMenu(_ folders: [URL]) -> some View {
-        Menu("Choose Folder") {
+        Menu {
             ForEach(folders, id: \.self) { folder in
                 Button(path(folder)) { appState.link(row.album, to: folder) }
             }
             Divider()
             Button("Other…") { appState.changeFolder(for: row.album) }
+        } label: {
+            HStack(spacing: 5) {
+                Text("Choose Folder")
+                Image(systemName: "chevron.down").font(.system(size: 9, weight: .semibold))
+            }
         }
         .menuStyle(.button)
         .accessibilityLabel("Choose a folder for \(row.album.name)")
