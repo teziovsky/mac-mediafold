@@ -15,12 +15,15 @@ enum StopExportsAlert {
 
     /// True for Stop and Quit. Return and Esc both cancel.
     @MainActor
-    static func run() -> Bool {
+    static func run(finishing filename: String?) -> Bool {
         let alert = NSAlert()
         alert.messageText = L("Albums are still being exported")
-        alert.informativeText = L("""
-            The item being exported is finished first. Items not exported yet stay in their albums.
+        let first = filename.map { L("“\($0)” is finished first.") } ?? L("The current item is finished first.")
+        let rest = L("""
+            A long video that is still in iCloud can take several minutes. \
+            Items not exported yet stay in their albums.
             """)
+        alert.informativeText = "\(first) \(rest)"
         let cancel = alert.addButton(withTitle: L("Cancel"))
         alert.addButton(withTitle: L("Stop and Quit")).hasDestructiveAction = true
         // A button has one key, and AppKit gives Esc only to a button named "Cancel" in English.

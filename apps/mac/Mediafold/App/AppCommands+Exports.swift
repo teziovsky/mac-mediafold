@@ -7,6 +7,11 @@ extension AppState {
         exportQueue.status == .idle ? .notice(L("No albums are being exported.")) : .perform
     }
 
+    /// Nothing can be added while the app waits for the last item before it closes.
+    func closingNotice() -> CommandDecision? {
+        exportQueue.isClosing ? .notice(L("Exports are stopping, because the app is about to close.")) : nil
+    }
+
     /// Forgets the exports that are done, and closes the popover when nothing is left in it.
     func clearExports() {
         exportQueue.clear()
@@ -63,7 +68,7 @@ extension AppState {
     /// `finish` runs once the item being written is complete, when the answer is `.terminateLater`.
     func terminateReply(finish: @escaping @MainActor () -> Void) -> NSApplication.TerminateReply {
         guard exportQueue.isRunning else { return .terminateNow }
-        guard askToStopExports() else { return .terminateCancel }
+        guard askToStopExports(exportQueue.currentFilename) else { return .terminateCancel }
         Task {
             await exportQueue.stopAndWait()
             finish()
@@ -74,7 +79,7 @@ extension AppState {
     /// Asks and stops the exports before a restart; false when the owner wants to go on.
     func prepareToQuit() async -> Bool {
         guard exportQueue.isRunning else { return true }
-        guard askToStopExports() else { return false }
+        guard askToStopExports(exportQueue.currentFilename) else { return false }
         await exportQueue.stopAndWait()
         return true
     }

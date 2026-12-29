@@ -243,6 +243,7 @@ extension AppState {
     }
 
     func organizeDecision(for album: PhotoAlbum) -> CommandDecision {
+        if let closing = closingNotice() { return closing }
         if !photosService.canAccessLibrary { return .notice(L("Allow access to Photos first.")) }
         if isAlbumOmittedFromOrganize(album) {
             return .notice(L("This album is hidden. Switch it on in Settings → Photos."))

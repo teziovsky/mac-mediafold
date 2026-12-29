@@ -21,6 +21,8 @@ final class ExportQueue {
     static let sleepThreshold = 50
 
     private(set) var jobs: [ExportJob] = []
+    /// The app is about to close and waits for the item being written, so nothing may be added.
+    private(set) var isClosing = false
     /// The album is done or stopped; called before the next one starts.
     @ObservationIgnored var onAlbumEnded: (@MainActor (String) async -> Void)?
     /// An album stopped being active, so its folder is free again.
@@ -64,14 +66,20 @@ final class ExportQueue {
         return .running(Double(current.reduce(0) { $0 + ($1.progress?.current ?? 0) }) / Double(total))
     }
 
+    /// The file being written now.
+    var currentFilename: String? {
+        let progress = jobs.first { $0.state == .exporting || $0.state == .stopping }?.progress
+        return progress.flatMap { $0.filename.isEmpty ? nil : $0.filename }
+    }
+
     func activeJob(forAlbum id: String) -> ExportJob? {
         jobs.first { $0.album.id == id && $0.isActive }
     }
 
-    /// Adds the album to the end of the queue. False when it is already there.
+    /// Adds the album to the end of the queue. False when it is already there, or the app is about to close.
     @discardableResult
     func add(_ album: PhotoAlbum, to folder: URL) -> Bool {
-        guard activeJob(forAlbum: album.id) == nil else { return false }
+        guard !isClosing, activeJob(forAlbum: album.id) == nil else { return false }
         if !isRunning {
             run += 1
             wasStopped = false
@@ -117,6 +125,9 @@ final class ExportQueue {
 
     /// Cancels everything and returns once the item being written is complete.
     func stopAndWait() async {
+        isClosing = true
+        // The app stays open when a restart fails.
+        defer { isClosing = false }
         cancelAll()
         await loop?.value
     }

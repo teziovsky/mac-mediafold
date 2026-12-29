@@ -142,6 +142,7 @@ extension AppState {
     }
 
     func organizeLinkedDecision() -> CommandDecision {
+        if let closing = closingNotice() { return closing }
         if !photosService.canAccessLibrary { return .notice(L("Allow access to Photos first.")) }
         if PhotosService.destinationAlbumTitle(forSourceAlbumNamed: "") == nil {
             return .notice(L("Set an album suffix in Settings → Photos first."))

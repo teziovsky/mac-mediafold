@@ -9,6 +9,7 @@ final class QuitDuringExportTests: XCTestCase {
     private var defaults: UserDefaults!
     private var suiteName: String!
     private var questions = 0
+    private var askedAbout: String?
     private var answer = false
     private var hasFinished = false
 
@@ -18,8 +19,9 @@ final class QuitDuringExportTests: XCTestCase {
         defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
         fake = FakeAlbumExport()
         state = AppState.test(export: fake, defaults: defaults)
-        state.askToStopExports = { [weak self] in
+        state.askToStopExports = { [weak self] filename in
             self?.questions += 1
+            self?.askedAbout = filename
             return self?.answer ?? false
         }
     }
@@ -68,6 +70,32 @@ final class QuitDuringExportTests: XCTestCase {
         XCTAssertTrue(isReady)
         XCTAssertEqual(quit(), .terminateNow, "asked only once")
         XCTAssertEqual(questions, 1)
+    }
+
+    /// The item may be a long video that is still downloading, so the question says what the app waits for.
+    func testTheQuestionNamesTheCurrentItem() async {
+        await startExports()
+        fake.progress("Rozne", 0, of: 1, filename: "IMG_1234.MOV")
+        _ = quit()
+        XCTAssertEqual(askedAbout, "IMG_1234.MOV")
+    }
+
+    func testNothingIsAddedWhileTheAppCloses() async {
+        let nero = PhotoAlbum.test("Nero")
+        state.photosService.setStateForTesting(authorization: .authorized, albums: [nero])
+        await startExports()
+        answer = true
+        XCTAssertEqual(quit(), .terminateLater)
+        await eventually("the export is stopping") { self.state.exportQueue.jobs.first?.state == .stopping }
+
+        XCTAssertFalse(state.exportQueue.add(nero, to: URL(fileURLWithPath: "/tmp/export/Nero")))
+        assertNotice(state.organizeDecision(for: nero), contains: "about to close")
+        assertNotice(state.organizeLinkedDecision(), contains: "about to close")
+
+        fake.finish("Rozne")
+        await eventually("the app may quit") { self.hasFinished }
+        XCTAssertEqual(fake.started, ["Rozne"])
+        XCTAssertEqual(state.organizeDecision(for: nero), .perform, "a restart that failed leaves the app usable")
     }
 
     private func quit() -> NSApplication.TerminateReply {

@@ -40,6 +40,16 @@
         }
       }
     },
+    "“%@” is finished first.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw dokończy się eksport pliku „%@”."
+          }
+        }
+      }
+    },
     "%@ (↩)": {
       "shouldTranslate": false
     },
@@ -1378,6 +1388,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Istnieje folder o tej nazwie: %@"
+          }
+        }
+      }
+    },
+    "A long video that is still in iCloud can take several minutes. Items not exported yet stay in their albums.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Długi film, który jest jeszcze w iCloud, może zająć kilka minut. Pliki jeszcze niewyeksportowane zostaną w swoich albumach."
           }
         }
       }
@@ -3342,6 +3362,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eksporty"
+          }
+        }
+      }
+    },
+    "Exports are stopping, because the app is about to close.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport się zatrzymuje, bo aplikacja zaraz się zamknie."
           }
         }
       }
@@ -6745,6 +6775,16 @@
         }
       }
     },
+    "The current item is finished first.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw dokończy się eksport bieżącego pliku."
+          }
+        }
+      }
+    },
     "The directory could not be enumerated.": {
       "localizations": {
         "pl": {
@@ -6871,16 +6911,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie udało się zaktualizować metadanych obrazu bez ponownego kodowania (%@)."
-          }
-        }
-      }
-    },
-    "The item being exported is finished first. Items not exported yet stay in their albums.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eksport bieżącego pliku najpierw się dokończy. Pliki jeszcze niewyeksportowane zostaną w swoich albumach."
           }
         }
       }

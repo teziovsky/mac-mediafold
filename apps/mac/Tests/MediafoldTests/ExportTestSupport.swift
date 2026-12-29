@@ -23,8 +23,8 @@ final class FakeAlbumExport {
         ))
     }
 
-    func progress(_ name: String, _ current: Int, of total: Int) {
-        report[name]?(.test(current, of: total))
+    func progress(_ name: String, _ current: Int, of total: Int, filename: String = "") {
+        report[name]?(.test(current, of: total, filename: filename))
     }
 
     /// Ends the export; without a result the album is done, or cancelled if the queue asked for that.
@@ -35,10 +35,11 @@ final class FakeAlbumExport {
 
 extension OrganizeProgress {
     static func test(
-        _ current: Int, of total: Int, failed: Int = 0, isComplete: Bool = false, wasCancelled: Bool = false
+        _ current: Int, of total: Int, filename: String = "", failed: Int = 0, isComplete: Bool = false,
+        wasCancelled: Bool = false
     ) -> OrganizeProgress {
         OrganizeProgress(
-            current: current, total: total, filename: "", failedCount: failed, skippedCount: 0,
+            current: current, total: total, filename: filename, failedCount: failed, skippedCount: 0,
             movedCount: current - failed, isComplete: isComplete, wasCancelled: wasCancelled
         )
     }

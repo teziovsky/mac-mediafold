@@ -84,6 +84,13 @@ final class LanguageOverrideTests: XCTestCase {
         ))
         await model.restart { false }
         XCTAssertEqual(events, [])
+
+        await model.restart {
+            try? await Task.sleep(for: .milliseconds(20))
+            events.append("exports ended")
+            return true
+        }
+        XCTAssertEqual(events, ["exports ended", "relaunch", "terminate"])
     }
 
     func testRestartDoesNotTerminateWhenRelaunchFails() async {
