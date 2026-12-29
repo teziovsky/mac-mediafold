@@ -154,13 +154,11 @@ final class LanguageOverrideTests: XCTestCase {
     func testOrganizeTitlesInPolish() {
         AppStrings.language = "pl"
         defer { AppStrings.language = "en" }
-        XCTAssertEqual(OrganizeSheet.runningTitle(albumName: nil), "Porządkowanie albumu")
-        XCTAssertEqual(OrganizeSheet.runningTitle(albumName: "Wakacje"), "Porządkowanie albumu: Wakacje")
         let progress = OrganizeProgress(
             current: 12, total: 1234, filename: "", failedCount: 0, skippedCount: 0, movedCount: 1200,
             isComplete: true, wasCancelled: false
         )
-        XCTAssertEqual(OrganizeSheet.resultTitle(progress: progress), "Uporządkowano 1200 z 1234")
-        XCTAssertEqual(OrganizeSheet.resultTitle(progress: nil), "Nic nie uporządkowano")
+        XCTAssertEqual(ExportIssuesSheet.resultTitle(progress: progress), "Uporządkowano 1200 z 1234")
+        XCTAssertEqual(ExportIssuesSheet.resultTitle(progress: nil), "Nic nie uporządkowano")
     }
 }

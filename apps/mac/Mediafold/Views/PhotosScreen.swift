@@ -9,7 +9,6 @@ struct PhotosScreen: View {
     private var photos: PhotosService { appState.photosService }
 
     var body: some View {
-        @Bindable var appState = appState
         content
             .toolbar {
                 BackToolbarItem(help: L("Back (⌘[ or Esc)"), action: appState.closeAlbumFromToolbar)
@@ -32,10 +31,6 @@ struct PhotosScreen: View {
                         L("Organize"), help: L("Export, move to the done album and remove from this one (⌘E)")
                     ) { appState.run(.organize) }
                 }
-            }
-            .sheet(isPresented: $appState.showOrganizeSheet) {
-                OrganizeSheet()
-                    .environment(appState)
             }
             .alert("Quick Look Failed", isPresented: quickLookErrorBinding) {
                 Button("OK", role: .cancel) { appState.quickLookError = nil }

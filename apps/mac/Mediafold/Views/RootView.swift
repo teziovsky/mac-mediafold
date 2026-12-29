@@ -50,6 +50,7 @@ private struct MainWindowView: View {
         // 588 plus the 52-point toolbar: the window goes down to 900 × 640, wider with a wider sidebar.
         .frame(minWidth: 900 + SidebarView.extraWidth, maxWidth: .infinity, minHeight: 588, maxHeight: .infinity)
         .animation(.smooth(duration: 0.2), value: appState.notice)
+        .sheet(item: $appState.exportIssues) { ExportIssuesSheet(job: $0) }
     }
 
     @ViewBuilder

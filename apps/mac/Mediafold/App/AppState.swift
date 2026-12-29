@@ -11,7 +11,6 @@ enum MediaGridMoveDirection: Sendable {
 @Observable
 final class AppState {
     let photosService = PhotosService()
-    let organizeExporter = OrganizeExporter()
     /// Which folder each album is exported to.
     let albumLinks: AlbumLinkStore
     /// The albums being exported in the background.
@@ -45,7 +44,6 @@ final class AppState {
     var selectedMediaID: String?
     var mediaError: String?
     var quickLookError: String?
-    var showOrganizeSheet = false
     var thumbnailDisplayMode: ThumbnailDisplayMode = AppSettings.thumbnailDisplayMode
     var omittedFromOrganizeAlbumIDs: Set<String> = AppSettings.omittedFromOrganizeAlbumIDs
     var mediaGridColumnCount = AppSettings.mediaGridColumnCount
@@ -65,11 +63,11 @@ final class AppState {
 
     init(albumLinks: AlbumLinkStore = AlbumLinkStore(), exportQueue: ExportQueue? = nil) {
         self.albumLinks = albumLinks
-        self.exportQueue = exportQueue ?? ExportQueue { _, _, _ in
-            AlbumExportResult(progress: .none, error: "Not available")
-        }
+        let exporter = OrganizeExporter(photosService: photosService)
+        self.exportQueue = exportQueue ?? ExportQueue { await exporter.export($0, to: $1, progress: $2) }
         isPresentingModalUI = { [weak self] in self?.modalUIIsPresented() ?? false }
         self.exportQueue.onChange = { [weak self] in self?.exportsChanged() }
+        self.exportQueue.onAlbumEnded = { [weak self] in await self?.albumEnded($0) }
     }
 
     var selectableAlbums: [PhotoAlbum] {
@@ -280,49 +278,11 @@ final class AppState {
             && PhotosService.destinationAlbumTitle(forSourceAlbumNamed: album.name) != nil
     }
 
-    /// Shows the export folder picker, then exports and organizes into the chosen folder.
-    func promptExportDirectoryAndOrganize() {
-        guard prepareOrganize() else { return }
-        guard promptExportDirectory() else { return }
-        startOrganize()
-    }
-
-    func startOrganize() {
-        guard prepareOrganize() else { return }
-        guard AppSettings.resolveExportDirectory() != nil else { return }
-        showOrganizeSheet = true
-        guard let exportURL = AppSettings.resolveExportDirectory(),
-              let album = selectedAlbum else { return }
-
-        let sourceAlbumID = album.id
-        let assets = currentAlbumAssets
-        organizeExporter.organize(
-            items: mediaItems,
-            assetsByID: assets,
-            sourceAlbum: album,
-            to: exportURL,
-            photosService: photosService
-        ) { [weak self] in
-            guard let self else { return }
-            if selectableAlbums.contains(where: { $0.id == sourceAlbumID }) {
-                if let refreshed = selectableAlbums.first(where: { $0.id == sourceAlbumID }) {
-                    await selectAlbum(refreshed)
-                }
-            } else {
-                await selectAlbum(nil)
-            }
-        }
-    }
-
-    @discardableResult
-    private func prepareOrganize() -> Bool {
-        guard canOrganizeSelectedAlbum, let album = selectedAlbum, !isAlbumOmittedFromOrganize(album) else {
-            return false
-        }
-        guard photosService.canAccessLibrary else { return false }
-        guard !mediaItems.isEmpty else { return false }
-        guard !organizeExporter.isRunning else { return false }
-        return true
+    /// Asks for the export folder, then exports the open album into it in the background.
+    func organizeSelectedAlbum() {
+        guard canOrganizeSelectedAlbum, let album = selectedAlbum, promptExportDirectory(),
+              let folder = AppSettings.resolveExportDirectory() else { return }
+        exportQueue.add(album, to: folder)
     }
 
     @discardableResult

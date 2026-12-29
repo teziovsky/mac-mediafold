@@ -134,10 +134,7 @@ final class ExportQueue {
 
     private func export(_ job: ExportJob) async {
         guard folderExists(job.folder) else {
-            let name = job.folder.lastPathComponent
-            return await end(job, .failed(
-                L("The folder “\(name)” is not available. Connect the drive or choose another folder.")
-            ))
+            return await end(job, .failed(ExportJob.folderUnavailable(job.folder)))
         }
         update(job.id) {
             $0.state = .exporting

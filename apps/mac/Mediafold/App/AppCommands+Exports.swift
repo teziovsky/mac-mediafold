@@ -18,6 +18,12 @@ extension AppState {
         if exportQueue.status == .finished { exportQueue.clear() }
     }
 
+    /// The open album changes only if it is the one that ended: its items have moved to the done album.
+    func albumEnded(_ albumID: String) async {
+        guard selectedAlbum?.id == albumID else { return }
+        await selectAlbum(selectableAlbums.first { $0.id == albumID })
+    }
+
     /// An album left the queue.
     func exportsChanged() {
         exportsClearTask?.cancel()

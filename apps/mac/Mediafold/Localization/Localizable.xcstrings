@@ -4,6 +4,16 @@
     "": {
       "shouldTranslate": false
     },
+    "“%@” is already being exported or waiting. See Show Exports (⌥⌘E).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album „%@” jest już eksportowany lub czeka. Zobacz Pokaż eksporty (⌥⌘E)."
+          }
+        }
+      }
+    },
     "%@ (↩)": {
       "shouldTranslate": false
     },
@@ -2470,16 +2480,6 @@
         }
       }
     },
-    "Could not access the export folder. Choose it again when organizing.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brak dostępu do folderu eksportu. Wybierz go ponownie podczas porządkowania."
-          }
-        }
-      }
-    },
     "Could not create a safe preview file path": {
       "localizations": {
         "pl": {
@@ -2840,16 +2840,6 @@
         }
       }
     },
-    "Every item is exported and moved to “%@”.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Każdy element został wyeksportowany i przeniesiony do albumu „%@”."
-          }
-        }
-      }
-    },
     "Every original had an identical copy on the drive.": {
       "localizations": {
         "pl": {
@@ -2996,16 +2986,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eksport zakończony z problemami"
-          }
-        }
-      }
-    },
-    "Export folder": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Folder eksportu"
           }
         }
       }
@@ -3726,16 +3706,6 @@
         }
       }
     },
-    "Items organized": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uporządkowane elementy"
-          }
-        }
-      }
-    },
     "Its Live Photo pair “%@” needs organizing": {
       "localizations": {
         "pl": {
@@ -4265,16 +4235,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trafi do %@ (nazwa zmieniona, bo była zajęta)"
-          }
-        }
-      }
-    },
-    "Moves to album": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Album docelowy"
           }
         }
       }
@@ -5009,16 +4969,6 @@
         }
       }
     },
-    "Organize is stopping after the item it is exporting. Wait a moment.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Porządkowanie zatrzyma się po bieżącym elemencie. Poczekaj chwilę."
-          }
-        }
-      }
-    },
     "Organize Local Media": {
       "localizations": {
         "pl": {
@@ -5055,52 +5005,12 @@
         }
       }
     },
-    "Organizing “%@” is in progress. Use Cancel in the progress window, or wait until it finishes.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trwa porządkowanie albumu „%@”. Użyj przycisku Anuluj w oknie postępu albo poczekaj na zakończenie."
-          }
-        }
-      }
-    },
-    "Organizing %@": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Porządkowanie albumu: %@"
-          }
-        }
-      }
-    },
-    "Organizing album": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Porządkowanie albumu"
-          }
-        }
-      }
-    },
     "Organizing files": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Porządkowanie plików"
-          }
-        }
-      }
-    },
-    "Organizing the album is in progress. Use Cancel in the progress window, or wait until it finishes.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trwa porządkowanie albumu. Użyj przycisku Anuluj w oknie postępu albo poczekaj na zakończenie."
           }
         }
       }
@@ -6209,16 +6119,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plik tymczasowy pozostały po przerwanej aktualizacji metadanych. Można go bezpiecznie usunąć."
-          }
-        }
-      }
-    },
-    "The album is still loading.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Album jest jeszcze wczytywany."
           }
         }
       }

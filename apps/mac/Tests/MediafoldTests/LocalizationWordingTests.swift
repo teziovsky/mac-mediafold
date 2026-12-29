@@ -55,7 +55,6 @@ final class LocalizationWordingTests: XCTestCase {
         AppStrings.language = "pl"
         XCTAssertEqual(L("Fix at once"), "Liczba plików na raz")
         XCTAssertEqual(L("Organized"), "Uporządkowane")
-        XCTAssertEqual(L("Moves to album"), "Album docelowy")
         XCTAssertEqual(L("Organization"), "Porządkowanie")
         XCTAssertEqual(L("Organize into year folders"), "Porządkuj w folderach lat")
         XCTAssertEqual(L("Folder for done albums"), "Folder na gotowe albumy")

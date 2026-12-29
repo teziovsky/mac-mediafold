@@ -44,6 +44,10 @@ struct ExportJob: Identifiable {
         return !failures.isEmpty
     }
 
+    static func folderUnavailable(_ folder: URL) -> String {
+        L("The folder “\(folder.lastPathComponent)” is not available. Connect the drive or choose another folder.")
+    }
+
     /// Items to count in the ring: what the album has, or what it got to when it ended early.
     var itemCount: Int {
         isActive ? progress?.total ?? album.mediaCount : progress?.current ?? 0

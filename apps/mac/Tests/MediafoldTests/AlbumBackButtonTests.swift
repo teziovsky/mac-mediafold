@@ -16,23 +16,31 @@ final class AlbumBackButtonTests: XCTestCase {
         XCTAssertEqual(state.route, .photos)
     }
 
-    func testExplainsItselfWhileOrganizing() {
+    func testLeavesTheAlbumWhileExporting() async {
         let state = makeState()
-        state.organizeExporter.setRunningForTesting(true)
+        state.exportQueue.add(album, to: URL(fileURLWithPath: "/tmp/export"))
         state.selectedAlbum = album
 
         state.closeAlbumFromToolbar()
+        await eventually("the album closes") { state.selectedAlbum == nil }
 
-        XCTAssertEqual(state.selectedAlbum, album)
-        XCTAssertTrue(state.notice?.message.contains("in progress") == true, "\(String(describing: state.notice))")
+        XCTAssertNil(state.notice)
+        XCTAssertTrue(state.exportQueue.isRunning)
+        fake.finish(album.name)
+        await eventually("the export ends") { !state.exportQueue.isRunning }
     }
 
+    private let fake = FakeAlbumExport()
     private let album = PhotoAlbum(
         id: "a", name: "a", mediaCount: 1, photoCount: 1, videoCount: 0, collectionIdentifier: "a"
     )
 
     private func makeState() -> AppState {
-        let state = AppState()
+        let fake = fake
+        let state = AppState(exportQueue: ExportQueue(
+            export: { await fake.export($0, to: $1, progress: $2) }, folderExists: { _ in true },
+            notify: { _, _ in }, requestNotificationPermission: {}, isAppActive: { true }
+        ))
         state.playsAlertSound = false
         state.isPresentingModalUI = { false }
         state.route = .photos

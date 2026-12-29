@@ -44,7 +44,7 @@ final class PhotosService: NSObject {
     var errorMessage: String?
 
     private var changeObserverRegistered = false
-    /// Counted so overlapping Organize runs (cancel + restart) cannot end each other's deferral.
+    /// Counted, so a deferral that starts before another ends is not cut short.
     private var albumReloadDeferrals = 0
     private var albumIdentifiersByTitle: [String: String] = [:]
     @ObservationIgnored
@@ -97,6 +97,13 @@ final class PhotosService: NSObject {
 
     /// Coalesces `photoLibraryDidChange` reloads while Organize is moving assets
     /// (one refresh at `endDeferringAlbumReloadFromLibraryChanges`).
+    #if DEBUG
+    /// Test-only: what the commands see, without asking Photos.
+    func setStateForTesting(authorization: PhotosAuthorizationState, albums: [PhotoAlbum]) {
+        (authorizationState, self.albums) = (authorization, albums)
+    }
+    #endif
+
     func beginDeferringAlbumReloadFromLibraryChanges() {
         albumReloadDeferrals += 1
     }

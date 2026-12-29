@@ -114,10 +114,9 @@ extension AppState {
     /// What is running in the current mode, phrased for a banner; nil when idle.
     func busyReason() -> String? {
         switch route {
-        case .home:
+        case .home, .photos:
+            // Exports run in the background and block nothing; see `ExportQueue`.
             return nil
-        case .photos:
-            return organizeExporter.busyReason
         case .localPhotos:
             guard let activity = localPhotosService.activityTitle else { return nil }
             return L("\(activity) is in progress. Use Cancel, or wait until it finishes.")
@@ -236,7 +235,6 @@ extension AppState {
     }
 
     private func organizeDecision() -> CommandDecision {
-        if let busy = busyReason() { return .notice(busy) }
         guard let album = selectedAlbum else { return .notice(L("Select an album first.")) }
         if !photosService.canAccessLibrary { return .notice(L("Allow access to Photos first.")) }
         if isAlbumOmittedFromOrganize(album) {
@@ -245,8 +243,8 @@ extension AppState {
         if PhotosService.destinationAlbumTitle(forSourceAlbumNamed: album.name) == nil {
             return .notice(L("Set an album suffix in Settings → Photos first."))
         }
-        if mediaItems.isEmpty {
-            return .notice(isLoadingMedia ? L("The album is still loading.") : L("This album has no photos or videos."))
+        if exportQueue.activeJob(forAlbum: album.id) != nil {
+            return .notice(L("“\(album.name)” is already being exported or waiting. See Show Exports (⌥⌘E)."))
         }
         return .perform
     }
@@ -432,7 +430,7 @@ extension AppState {
         case .toggleThumbnails:
             toggleThumbnailDisplayMode()
         case .organize:
-            promptExportDirectoryAndOrganize()
+            organizeSelectedAlbum()
         case .quickLook:
             if QuickLookHelper.isPanelVisible {
                 QuickLookHelper.closePreview()

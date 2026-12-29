@@ -107,6 +107,64 @@ final class ExportCommandTests: XCTestCase {
         XCTAssertTrue(AppState.blocksCommands(keyWindow: settings, mainWindow: main))
     }
 
+    // MARK: Working while albums export
+
+    func testNavigationWorksWhileExporting() async {
+        let state = makeState()
+        state.photosService.setStateForTesting(authorization: .authorized, albums: [.test("Rozne"), .test("Psy")])
+        await startExport(state, "Rozne")
+        XCTAssertNil(state.busyReason())
+        let commands: [AppCommand] = [
+            .home, .back, .refresh, .openWorkflow(.localPhotos), .selectAlbum(0), .nextAlbum
+        ]
+        for command in commands {
+            XCTAssertEqual(state.decision(for: command), .perform, "\(command)")
+        }
+    }
+
+    func testOrganizeExplainsAnAlbumAlreadyInTheQueue() async {
+        let state = makeState()
+        state.photosService.setStateForTesting(authorization: .authorized, albums: [.test("Rozne")])
+        state.selectedAlbum = .test("Rozne")
+        XCTAssertEqual(state.decision(for: .organize), .perform)
+        await startExport(state, "Rozne")
+        assertNotice(state.decision(for: .organize), contains: "already being exported")
+    }
+
+    /// The export reads the album itself, so ⌘E works right after an album is picked.
+    func testOrganizeDoesNotWaitForTheGrid() {
+        let state = makeState()
+        state.photosService.setStateForTesting(authorization: .authorized, albums: [.test("Rozne")])
+        state.selectedAlbum = .test("Rozne")
+        state.isLoadingMedia = true
+        XCTAssertEqual(state.decision(for: .organize), .perform)
+    }
+
+    func testFinishingLeavesAnotherOpenAlbumAlone() async {
+        let state = makeState()
+        await startExport(state, "Rozne")
+        state.selectedAlbum = .test("Psy")
+        state.mediaItems = [MediaItem(id: "1", filename: "a.jpg", isVideo: false, creationDate: nil)]
+        state.selectedMediaID = "1"
+
+        fake.finish("Rozne")
+        await eventually("the export ends") { !state.exportQueue.isRunning }
+        try? await Task.sleep(for: .milliseconds(30))
+
+        XCTAssertEqual(state.selectedAlbum?.name, "Psy")
+        XCTAssertEqual(state.selectedMediaID, "1")
+        XCTAssertEqual(state.mediaItems.count, 1)
+    }
+
+    func testFinishingTheOpenAlbumReturnsToTheList() async {
+        let state = makeState()
+        state.selectedAlbum = .test("Rozne")
+        await startExport(state, "Rozne")
+        fake.finish("Rozne")
+        await eventually("the emptied album closes") { state.selectedAlbum == nil }
+        XCTAssertEqual(state.route, .photos)
+    }
+
     // MARK: Text
 
     func testTooltip() async {
