@@ -30,7 +30,8 @@ extension ExternalDriveTransferServiceTests {
         ])
         XCTAssertEqual(summary.notAttempted, ["2024/c.jpg"])
         XCTAssertEqual(summary.stoppedReason,
-                       "MEDIA is no longer the drive this run started on. Connect it and press Check Again (⌘R).")
+                       "MEDIA is no longer the drive this run started on. "
+                           + "Connect the right one and press Check Again (⌘R).")
         XCTAssertTrue(exists(src.appendingPathComponent("2024/b.jpg")))
         XCTAssertFalse(exists(dst.appendingPathComponent("2024/b.jpg")))
     }

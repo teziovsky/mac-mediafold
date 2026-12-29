@@ -1,10 +1,10 @@
 # Mediafold
 
-Native macOS app for organizing media. Pick a workflow on the home screen or in the sidebar, which also lists the steps of the open workflow (or its albums). Home shows whether Photos access and the archive drive are ready.
+Native macOS app for organizing media. Pick a workflow on the home screen or in the sidebar, which also lists the steps of the open workflow (or its albums). Home shows whether Photos access and the external drive are ready.
 
 - **Export iCloud Photos** — review iCloud Photos albums and export them to a folder.
-- **Organize Local Media** — convert legacy media, repair dates, and organize files into year folders.
-- **Move to External Drive** — check organized media, then move it to an archive drive with verified dates and metadata.
+- **Organize Local Media** — convert old formats, fix dates, and organize files into year folders.
+- **Move to External Drive** — check organized media, then move it to an external drive with verified dates and metadata.
 
 **Requires** macOS 26 or later. The interface is in English and Polish. Free, [MIT licensed](LICENSE). It goes online only to look for a new version, and only if you let it.
 
@@ -26,9 +26,9 @@ Mediafold is not released yet. Until it is, [build it yourself](apps/mac/README.
 
 - Browse non-empty albums (hide albums ending with a configurable suffix, default `_exported`)
 - Lazy thumbnail **views** for large albums (PhotoKit loads item metadata per album; grid rows render on demand)
-- **Organize** copies an album's files to a folder; each exported item then moves from its album to `<album><suffix>` and stays in your library
-- **Link an album to a folder** and organizing it takes one click, with no folder to choose. The album list shows where each album goes. Choose the main folder that holds the folders of your albums, and the list suggests the one with the album's name (at any depth; letter case, diacritics, spaces, `_` and `-` don't matter). **Link All Matches** accepts every suggestion that has only one candidate. A link follows a folder you move, and an album you rename
-- **Organize N Albums** exports every linked album, one after another
+- **Export** copies an album's files to a folder; each exported item then moves from its album to `<album><suffix>` and stays in your library
+- **Link an album to a folder** and exporting it takes one click, with no folder to choose. The album list shows where each album goes. Choose the main folder that holds the folders of your albums, and the list suggests the one with the album's name (at any depth; letter case, diacritics, spaces, `_` and `-` don't matter). **Link All Matches** accepts every suggestion that has only one candidate. A link follows a folder you move, and an album you rename
+- **Export N Albums** exports every linked album, one after another
 - **Exports run in the background**: browse other albums, add more of them or open another workflow. A ring in the toolbar of every screen shows the progress; click it to see each album, cancel one or all, or read what could not be exported. Cancel stops after the current item. One notification sums up the run if the app is not in front
 - A folder that is gone, in the Trash or on a disconnected drive is marked, and never created again
 - Optionally sort the export into year folders (Settings → Photos, off by default)
@@ -82,22 +82,22 @@ Every workflow uses the same shortcuts, all listed in the menu bar. When a short
 |----------|---------|----------------------|-----------------------|------------------------|
 | ⇧⌘H | Go → Home | ✓ | ✓ (scan results are discarded) | ✓ |
 | ⌘[ / Esc | Go → Back one level (Esc in a text field first leaves the field) | photo → album → home; closes Quick Look | previous step; leaves from the first step only before a scan | summary → review → home; never changes files |
-| ⌘O | File → Open … Folder | — (folders are linked in the album list, or chosen when organizing) | choose & scan a media folder | File → Choose Source Folder for This Session…: another source for this session only (the review's Choose Source Folder… saves it in Settings) |
+| ⌘O | File → Open … Folder | — (folders are linked in the album list, or chosen when exporting) | choose & scan a media folder | File → Choose Source Folder for This Session…: another source for this session only (the review's Choose Source Folder… saves it in Settings) |
 | ⇧⌘R | File → Reveal in Finder | the open album's folder; main folder on the album list; else the last used one | media folder | source folder |
 | ⌘R | View → Refresh | reload albums and search their folders again | rescan the folder | Check Again |
-| ↩ | Primary action of the current step | Organize the open album (an album without a folder asks for one first); on the album list, Organize N Albums | continue / convert… / organize… (confirmed first) | Choose Source Folder… (or Choose Drive Folder…) until both are set; Move N Files… (confirmed first) when files are ready; otherwise Check Again; Done on the summary |
+| ↩ | Primary action of the current step | Export the open album (an album without a folder asks for one first); on the album list, Export N Albums | continue / convert… / organize… (confirmed first) | Choose Source Folder… (or Choose Drive Folder…) until both are set; Move N Files… (confirmed first) when files are ready; otherwise Check Again; Done on the summary |
 | ⌘S | View → Toggle Sidebar | ✓ | ✓ | ✓ |
 | ⌘T | View → Toggle Thumbnail Display | ✓ | — | — |
 | ⌘+ / ⌘= and ⌘− | View → Larger / Smaller Thumbnails | ✓ | — | — |
 | Space / ⌘Y | View → Quick Look | ✓ | — | — |
-| ⌘E | View → Organize Album | the open album | — | — |
+| ⌘E | View → Export Album | the open album | — | — |
 | ⌥⌘E | View → Show Exports (also on Home) | ✓ | ✓ | ✓ |
 | ⌘1…⌘9 | Albums → album 1–9 | ✓ | — | — |
 | ⌘↓ / ⌘↑ | Albums → Next / Previous Album (bound in this window only, so text fields keep them) | ✓ | — | — |
 | ←↑↓→ | Move the selection in the grid | ✓ | — | — |
 | ↑↓ or typing a name | Select an album, while the sidebar's album list has focus | ✓ | — | — |
 
-View → Organize Linked Albums does the same as Organize N Albums and has no shortcut.
+View → Export Linked Albums does the same as Export N Albums and has no shortcut.
 
 Home and Back are blocked while work that must finish (or be cancelled with its Cancel button) is running: scanning/converting/repairing/organizing local media or replacing its originals, or checking or moving files to the external drive. Exporting albums blocks nothing. Quitting during an export asks first, then finishes the current item.
 
@@ -114,11 +114,11 @@ On first launch (before Photos access is granted) the app shows a short explaine
 
 - **General → Language** — System (follows macOS), English or Polish; the change applies after a restart, and the app offers to restart
 - **General → Updates** — check for updates automatically (once a day), when it last checked, and Check Now; a copy built from source does not update itself
-- **Excluded album suffix** — albums whose names end with this suffix are hidden (default: `_exported`); organized items move to `<album><suffix>`, so Organize is disabled while it is empty
+- **Excluded album suffix** — albums whose names end with this suffix are hidden (default: `_exported`); exported items move to `<album><suffix>`, so Export is disabled while it is empty
 - **Folder for done albums** — Photos folder new `<album><suffix>` albums are created in (default: `_exported`); the folder is created if missing, existing albums are not moved, blank keeps new albums at the top level
-- **Albums shown in Export iCloud Photos** — switch an album off to hide it from the sidebar and disable Organize for it
+- **Albums shown in Export iCloud Photos** — switch an album off to hide it from the sidebar and disable Export for it
 - **Main folder** — the folder that holds the folders of your albums; the album list suggests folders from it
-- **Organize into year folders** — export into a folder for the year each item was taken (default off); if the export folder's name already contains a year, everything goes directly into it
+- **Sort into year folders** — export into a folder for the year each item was taken (default off); if the export folder's name already contains a year, everything goes directly into it
 - **Export edited versions when available** — export the edited render (default) or the unmodified original
 - **Include Live Photo videos and RAW originals** — save companion files next to the exported photo (default on)
 - **External Drive → Source / Drive folder** — the folder to move from and the folder on the drive to move to (remembered as bookmarks)

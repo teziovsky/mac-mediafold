@@ -32,19 +32,19 @@ const expectInPlace = async (page: Page) => {
   expect(outside).toBe(0);
 };
 
-test("Organize sorts the album by year, and Start over puts it back", async ({ page }) => {
+test("Export sorts the album by year, and Start over puts it back", async ({ page }) => {
   await page.goto("/");
   await expectMixed(page);
   await expect(page.getByText("One file has the wrong year: 2025.")).toBeVisible();
   await expect(page.getByText("One file said 2025.")).toBeHidden();
 
-  await page.getByRole("button", { name: "Organize" }).click();
+  await page.getByRole("button", { name: "Export" }).click();
   await expectOrganized(page);
   await settled(page);
   await expectInPlace(page);
   await expect(archived(page, "2019").and(page.locator("[data-wrong]"))).toBeVisible();
   await expect(page.getByText("One file said 2025. An older date in it says 2019.")).toBeVisible();
-  await expect(page.getByText("Nothing left to organize")).toBeVisible();
+  await expect(page.getByText("Nothing left to export")).toBeVisible();
   await expect(page.locator('[data-folder="2023/Videos"]')).toContainText("1 item");
   await expect(page.getByRole("status")).toContainText("2023/Videos: 1 item");
 
@@ -87,7 +87,7 @@ test("pressed again and again while pictures are moving, nothing is left half wa
   await expectInPlace(page);
 });
 
-test("a resize after Organize keeps pictures in their folders", async ({ page }) => {
+test("a resize after Export keeps pictures in their folders", async ({ page }) => {
   await page.goto("/");
   await button(page).click();
   await page.waitForTimeout(150);
@@ -123,7 +123,7 @@ test("with reduced motion the end state is the same, without movement", async ({
 
 test("the Polish demo speaks Polish", async ({ page }) => {
   await page.goto("/pl/");
-  await page.getByRole("button", { name: "Porządkuj" }).click();
+  await page.getByRole("button", { name: "Eksportuj" }).click();
   await expect(page.getByRole("button", { name: "Od nowa" })).toBeVisible();
   await expect(page.locator('[data-folder="2019"]')).toContainText("4 pliki");
 });

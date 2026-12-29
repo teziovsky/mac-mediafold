@@ -34,10 +34,10 @@ final class ExternalDriveTextTests: XCTestCase {
         ], existingUnits: [])
         XCTAssertEqual(
             ExternalDriveText.moveConfirmationMessage(review, destinationName: "MEDIA"),
-            "Originals go to the Trash after each file is verified.\n2024/IMG_0001.jpg → MEDIA/2024/IMG_0001.jpg"
+            "Each original goes to the Trash after its copy is checked.\n2024/IMG_0001.jpg → MEDIA/2024/IMG_0001.jpg"
         )
         XCTAssertEqual(ExternalDriveText.moveConfirmationMessage(nil, destinationName: "MEDIA"),
-                       "Originals go to the Trash after each file is verified.")
+                       "Each original goes to the Trash after its copy is checked.")
     }
 
     func testAttentionItemsListFailuresThenNotAttempted() {
@@ -51,8 +51,8 @@ final class ExternalDriveTextTests: XCTestCase {
         )
         XCTAssertEqual(ExternalDriveText.attentionItems(summary, destinationName: "MEDIA"), [
             ExternalDriveAttentionItem(relativePath: "2024/b.jpg", message: "Copied, but size differs"),
-            ExternalDriveAttentionItem(relativePath: "2024/c.jpg", message: "Not attempted"),
-            ExternalDriveAttentionItem(relativePath: "2024/d.jpg", message: "Not attempted")
+            ExternalDriveAttentionItem(relativePath: "2024/c.jpg", message: "The run stopped before this file"),
+            ExternalDriveAttentionItem(relativePath: "2024/d.jpg", message: "The run stopped before this file")
         ])
     }
 

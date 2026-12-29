@@ -80,7 +80,7 @@ private struct LinkedAlbumRow: View {
                     .accessibilityLabel("Choose a folder for \(row.album.name)")
             } else {
                 RowValue(AppText.number(row.album.mediaCount))
-                Button("Organize") { appState.organize(row.album) }
+                Button(L("Export album", defaultValue: "Export")) { appState.organize(row.album) }
                     .accessibilityLabel("Organize \(row.album.name)")
             }
         }

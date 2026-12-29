@@ -38,7 +38,8 @@ struct PhotosScreen: View {
                 }
                 if let album = appState.selectedAlbum {
                     PrimaryToolbarItem(
-                        appState.albumLinks.folders[album.id] == nil ? L("Organize…") : L("Organize"),
+                        appState.albumLinks.folders[album.id] == nil
+                            ? L("Organize…") : L("Export album", defaultValue: "Export"),
                         help: L("Export, move to the done album and remove from this one (⌘E)")
                     ) { appState.run(.organize) }
                 } else if readyCount > 0 {

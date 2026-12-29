@@ -100,7 +100,7 @@ final class LocalizationTests: XCTestCase {
         )
         XCTAssertEqual(
             LocalMediaText.summaryHeader(LocalMediaOrganizationSummary(moved: 22, failed: 5, total: 27)).subtitle,
-            "Nie udało się przenieść 5 plików. Pozostały na miejscu."
+            "Nie udało się przenieść 5 plików. Zostały na miejscu."
         )
         XCTAssertEqual(MediaSummary.text(photoCount: 2, videoCount: 5, mediaCount: 7), "2 zdjęcia, 5 filmów")
     }
@@ -110,7 +110,7 @@ final class LocalizationTests: XCTestCase {
         let summary = LocalMediaReplacementSummary(replaced: 3, keptCopyName: 1, failed: 0, cancelled: 2)
         XCTAssertEqual(
             LocalMediaText.replacementSummary(summary),
-            "Zastąpiono: 3, zachowano nazwę kopii: 1, niepowodzenia: 0, anulowano: 2"
+            "Zastąpiono: 3, zachowano nazwę kopii: 1, nie udało się: 0, anulowano: 2"
         )
     }
 
@@ -151,7 +151,7 @@ final class LocalizationTests: XCTestCase {
         AppStrings.language = "pl"
         XCTAssertEqual(
             ExternalDriveMover.changedMessage,
-            "Coś się zmieniło od czasu sprawdzenia. Sprawdź ponownie (⌘R)."
+            "Coś się zmieniło od sprawdzenia. Sprawdź ponownie (⌘R)."
         )
         XCTAssertEqual(ExternalDriveMover.nothingToMoveMessage, "Nie ma nic do przeniesienia")
     }
@@ -197,7 +197,7 @@ final class LocalizationTests: XCTestCase {
         state.localPhotosService.isReplacing = true
         XCTAssertEqual(
             state.busyReason(),
-            "Trwa operacja: Zastępowanie oryginałów. Użyj przycisku Anuluj albo poczekaj na zakończenie."
+            "Trwa operacja: Zastępowanie oryginałów. Kliknij „Anuluj” albo poczekaj na zakończenie."
         )
     }
 
@@ -209,11 +209,11 @@ final class LocalizationTests: XCTestCase {
         let hidden = OrganizeCompleteMessaging.sidebar(allAlbums: [album], selectableAlbums: [])
         XCTAssertEqual(hidden.title, "Brak widocznych albumów")
         XCTAssertEqual(
-            hidden.description, "Wszystkie albumy są wyłączone. Włącz album w Ustawieniach, aby go uporządkować."
+            hidden.description, "Wszystkie albumy są wyłączone. Włącz któryś w Ustawieniach, żeby go wyeksportować."
         )
         let done = OrganizeCompleteMessaging.sidebar(allAlbums: [], selectableAlbums: [])
-        XCTAssertEqual(done.title, "Wszystko uporządkowane")
-        XCTAssertTrue(done.description.hasSuffix("Twoja biblioteka jest uporządkowana."), done.description)
+        XCTAssertEqual(done.title, "Wszystko wyeksportowane")
+        XCTAssertTrue(done.description.hasPrefix("Nie ma już "), done.description)
     }
 
     func testPolishWorkflowNames() {
@@ -246,19 +246,19 @@ final class LocalizationTests: XCTestCase {
         )
         XCTAssertEqual(
             LocalMediaProgress.subtitle(isScanning: false, isConverting: true, isRepairing: false, isReplacing: false),
-            "Możesz anulować w każdej chwili. Pliki już przekonwertowane zostają zachowane."
+            "Możesz anulować w każdej chwili. Przekonwertowane pliki zostają."
         )
         XCTAssertEqual(
             LocalMediaProgress.subtitle(isScanning: false, isConverting: false, isRepairing: true, isReplacing: false),
-            "Możesz anulować w każdej chwili. Pliki z naprawionymi datami zachowują nowe daty."
+            "Możesz anulować w każdej chwili. Naprawione pliki zachowują nowe daty."
         )
         XCTAssertEqual(
             LocalMediaProgress.subtitle(isScanning: false, isConverting: false, isRepairing: false, isReplacing: true),
-            "Możesz anulować w każdej chwili. Pliki już zastąpione pozostają zastąpione."
+            "Możesz anulować w każdej chwili. Zastąpione już oryginały zostają w Koszu."
         )
         XCTAssertEqual(
             LocalMediaProgress.subtitle(isScanning: false, isConverting: false, isRepairing: false, isReplacing: false),
-            "Możesz anulować w każdej chwili. Pliki już przeniesione zostają w folderach lat."
+            "Możesz anulować w każdej chwili. Przeniesione pliki zostają w folderach lat."
         )
     }
 

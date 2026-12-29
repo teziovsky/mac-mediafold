@@ -14,7 +14,7 @@ cask "mediafold" do
 
   url "https://github.com/teziovsky/mac-mediafold/releases/download/v#{version}/Mediafold-#{version}.zip"
   name "Mediafold"
-  desc "Exports, dates and sorts photos and videos into year folders"
+  desc "Exports photos and videos, fixes their dates, sorts them into year folders"
   homepage "https://github.com/teziovsky/mac-mediafold"
 
   auto_updates true

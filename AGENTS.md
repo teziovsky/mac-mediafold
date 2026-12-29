@@ -75,8 +75,8 @@ The design mockups (43 screens, light and dark) live outside the repo, in
   only one per visible step.
 - Actions that change files (convert, repair, organize, replace, move) ask first with
   `.confirmation($item)`, where both Return and Esc cancel. The button label ends with
-  "…" (e.g. "Organize 12 Files…"). Export iCloud Photos is the exception (owner's choice): Organize
-  on an album linked to a folder, and "Organize N Albums", start without a question.
+  "…" (e.g. "Organize 12 Files…"). Export iCloud Photos is the exception (owner's choice): Export
+  on an album linked to a folder, and "Export N Albums", start without a question.
   The *Compare…* sheet of Move to External Drive is itself such a question (Return and Esc close it, and
   in *Compare All…* Return skips to the next file); it asks once more only before trashing an original that
   differs from the file on the drive.

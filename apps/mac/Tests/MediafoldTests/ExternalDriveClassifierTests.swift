@@ -153,7 +153,7 @@ final class ExternalDriveClassifierTests: XCTestCase {
         let heic = result.entries.first { $0.relativePath == "2024/IMG_1.HEIC" }
         let mov = result.entries.first { $0.relativePath == "2024/IMG_1.MOV" }
         XCTAssertEqual(heic?.bucket, .needsOrganizing)
-        XCTAssertEqual(heic?.reason, "Its Live Photo pair “IMG_1.MOV” needs organizing")
+        XCTAssertEqual(heic?.reason, "The other file of this Live Photo, “IMG_1.MOV”, needs organizing")
         XCTAssertEqual(mov?.reason, "No usable date")
     }
 

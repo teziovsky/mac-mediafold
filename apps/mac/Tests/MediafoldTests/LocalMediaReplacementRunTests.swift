@@ -113,7 +113,7 @@ final class LocalMediaReplacementRunTests: XCTestCase {
         XCTAssertEqual(summary.keptCopyName, 1)
         XCTAssertEqual(
             summary.issues.map(\.message),
-            ["Original trashed; copy kept as Mia-converted.mp4 because Mia.mp4 exists"]
+            ["The original is in the Trash. The copy stays as Mia-converted.mp4, because Mia.mp4 already exists"]
         )
         XCTAssertEqual(trash.trashedNames, ["Mia.mov"])
         XCTAssertTrue(exists("Mia-converted.mp4") && exists("Mia.mp4"))
@@ -155,7 +155,7 @@ final class LocalMediaReplacementRunTests: XCTestCase {
             service.replaceablePairs.map(\.originalRelativePath), ["B.mp4", "C.mp4"],
             "The replaced pair leaves the list even without a rescan"
         )
-        XCTAssertTrue(service.cancellationMessage?.contains("Replacement cancelled") == true)
+        XCTAssertTrue(service.cancellationMessage?.contains("Replacing cancelled") == true)
     }
 
     func testCancelAfterEveryPairWasProcessedShowsNoCancellation() async throws {

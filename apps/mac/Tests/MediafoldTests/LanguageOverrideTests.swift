@@ -176,7 +176,7 @@ final class LanguageOverrideTests: XCTestCase {
             current: 12, total: 1234, filename: "", failedCount: 0, skippedCount: 0, movedCount: 1200,
             isComplete: true, wasCancelled: false
         )
-        XCTAssertEqual(ExportIssuesSheet.resultTitle(progress: progress), "Uporządkowano 1200 z 1234")
-        XCTAssertEqual(ExportIssuesSheet.resultTitle(progress: nil), "Nic nie uporządkowano")
+        XCTAssertEqual(ExportIssuesSheet.resultTitle(progress: progress), "Wyeksportowano 1200 z 1234")
+        XCTAssertEqual(ExportIssuesSheet.resultTitle(progress: nil), "Nic nie wyeksportowano")
     }
 }

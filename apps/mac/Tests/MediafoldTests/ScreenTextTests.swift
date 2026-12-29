@@ -55,11 +55,11 @@ final class LocalMediaTextTests: XCTestCase {
     func testConvertSubtitle() {
         XCTAssertEqual(
             LocalMediaText.convertSubtitle(count: 42, summary: nil),
-            "42 HEIC images or legacy videos need conversion. Nothing is converted until you confirm."
+            "42 HEIC images or videos in old formats need conversion. Nothing is converted until you confirm."
         )
         XCTAssertEqual(
             LocalMediaText.convertSubtitle(count: 1, summary: nil),
-            "1 HEIC image or legacy video needs conversion. Nothing is converted until you confirm."
+            "1 HEIC image or video in an old format needs conversion. Nothing is converted until you confirm."
         )
         XCTAssertEqual(LocalMediaText.convertSubtitle(count: 0, summary: nil), "No media needs conversion.")
         XCTAssertEqual(
@@ -73,7 +73,7 @@ final class LocalMediaTextTests: XCTestCase {
     func testConversionRowSaysWhatHappensToTheOriginal() {
         XCTAssertEqual(
             LocalMediaText.conversionDetail(destination: "2019/IMG_2041.jpg", keepsOriginal: false, renamed: false),
-            "Becomes IMG_2041.jpg. Original goes to the Trash after verification"
+            "Becomes IMG_2041.jpg. Original goes to the Trash after its copy is checked"
         )
         XCTAssertEqual(
             LocalMediaText.conversionDetail(destination: "IMG_2041-1.jpg", keepsOriginal: true, renamed: true),
@@ -96,11 +96,11 @@ final class LocalMediaTextTests: XCTestCase {
         )
         XCTAssertEqual(
             LocalMediaText.repairSubtitle(scanned: 284, wrong: 214, repaired: 100, remaining: 114),
-            "284 files scanned, 100 of 214 dates repaired, 114 remaining."
+            "284 files scanned, 100 of 214 dates fixed, 114 remaining."
         )
         XCTAssertEqual(
             LocalMediaText.repairSubtitle(scanned: 284, wrong: 214, repaired: 212, remaining: 0),
-            "284 files scanned, 212 of 214 dates repaired."
+            "284 files scanned, 212 of 214 dates fixed."
         )
     }
 

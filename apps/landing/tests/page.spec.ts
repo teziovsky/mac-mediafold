@@ -26,7 +26,7 @@ test("with a release the page offers it and may be indexed", async ({ page, requ
   await expect(page.getByRole("link", { name: "Download Mediafold 1.0.0" })).toHaveAttribute("href", /\/v1\.0\.0\/Mediafold-1\.0\.0\.zip$/);
   await expect(page.getByRole("link", { name: "Download for Mac" })).toHaveAttribute("href", "#install");
   await expect(page.getByRole("link", { name: "Source on GitHub" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "MIT licence" })).toHaveAttribute("href", /\/blob\/main\/LICENSE$/);
+  await expect(page.getByRole("link", { name: "MIT License" })).toHaveAttribute("href", /\/blob\/main\/LICENSE$/);
   await expect(page.getByText("Notarized by Apple")).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.locator('link[hreflang="pl"]')).toHaveAttribute("href", "https://mediafold.example/pl/");

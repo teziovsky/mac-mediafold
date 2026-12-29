@@ -53,14 +53,14 @@ final class LocalizationWordingTests: XCTestCase {
 
     func testPolishWordingFromTheFinalSweep() {
         AppStrings.language = "pl"
-        XCTAssertEqual(L("Fix at once"), "Liczba plików na raz")
+        XCTAssertEqual(L("Fix at once"), "Ile plików naprawić naraz")
         XCTAssertEqual(L("Organized"), "Uporządkowane")
         XCTAssertEqual(L("Organization"), "Porządkowanie")
-        XCTAssertEqual(L("Organize into year folders"), "Porządkuj w folderach lat")
+        XCTAssertEqual(L("Organize into year folders"), "Układaj w folderach lat")
         XCTAssertEqual(L("Folder for done albums"), "Folder na gotowe albumy")
         XCTAssertEqual(L("Interface language"), "Język interfejsu")
         XCTAssertEqual(L("Language"), "Język")
-        XCTAssertEqual(L("Not media, left in place"), "To nie multimedia, zostają na miejscu")
+        XCTAssertEqual(L("Not media, left in place"), "To nie zdjęcia ani filmy, zostają na miejscu")
         XCTAssertEqual(
             L("The drive has files with the same names"), "Na dysku są pliki o tych samych nazwach"
         )
@@ -70,7 +70,7 @@ final class LocalizationWordingTests: XCTestCase {
         )
         XCTAssertEqual(
             L("Nothing left to organize. Your library is caught up."),
-            "Nie ma już nic do uporządkowania. Biblioteka jest na bieżąco."
+            "Nie ma już nic do wyeksportowania."
         )
         XCTAssertEqual(
             L("Allow full access to your Photos library in System Settings. The other workflows work without it."),
@@ -83,7 +83,8 @@ final class LocalizationWordingTests: XCTestCase {
         let drive = "MEDIA"
         XCTAssertEqual(
             L("\(drive) is no longer the drive this run started on. Connect it and press Check Again (⌘R)."),
-            "MEDIA to już nie ten dysk, na którym zaczęła się operacja. Podłącz go i kliknij „Sprawdź ponownie” (⌘R)."
+            "MEDIA to już nie ten dysk, na którym zaczęła się operacja. "
+                + "Podłącz właściwy i kliknij „Sprawdź ponownie” (⌘R)."
         )
         XCTAssertEqual(
             L("\(drive) was disconnected. Connect it and press Check Again (⌘R)."),
@@ -100,7 +101,7 @@ final class LocalizationWordingTests: XCTestCase {
         let drive = "MEDIA"
         XCTAssertEqual(
             L("\(drive) isn't connected. Connect the drive and press Check Again (⌘R)."),
-            "MEDIA: brak połączenia. Podłącz dysk i kliknij „Sprawdź ponownie” (⌘R)."
+            "Dysk MEDIA nie jest podłączony. Podłącz go i kliknij „Sprawdź ponownie” (⌘R)."
         )
         XCTAssertEqual(
             L("Not enough space on \(drive): \("2 GB") to move, \("1 GB") free."),

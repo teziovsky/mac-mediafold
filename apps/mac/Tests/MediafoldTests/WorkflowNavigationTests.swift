@@ -18,7 +18,7 @@ final class WorkflowStepsTests: XCTestCase {
 
     func testLocalMediaHasFourStepsAndStartsBeforeTheFirst() {
         let steps = WorkflowSteps.localMedia(step: .convert, isReviewing: false)
-        XCTAssertEqual(steps.items.map(\.title), ["Convert media", "Repair dates", "Organize files", "Summary"])
+        XCTAssertEqual(steps.items.map(\.title), ["Convert media", "Fix dates", "Organize files", "Summary"])
         XCTAssertEqual(steps.current, -1)
         XCTAssertEqual(WorkflowSteps.localMedia(step: .complete, isReviewing: true).current, 3)
     }

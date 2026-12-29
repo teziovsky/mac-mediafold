@@ -12,7 +12,7 @@ extension ExternalDriveMoverTests {
         let outcome = try move(["2019/a.jpg"], mover: mover)
 
         guard case .failed(let message) = outcome else { return XCTFail("\(outcome)") }
-        XCTAssertTrue(message.hasPrefix("Couldn't flush the copy to dst: "), message)
+        XCTAssertTrue(message.hasPrefix("Couldn't finish saving the copy to dst: "), message)
         XCTAssertTrue(trash.trashed.isEmpty)
         XCTAssertEqual(destinationEntries(), [])
         XCTAssertTrue(exists(source))

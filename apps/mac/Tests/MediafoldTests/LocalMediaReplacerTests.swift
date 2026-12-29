@@ -118,7 +118,9 @@ final class LocalMediaReplacerTests: XCTestCase {
 
         XCTAssertEqual(
             outcome,
-            .replacedKeptCopyName("Original trashed; copy kept as Clip (1).mp4 because Clip.mp4 exists")
+            .replacedKeptCopyName(
+                "The original is in the Trash. The copy stays as Clip (1).mp4, because Clip.mp4 already exists"
+            )
         )
         XCTAssertEqual(trash.trashedNames, ["Clip.avi"])
         XCTAssertEqual(try contents("Clip.mp4"), [9])
@@ -311,7 +313,7 @@ final class LocalMediaReplacerVerifyTests: XCTestCase {
         try Data([1, 2, 3]).write(to: copy)
 
         let error = await verifyError(pair(original, copy, isVideo: false))
-        XCTAssertEqual(error, "The converted copy couldn't be decoded")
+        XCTAssertEqual(error, "Couldn't read the converted copy")
     }
 
     func testUnreadableImageOriginalFails() async throws {
@@ -375,7 +377,7 @@ final class LocalMediaReplacerVerifyTests: XCTestCase {
         try data.prefix(data.count * 6 / 10).write(to: copy)
 
         let error = await verifyError(pair(original, copy, isVideo: true))
-        XCTAssertEqual(error, "The converted copy's video doesn't decode to the end")
+        XCTAssertEqual(error, "The picture in the converted copy can't be read to the end")
     }
 
     func testTruncatedJPEGCopyFails() async throws {
