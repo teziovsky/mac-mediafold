@@ -36,6 +36,7 @@ struct ExternalDriveScreen: View {
         .toolbar {
             BackToolbarItem()
             ToolbarSpacer(.flexible)
+            ExportsToolbarItem()
             switch service.step {
             case .review: reviewButtons
             case .moving:

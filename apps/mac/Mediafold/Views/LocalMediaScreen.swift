@@ -14,6 +14,7 @@ struct LocalMediaScreen: View {
             .toolbar {
                 BackToolbarItem()
                 ToolbarSpacer(.flexible)
+                ExportsToolbarItem()
                 if service.isRunning {
                     cancelButton
                 } else if service.directory != nil {

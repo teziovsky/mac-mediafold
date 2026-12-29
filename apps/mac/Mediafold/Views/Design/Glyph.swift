@@ -15,6 +15,8 @@ enum Glyph {
     case arrowUp
     case checkmark
     case lock
+    case clock
+    case link
 }
 
 /// A glyph in the current foreground color. `lineWidth` is measured in the 24-point box.
@@ -35,7 +37,7 @@ private struct GlyphShape: Shape {
     private static let drawings: [Glyph: @Sendable (inout Path) -> Void] = [
         .house: house, .photo: photo, .folder: folder, .drive: drive, .film: film,
         .document: document, .calendar: calendar, .warning: warning, .trash: trash, .arrowUp: arrowUp,
-        .checkmark: checkmark, .lock: lock
+        .checkmark: checkmark, .lock: lock, .clock: clock, .link: link
     ]
 
     let glyph: Glyph
@@ -140,6 +142,26 @@ private struct GlyphShape: Shape {
             clockwise: false
         )
         path.addLine(to: CGPoint(x: 15.5, y: 11))
+    }
+
+    private static func clock(_ path: inout Path) {
+        path.addEllipse(in: CGRect(x: 3.5, y: 3.5, width: 17, height: 17))
+        path.line((12, 7.5), (12, 12), (15, 14))
+    }
+
+    /// Two chain links: the second is the first turned around the center.
+    private static func link(_ path: inout Path) {
+        var half = Path()
+        half.addRelativeArc(
+            center: CGPoint(x: 12.85, y: 11.17), radius: 4, startAngle: .degrees(135), delta: .degrees(-90)
+        )
+        half.addLine(to: CGPoint(x: 18.7, y: 11))
+        half.addRelativeArc(
+            center: CGPoint(x: 15.85, y: 8.15), radius: 4.03, startAngle: .degrees(45), delta: .degrees(-180)
+        )
+        half.addLine(to: CGPoint(x: 12, y: 6.3))
+        path.addPath(half)
+        path.addPath(half.applying(CGAffineTransform(translationX: 24, y: 24).scaledBy(x: -1, y: -1)))
     }
 }
 

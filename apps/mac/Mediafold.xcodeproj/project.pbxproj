@@ -102,6 +102,9 @@
 		9FCC255942576A050F1D3BC6 /* AlbumLinkStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0A55F1063A6D8E03CCF0398 /* AlbumLinkStore.swift */; };
 		822E0E20653E51380A9EC292 /* ExportJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50821C345F257EBE442A1C44 /* ExportJob.swift */; };
 		D116B74ED5B6AE87FC216889 /* ExportQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9760EFDF8E1AAA466657FE4B /* ExportQueue.swift */; };
+		F978FB6CB9A26F2B487B7DCE /* ProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6BC542AF196F97B988926EF /* ProgressRing.swift */; };
+		FC532572CC130499AEF63920 /* AppCommands+Exports.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1810C9E25FC872AB9ADF5932 /* AppCommands+Exports.swift */; };
+		48D0E4D485F6DCF98E1D0457 /* ExportsToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FCF149E29FA06E4162C865D /* ExportsToolbarItem.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -203,6 +206,9 @@
 		B0A55F1063A6D8E03CCF0398 /* AlbumLinkStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumLinkStore.swift; sourceTree = "<group>"; };
 		50821C345F257EBE442A1C44 /* ExportJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportJob.swift; sourceTree = "<group>"; };
 		9760EFDF8E1AAA466657FE4B /* ExportQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportQueue.swift; sourceTree = "<group>"; };
+		D6BC542AF196F97B988926EF /* ProgressRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ProgressRing.swift; path = Design/ProgressRing.swift; sourceTree = "<group>"; };
+		1810C9E25FC872AB9ADF5932 /* AppCommands+Exports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppCommands+Exports.swift"; sourceTree = "<group>"; };
+		3FCF149E29FA06E4162C865D /* ExportsToolbarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportsToolbarItem.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -228,6 +234,7 @@
 		5982603DBB044DE39769C2B3 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				1810C9E25FC872AB9ADF5932 /* AppCommands+Exports.swift */,
 				7BF803B324DB4B12919B1402 /* AppState.swift */,
 				A88A23AAD35C4F41857D6B37 /* AppCommands.swift */,
 				B0010000000000000000F0A2 /* AppCommands+ExternalDrive.swift */,
@@ -330,6 +337,8 @@
 		007CBEF38E6D498999500B4B /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				3FCF149E29FA06E4162C865D /* ExportsToolbarItem.swift */,
+				D6BC542AF196F97B988926EF /* ProgressRing.swift */,
 				B2C3D4E5F6A7498091A2B3C4 /* MainWindowKeyboardShortcuts.swift */,
 				C8542DD10E74489281F31F8C /* MediaGridView.swift */,
 				0E58F090FFBE4CD68111AA5E /* SettingsView.swift */,
@@ -460,6 +469,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				48D0E4D485F6DCF98E1D0457 /* ExportsToolbarItem.swift in Sources */,
+				FC532572CC130499AEF63920 /* AppCommands+Exports.swift in Sources */,
+				F978FB6CB9A26F2B487B7DCE /* ProgressRing.swift in Sources */,
 				D116B74ED5B6AE87FC216889 /* ExportQueue.swift in Sources */,
 				822E0E20653E51380A9EC292 /* ExportJob.swift in Sources */,
 				9FCC255942576A050F1D3BC6 /* AlbumLinkStore.swift in Sources */,

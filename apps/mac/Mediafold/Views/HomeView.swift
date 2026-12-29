@@ -18,7 +18,11 @@ struct HomeView: View {
                 driveRow
             }
         }
-        .toolbar { TitleBarHeightItem() }
+        .toolbar {
+            TitleBarHeightItem()
+            ToolbarSpacer(.flexible)
+            ExportsToolbarItem()
+        }
         .onAppear(perform: appState.refreshHomeStatus)
         .onChange(of: appState.photosService.authorizationState) { appState.refreshHomeStatus() }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in

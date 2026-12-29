@@ -119,6 +119,22 @@
         }
       }
     },
+    "%@ of %@ exported": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ of %2$@ exported"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyeksportowano %1$@ z %2$@"
+          }
+        }
+      }
+    },
     "%@ on the drive is the original itself, not a copy.": {
       "localizations": {
         "pl": {
@@ -1578,12 +1594,58 @@
         }
       }
     },
+    "Cancel All": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj wszystkie"
+          }
+        }
+      }
+    },
+    "Cancel the export of %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj eksport albumu „%@”"
+          }
+        }
+      }
+    },
+    "Cancel this export. Items already exported stay exported.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj ten eksport. To, co już wyeksportowano, zostaje na dysku."
+          }
+        }
+      }
+    },
     "cancelled": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "anulowano"
+          }
+        }
+      }
+    },
+    "Cancelled, %@ of %@ exported": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Cancelled, %1$@ of %2$@ exported"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulowano, wyeksportowano %1$@ z %2$@"
           }
         }
       }
@@ -2918,6 +2980,26 @@
         }
       }
     },
+    "Export finished": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport zakończony"
+          }
+        }
+      }
+    },
+    "Export finished with issues": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport zakończony z problemami"
+          }
+        }
+      }
+    },
     "Export folder": {
       "localizations": {
         "pl": {
@@ -2978,12 +3060,68 @@
         }
       }
     },
+    "Exported albums": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyeksportowane albumy"
+          }
+        }
+      }
+    },
     "Exported files stay on disk even when a move failed. Run Organize again for the remaining items.": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Wyeksportowane pliki zostają na dysku, nawet jeśli przeniesienie się nie powiodło. Uruchom porządkowanie ponownie dla pozostałych elementów."
+          }
+        }
+      }
+    },
+    "Exporting %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportowanie albumu: %@"
+          }
+        }
+      }
+    },
+    "Exporting %@, %@ of %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Exporting %1$@, %2$@ of %3$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportowanie albumu: %1$@, %2$@ z %3$@"
+          }
+        }
+      }
+    },
+    "Exporting albums": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportowanie albumów"
+          }
+        }
+      }
+    },
+    "Exports": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksporty"
           }
         }
       }
@@ -4241,6 +4379,16 @@
         }
       }
     },
+    "No albums are being exported.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Żaden album nie jest teraz eksportowany."
+          }
+        }
+      }
+    },
     "No albums left without the “%@” suffix. Your library is caught up.": {
       "localizations": {
         "pl": {
@@ -4553,6 +4701,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nic nie uporządkowano"
+          }
+        }
+      }
+    },
+    "Nothing to export": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma czego eksportować"
           }
         }
       }
@@ -5177,6 +5335,16 @@
         }
       }
     },
+    "Reading the album": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytywanie albumu"
+          }
+        }
+      }
+    },
     "Ready": {
       "localizations": {
         "pl": {
@@ -5691,6 +5859,16 @@
         }
       }
     },
+    "Show": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż"
+          }
+        }
+      }
+    },
     "Show all %lld files": {
       "localizations": {
         "en": {
@@ -5773,12 +5951,32 @@
         }
       }
     },
+    "Show Exports": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż eksporty"
+          }
+        }
+      }
+    },
     "Show files": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Pokaż pliki"
+          }
+        }
+      }
+    },
+    "Show Issues…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż problemy…"
           }
         }
       }
@@ -5951,6 +6149,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "zatrzymano"
+          }
+        }
+      }
+    },
+    "Stopping after the current item": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatrzyma się po bieżącym elemencie"
           }
         }
       }
@@ -6781,6 +6989,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filmy trafiają do tego folderu w każdym folderze roku. Istniejące foldery zachowują swoje nazwy."
+          }
+        }
+      }
+    },
+    "Waiting, %lld items": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Waiting, %lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Waiting, %lld items"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Czeka, %lld elementy"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Czeka, %lld elementów"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Czeka, %lld element"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Czeka, %lld elementów"
+                }
+              }
+            }
           }
         }
       }

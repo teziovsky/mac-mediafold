@@ -12,6 +12,10 @@ enum MediaGridMoveDirection: Sendable {
 final class AppState {
     let photosService = PhotosService()
     let organizeExporter = OrganizeExporter()
+    /// Which folder each album is exported to.
+    let albumLinks: AlbumLinkStore
+    /// The albums being exported in the background.
+    let exportQueue: ExportQueue
     let localPhotosService = LocalPhotosService()
     let externalDriveService = ExternalDriveTransferService()
 
@@ -47,13 +51,29 @@ final class AppState {
     var mediaGridColumnCount = AppSettings.mediaGridColumnCount
     var columnVisibility: NavigationSplitViewVisibility = .all
     private(set) var homeStatus = HomeStatusReport()
+    /// The popover below the toolbar's progress ring.
+    var isShowingExports = false {
+        didSet {
+            if oldValue, !isShowingExports { exportsPopoverClosed() }
+        }
+    }
+    /// The export whose issues are shown in a sheet.
+    var exportIssues: ExportJob?
+    /// How long the green check of a clean run stays in the toolbar.
+    @ObservationIgnored var exportsClearDelay: Duration = .seconds(10)
+    @ObservationIgnored var exportsClearTask: Task<Void, Never>?
+
+    init(albumLinks: AlbumLinkStore = AlbumLinkStore(), exportQueue: ExportQueue? = nil) {
+        self.albumLinks = albumLinks
+        self.exportQueue = exportQueue ?? ExportQueue { _, _, _ in
+            AlbumExportResult(progress: .none, error: "Not available")
+        }
+        isPresentingModalUI = { [weak self] in self?.modalUIIsPresented() ?? false }
+        self.exportQueue.onChange = { [weak self] in self?.exportsChanged() }
+    }
 
     var selectableAlbums: [PhotoAlbum] {
         photosService.albums.filter { !omittedFromOrganizeAlbumIDs.contains($0.id) }
-    }
-
-    init() {
-        isPresentingModalUI = { [weak self] in self?.modalUIIsPresented() ?? false }
     }
 
     func bootstrap() async {
@@ -241,63 +261,6 @@ final class AppState {
         return MediaSummary.text(for: mediaItems)
     }
 
-    var canDecreaseMediaGridColumnCount: Bool {
-        mediaGridColumnCount > AppSettings.mediaGridColumnCountMin
-    }
-
-    var canIncreaseMediaGridColumnCount: Bool {
-        mediaGridColumnCount < AppSettings.mediaGridColumnCountMax
-    }
-
-    func decreaseMediaGridColumnCount() {
-        guard canDecreaseMediaGridColumnCount else { return }
-        withAnimation(.smooth(duration: 0.4)) {
-            mediaGridColumnCount -= 1
-            AppSettings.mediaGridColumnCount = mediaGridColumnCount
-        }
-    }
-
-    func increaseMediaGridColumnCount() {
-        guard canIncreaseMediaGridColumnCount else { return }
-        withAnimation(.smooth(duration: 0.4)) {
-            mediaGridColumnCount += 1
-            AppSettings.mediaGridColumnCount = mediaGridColumnCount
-        }
-    }
-
-    func moveMediaSelection(_ direction: MediaGridMoveDirection) {
-        let items = mediaItems
-        guard !items.isEmpty else { return }
-
-        let columns = min(
-            max(mediaGridColumnCount, AppSettings.mediaGridColumnCountMin),
-            AppSettings.mediaGridColumnCountMax
-        )
-        let currentIndex: Int
-        if let selectedMediaID,
-           let index = items.firstIndex(where: { $0.id == selectedMediaID }) {
-            currentIndex = index
-        } else {
-            selectedMediaID = items[0].id
-            return
-        }
-
-        let newIndex: Int
-        switch direction {
-        case .left:
-            newIndex = max(currentIndex - 1, 0)
-        case .right:
-            newIndex = min(currentIndex + 1, items.count - 1)
-        case .up:
-            newIndex = max(currentIndex - columns, 0)
-        case .down:
-            newIndex = min(currentIndex + columns, items.count - 1)
-        }
-
-        guard newIndex != currentIndex else { return }
-        selectedMediaID = items[newIndex].id
-    }
-
     func isAlbumOmittedFromOrganize(_ album: PhotoAlbum) -> Bool {
         omittedFromOrganizeAlbumIDs.contains(album.id)
     }
@@ -374,6 +337,67 @@ final class AppState {
         guard panel.runModal() == .OK, let url = panel.url else { return false }
         setExportDirectory(url)
         return true
+    }
+}
+
+// MARK: - Grid
+
+extension AppState {
+    var canDecreaseMediaGridColumnCount: Bool {
+        mediaGridColumnCount > AppSettings.mediaGridColumnCountMin
+    }
+
+    var canIncreaseMediaGridColumnCount: Bool {
+        mediaGridColumnCount < AppSettings.mediaGridColumnCountMax
+    }
+
+    func decreaseMediaGridColumnCount() {
+        guard canDecreaseMediaGridColumnCount else { return }
+        withAnimation(.smooth(duration: 0.4)) {
+            mediaGridColumnCount -= 1
+            AppSettings.mediaGridColumnCount = mediaGridColumnCount
+        }
+    }
+
+    func increaseMediaGridColumnCount() {
+        guard canIncreaseMediaGridColumnCount else { return }
+        withAnimation(.smooth(duration: 0.4)) {
+            mediaGridColumnCount += 1
+            AppSettings.mediaGridColumnCount = mediaGridColumnCount
+        }
+    }
+
+    func moveMediaSelection(_ direction: MediaGridMoveDirection) {
+        let items = mediaItems
+        guard !items.isEmpty else { return }
+
+        let columns = min(
+            max(mediaGridColumnCount, AppSettings.mediaGridColumnCountMin),
+            AppSettings.mediaGridColumnCountMax
+        )
+        let currentIndex: Int
+        if let selectedMediaID,
+           let index = items.firstIndex(where: { $0.id == selectedMediaID }) {
+            currentIndex = index
+        } else {
+            selectedMediaID = items[0].id
+            return
+        }
+
+        let newIndex: Int
+        switch direction {
+        case .left:
+            newIndex = max(currentIndex - 1, 0)
+        case .right:
+            newIndex = min(currentIndex + 1, items.count - 1)
+        case .up:
+            newIndex = max(currentIndex - columns, 0)
+        case .down:
+            newIndex = min(currentIndex + columns, items.count - 1)
+        }
+
+        guard newIndex != currentIndex else { return }
+        selectedMediaID = items[newIndex].id
     }
 }
 

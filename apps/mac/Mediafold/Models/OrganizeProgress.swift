@@ -10,6 +10,12 @@ struct OrganizeProgress: Sendable {
     let isComplete: Bool
     let wasCancelled: Bool
 
+    /// Nothing done.
+    static let none = OrganizeProgress(
+        current: 0, total: 0, filename: "", failedCount: 0, skippedCount: 0, movedCount: 0, isComplete: true,
+        wasCancelled: false
+    )
+
     var fraction: Double {
         guard total > 0 else { return 0 }
         return Double(current) / Double(total)

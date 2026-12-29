@@ -1,0 +1,92 @@
+import AppKit
+import Quartz
+
+/// The background exports: the ring in the toolbar and its popover.
+extension AppState {
+    func showExportsDecision() -> CommandDecision {
+        exportQueue.status == .idle ? .notice(L("No albums are being exported.")) : .perform
+    }
+
+    /// Forgets the exports that are done, and closes the popover when nothing is left in it.
+    func clearExports() {
+        exportQueue.clear()
+        if exportQueue.status == .idle { isShowingExports = false }
+    }
+
+    /// The owner has seen how a clean run ended. One with issues stays until Clear.
+    func exportsPopoverClosed() {
+        if exportQueue.status == .finished { exportQueue.clear() }
+    }
+
+    /// An album left the queue.
+    func exportsChanged() {
+        exportsClearTask?.cancel()
+        guard exportQueue.status == .finished else { return }
+        exportsClearTask = Task {
+            try? await Task.sleep(for: exportsClearDelay)
+            guard !Task.isCancelled, !isShowingExports, exportQueue.status == .finished else { return }
+            exportQueue.clear()
+        }
+    }
+
+    /// Whether the key window is a dialog or another window that commands should wait for. The main window's
+    /// own popovers are its child windows, and Quick Look is part of browsing.
+    static func blocksCommands(keyWindow: NSWindow?, mainWindow: NSWindow) -> Bool {
+        guard let keyWindow, !(keyWindow is QLPreviewPanel) else { return false }
+        return !sequence(first: keyWindow, next: \.parent).contains { $0 === mainWindow }
+    }
+}
+
+@MainActor
+enum ExportText {
+    /// The ring's tooltip.
+    static func tooltip(_ queue: ExportQueue) -> String {
+        switch queue.status {
+        case .idle: ""
+        case .finished: L("Export finished")
+        case .issues: L("Export finished with issues")
+        case .running: running(queue)
+        }
+    }
+
+    private static func running(_ queue: ExportQueue) -> String {
+        guard let job = queue.jobs.first(where: { $0.state != .waiting && $0.isActive })
+            ?? queue.jobs.first(where: \.isActive) else { return "" }
+        if job.state == .stopping { return L("Stopping after the current item") }
+        guard let progress = job.progress else { return L("Exporting \(job.album.name)") }
+        return L("""
+            Exporting \(job.album.name), \(AppText.number(progress.current)) of \(AppText.number(progress.total))
+            """)
+    }
+
+    /// The second line of an album in the popover.
+    static func detail(_ job: ExportJob) -> String {
+        switch job.state {
+        case .waiting: return L("Waiting, \(job.album.mediaCount) items")
+        case .stopping: return L("Stopping after the current item")
+        case let .failed(reason): return reason
+        case .exporting: return exporting(job)
+        case .cancelled:
+            let progress = job.progress
+            return L("""
+                Cancelled, \(AppText.number(progress?.movedCount ?? 0)) of \
+                \(AppText.number(progress?.total ?? job.album.mediaCount)) exported
+                """)
+        case .finished:
+            guard let progress = job.progress, progress.total > 0 else { return L("Nothing to export") }
+            let exported = L("\(AppText.number(progress.movedCount)) of \(AppText.number(progress.total)) exported")
+            return job.failures.isEmpty ? exported : "\(exported), \(L("\(job.failures.count) issues"))"
+        }
+    }
+
+    private static func exporting(_ job: ExportJob) -> String {
+        guard let progress = job.progress else { return L("Reading the album") }
+        let count = L("\(AppText.number(progress.current)) of \(AppText.number(progress.total))")
+        let remaining = job.startedAt.flatMap {
+            OrganizeETA.remaining(
+                processed: progress.current, total: progress.total, elapsed: Date().timeIntervalSince($0)
+            )
+        }
+        return remaining.map { "\(count), \(OrganizeETA.text(forRemaining: $0))" } ?? count
+    }
+}

@@ -17,6 +17,7 @@ struct PhotosScreen: View {
                     albumTitle(album)
                 }
                 ToolbarSpacer(.flexible)
+                ExportsToolbarItem()
                 if appState.selectedAlbum != nil {
                     thumbnailButtons
                 }

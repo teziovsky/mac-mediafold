@@ -26,6 +26,8 @@ enum AppCommand: Equatable {
     /// A step row under the open workflow, by index.
     case openStep(Int)
     case checkForUpdates
+    /// Opens or closes the popover with the background exports.
+    case showExports
 
     /// Name used in "only available in …" banners.
     fileprivate var title: String {
@@ -81,6 +83,8 @@ extension AppState {
             return photosDecision(for: command)
         }
         switch command {
+        case .showExports:
+            return showExportsDecision()
         case .home, .openWorkflow, .openStep, .back, .escape:
             return navigationDecision(for: command)
         case .openFolder:
@@ -257,6 +261,10 @@ extension AppState {
         if command == .escape, endTextEditingInMainWindow() {
             return
         }
+        if command == .escape, isShowingExports {
+            isShowingExports = false
+            return
+        }
         switch decision(for: command) {
         case .notice(let message):
             showNotice(message)
@@ -303,10 +311,7 @@ extension AppState {
         if NSApp.modalWindow != nil || mainWindow.attachedSheet != nil {
             return true
         }
-        if let keyWindow = NSApp.keyWindow, keyWindow !== mainWindow, !(keyWindow is QLPreviewPanel) {
-            return true
-        }
-        return false
+        return Self.blocksCommands(keyWindow: NSApp.keyWindow, mainWindow: mainWindow)
     }
 
     private func perform(_ command: AppCommand) {
@@ -321,16 +326,23 @@ extension AppState {
             refreshCurrentMode()
         case .reveal:
             revealCurrentFolder()
-        case .toggleSidebar:
-            toggleSidebarVisibility()
         case .openWorkflow(let route):
             openWorkflow(route)
         case .openStep(let index):
             openStep(index)
-        case .checkForUpdates:
-            updates.checkNow()
+        case .toggleSidebar, .checkForUpdates, .showExports:
+            performWindowCommand(command)
         default:
             performPhotosCommand(command)
+        }
+    }
+
+    private func performWindowCommand(_ command: AppCommand) {
+        switch command {
+        case .toggleSidebar: toggleSidebarVisibility()
+        case .checkForUpdates: updates.checkNow()
+        case .showExports: isShowingExports.toggle()
+        default: break
         }
     }
 
