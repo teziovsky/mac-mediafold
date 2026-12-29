@@ -176,6 +176,9 @@ extension AppState {
         case .localPhotos:
             return localPhotosService.directory == nil ? .notice(L("Choose a media folder first (⌘O).")) : .perform
         case .externalDrive:
+            if externalDriveService.isWaitingForExports {
+                return .notice(L("The check starts when the export finishes."))
+            }
             return externalDriveSourceNotice() ?? .perform
         }
     }
@@ -393,7 +396,7 @@ extension AppState {
             panel.title = L("Choose a media folder")
             panel.prompt = L("Scan")
             guard panel.runModal() == .OK, let url = panel.url else { return }
-            localPhotosService.scan(directory: url)
+            scanLocalMedia(url)
         case .externalDrive:
             chooseExternalDriveSource(using: panel)
         case .home, .photos:
@@ -409,9 +412,7 @@ extension AppState {
                 await refreshSuggestions()
             }
         case .localPhotos:
-            if let directory = localPhotosService.directory {
-                localPhotosService.scan(directory: directory)
-            }
+            if let directory = localPhotosService.directory { scanLocalMedia(directory) }
         case .externalDrive:
             externalDriveService.check()
         case .home:

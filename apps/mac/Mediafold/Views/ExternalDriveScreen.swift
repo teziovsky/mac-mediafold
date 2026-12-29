@@ -9,6 +9,7 @@ struct ExternalDriveScreen: View {
     private enum Phase {
         case notChosen
         case notConnected
+        case waitingForExports
         case checking
         case failed(String)
         case incomplete
@@ -18,6 +19,7 @@ struct ExternalDriveScreen: View {
     private var phase: Phase {
         if service.sourceURL == nil || service.preflightState == .notChosen { return .notChosen }
         if case .notConnected = service.preflightState { return .notConnected }
+        if service.isWaitingForExports { return .waitingForExports }
         if service.isChecking { return .checking }
         if let failure = service.checkFailure { return .failed(failure) }
         return service.review.map(Phase.reviewed) ?? .incomplete
@@ -70,6 +72,11 @@ struct ExternalDriveScreen: View {
             ) { folderRows }
         case .notConnected:
             StepHeader(L("\(name) is not connected"), L("Connect the drive, then check again. Nothing has changed."))
+            RowGroup { folderRows }
+        case .waitingForExports:
+            StepHeader(
+                L("Albums are being exported to this folder"), L("The check starts when the export finishes.")
+            )
             RowGroup { folderRows }
         case .checking:
             StepHeader(L("Checking files"), L("Nothing changes during the check."))
@@ -144,6 +151,8 @@ struct ExternalDriveScreen: View {
             }
         case .checking:
             SecondaryToolbarItem(L("Cancel"), help: L("Stop checking. Nothing has changed.")) { service.cancel() }
+        case .waitingForExports:
+            ToolbarSpacer(.fixed)
         case .notConnected, .failed, .incomplete:
             checkAgainButton
         case let .reviewed(review):
@@ -210,7 +219,7 @@ struct ExternalDriveScreen: View {
 
     /// The service re-checks the drive before a run starts; when it refuses, say why instead of doing nothing.
     private func explainIfNotStarted(checksSpace: Bool) {
-        guard !service.isTransferring else { return }
+        guard !service.isTransferring, !service.isWaitingForExports else { return }
         if checksSpace, let review = service.review, case let .notice(message) = moveAction(review) {
             appState.showNotice(message)
         } else if case let .notConnected(message) = service.preflightState {

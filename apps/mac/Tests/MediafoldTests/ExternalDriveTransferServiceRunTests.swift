@@ -57,6 +57,22 @@ extension ExternalDriveTransferServiceTests {
         try await waitUntilIdle(service)
         XCTAssertEqual(requests.calls.count, 1)
     }
+
+    func testMovesAndTrashingWaitForExports() async throws {
+        try makePhoto("2024/new.jpg")
+        try makePhoto("2024/copied.jpg")
+        try makePhoto("2024/copied.jpg", in: dst)
+        let service = makeService(), src = src!
+        for run in [service.moveReady, service.trashExistingOriginals] {
+            service.isReservedForExport = { _ in false }
+            try await checked(service)
+            service.isReservedForExport = { $0 == src }
+            run()
+            XCTAssertFalse(service.isTransferring)
+            XCTAssertTrue(service.isWaitingForExports)
+        }
+        XCTAssertTrue(trash.trashed.isEmpty)
+    }
 }
 
 final class TransferDeviceSequence: @unchecked Sendable {

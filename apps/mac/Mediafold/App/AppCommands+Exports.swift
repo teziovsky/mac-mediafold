@@ -24,8 +24,23 @@ extension AppState {
         await selectAlbum(selectableAlbums.first { $0.id == albumID })
     }
 
+    /// Why this folder has to wait: an album in the queue is exported to it, into it or around it. Every
+    /// operation that reads or changes a whole folder asks first.
+    func exportNotice(for folder: URL) -> String? {
+        exportQueue.jobs.first { $0.isActive && FolderOverlap.overlaps($0.folder, folder) }.map {
+            L("“\($0.album.name)” is being exported to “\($0.folder.lastPathComponent)”. Wait or cancel it (⌥⌘E).")
+        }
+    }
+
+    func scanLocalMedia(_ folder: URL) {
+        if let notice = exportNotice(for: folder) { return showNotice(notice) }
+        localPhotosService.scan(directory: folder)
+    }
+
     /// An album left the queue.
     func exportsChanged() {
+        // Checks the folders again, and goes on waiting when another album is exported there.
+        if externalDriveService.isWaitingForExports { externalDriveService.check() }
         exportsClearTask?.cancel()
         guard exportQueue.status == .finished else { return }
         exportsClearTask = Task {

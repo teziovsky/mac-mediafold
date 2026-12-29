@@ -1,26 +1,5 @@
 import Foundation
 
-/// Cancel flag and progress throttle shared with the mover's off-main progress callback.
-private final class ExternalDriveRunControl: @unchecked Sendable {
-    private static let reportInterval: TimeInterval = 0.1
-    private let lock = NSLock()
-    private var cancelled = false
-    private var lastReport = Date.distantPast
-
-    var isCancelled: Bool { lock.withLock { cancelled } }
-
-    func cancel() { lock.withLock { cancelled = true } }
-
-    /// True at most ~10 times a second, so huge files don't flood the main actor.
-    func shouldReport(now: Date = Date()) -> Bool {
-        lock.withLock {
-            guard now.timeIntervalSince(lastReport) >= Self.reportInterval else { return false }
-            lastReport = now
-            return true
-        }
-    }
-}
-
 /// What every unit of one run shares.
 private struct ExternalDriveRunContext: Sendable {
     let kind: ExternalDriveRunSummary.Kind
@@ -48,6 +27,9 @@ final class ExternalDriveTransferService {
     private(set) var preflightState: ExternalDrivePreflight = .notChosen
     private(set) var review: ExternalDriveReview?
     private(set) var isChecking = false
+    /// Albums are being exported to one of the folders. `check()` runs again when an export ends.
+    private(set) var isWaitingForExports = false
+    @ObservationIgnored var isReservedForExport: (URL) -> Bool = { _ in false }
     private(set) var checkProgress = FileDateRepairProgress()
     /// Why the last check produced no review although both folders were usable (e.g. unreadable source).
     private(set) var checkFailure: String?
@@ -116,6 +98,7 @@ final class ExternalDriveTransferService {
     func check() {
         guard !isTransferring else { return }
         cancelCheck()
+        isWaitingForExports = false
         step = .review
         review = nil
         summary = nil
@@ -129,6 +112,8 @@ final class ExternalDriveTransferService {
         preflightState = preflight(destination)
         guard let source, case let .resolved(destinationRoot) = destination,
               case .ready = preflightState else { return }
+        isWaitingForExports = isReservedForExport(source) || isReservedForExport(destinationRoot)
+        guard !isWaitingForExports else { return }
 
         isChecking = true
         let operationID = UUID()
@@ -273,6 +258,7 @@ final class ExternalDriveTransferService {
         runControl = nil
         runKind = nil
         isChecking = false
+        isWaitingForExports = false
         step = .review
         review = nil
         summary = nil
@@ -316,6 +302,8 @@ extension ExternalDriveTransferService {
 
     private func startRun(_ kind: ExternalDriveRunSummary.Kind, units: [ExternalDriveUnit]) {
         guard let source = sourceURL, case let .resolved(destinationRoot) = destination else { return }
+        isWaitingForExports = isReservedForExport(source) || isReservedForExport(destinationRoot)
+        guard !isWaitingForExports else { return }
         let control = ExternalDriveRunControl()
         let operationID = UUID()
         self.operationID = operationID

@@ -109,6 +109,8 @@
 		8EDD2A782FCDBBBEDD146DD5 /* AlbumFolderPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BCD65A2E0CF5793DE60BD42 /* AlbumFolderPanel.swift */; };
 		111A27820728ADBC11670479 /* AlbumListSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EB44307B61E429AAF30EDA4 /* AlbumListSections.swift */; };
 		C730B10D605D1817CF88D080 /* AlbumListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F077D260208160A22418F872 /* AlbumListView.swift */; };
+		9BF0D5D36847D8F27EC2EECC /* FolderOverlap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2255E5B00A99A02DF2E273C0 /* FolderOverlap.swift */; };
+		3CCB8AE38DB9F90FCDECEE2F /* ExternalDriveRunControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB68CE4F0C45438C6AFEAC6D /* ExternalDriveRunControl.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -217,6 +219,8 @@
 		1BCD65A2E0CF5793DE60BD42 /* AlbumFolderPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumFolderPanel.swift; sourceTree = "<group>"; };
 		1EB44307B61E429AAF30EDA4 /* AlbumListSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumListSections.swift; sourceTree = "<group>"; };
 		F077D260208160A22418F872 /* AlbumListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumListView.swift; sourceTree = "<group>"; };
+		2255E5B00A99A02DF2E273C0 /* FolderOverlap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderOverlap.swift; sourceTree = "<group>"; };
+		FB68CE4F0C45438C6AFEAC6D /* ExternalDriveRunControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveRunControl.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -277,6 +281,7 @@
 		CF5854CF439F4816937DA449 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				FB68CE4F0C45438C6AFEAC6D /* ExternalDriveRunControl.swift */,
 				9760EFDF8E1AAA466657FE4B /* ExportQueue.swift */,
 				B0A55F1063A6D8E03CCF0398 /* AlbumLinkStore.swift */,
 				022028CA8C2845F68A209161 /* OrganizeExporter.swift */,
@@ -308,6 +313,7 @@
 		C1E0218640A34641AFA10F00 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				2255E5B00A99A02DF2E273C0 /* FolderOverlap.swift */,
 				1BCD65A2E0CF5793DE60BD42 /* AlbumFolderPanel.swift */,
 				7D585D9D209D28606023648E /* AlbumFolderIndex.swift */,
 				45613F36B23F480EA04A4A49 /* AlbumNameFilter.swift */,
@@ -481,6 +487,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3CCB8AE38DB9F90FCDECEE2F /* ExternalDriveRunControl.swift in Sources */,
+				9BF0D5D36847D8F27EC2EECC /* FolderOverlap.swift in Sources */,
 				C730B10D605D1817CF88D080 /* AlbumListView.swift in Sources */,
 				111A27820728ADBC11670479 /* AlbumListSections.swift in Sources */,
 				8EDD2A782FCDBBBEDD146DD5 /* AlbumFolderPanel.swift in Sources */,

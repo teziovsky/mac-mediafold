@@ -24,6 +24,22 @@
         }
       }
     },
+    "“%@” is being exported to “%@”. Wait or cancel it (⌥⌘E).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "“%1$@” is being exported to “%2$@”. Wait or cancel it (⌥⌘E)."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album „%@” jest eksportowany do folderu „%@”. Poczekaj albo anuluj eksport (⌥⌘E)."
+          }
+        }
+      }
+    },
     "%@ (↩)": {
       "shouldTranslate": false
     },
@@ -1468,6 +1484,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Albumy są już wczytywane."
+          }
+        }
+      }
+    },
+    "Albums are being exported to this folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do tego folderu trwa eksport albumów"
           }
         }
       }
@@ -6595,6 +6621,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sprawdzanie nie zostało ukończone"
+          }
+        }
+      }
+    },
+    "The check starts when the export finishes.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzanie zacznie się po zakończeniu eksportu."
           }
         }
       }

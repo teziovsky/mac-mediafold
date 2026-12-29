@@ -16,7 +16,7 @@ final class AppState {
     /// The albums being exported in the background.
     let exportQueue: ExportQueue
     let localPhotosService = LocalPhotosService()
-    let externalDriveService = ExternalDriveTransferService()
+    let externalDriveService: ExternalDriveTransferService
 
     @ObservationIgnored
     private var albumLoadGeneration = 0
@@ -71,12 +71,17 @@ final class AppState {
     @ObservationIgnored var exportsClearDelay: Duration = .seconds(10)
     @ObservationIgnored var exportsClearTask: Task<Void, Never>?
 
-    init(albumLinks: AlbumLinkStore = AlbumLinkStore(), exportQueue: ExportQueue? = nil) {
+    init(
+        albumLinks: AlbumLinkStore = AlbumLinkStore(), exportQueue: ExportQueue? = nil,
+        externalDriveService: ExternalDriveTransferService = ExternalDriveTransferService()
+    ) {
         self.albumLinks = albumLinks
+        self.externalDriveService = externalDriveService
         let exporter = OrganizeExporter(photosService: photosService)
         self.exportQueue = exportQueue ?? ExportQueue { await exporter.export($0, to: $1, progress: $2) }
         isPresentingModalUI = { [weak self] in self?.modalUIIsPresented() ?? false }
         self.exportQueue.onChange = { [weak self] in self?.exportsChanged() }
+        externalDriveService.isReservedForExport = { [weak self] in self?.exportNotice(for: $0) != nil }
         self.exportQueue.onAlbumEnded = { [weak self] in await self?.albumEnded($0) }
     }
 
@@ -357,10 +362,10 @@ extension AppState {
     /// Opens the Move to External Drive source folder in Organize Local Media. No-op without a source.
     func openSourceInLocalMedia() {
         guard let source = externalDriveService.sourceURL else { return }
-        if let busy = busyReason() { return showNotice(busy) }
+        if let reason = busyReason() ?? exportNotice(for: source) { return showNotice(reason) }
         leaveCurrentMode()
         route = .localPhotos
-        localPhotosService.scan(directory: source)
+        scanLocalMedia(source)
     }
 }
 

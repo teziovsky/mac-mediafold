@@ -68,13 +68,17 @@ func eventually(
 
 extension AppState {
     /// The app in Export iCloud Photos, with a fake export and its own link store.
-    static func test(export fake: FakeAlbumExport, defaults: UserDefaults) -> AppState {
+    static func test(
+        export fake: FakeAlbumExport, defaults: UserDefaults,
+        drive: ExternalDriveTransferService = ExternalDriveTransferService()
+    ) -> AppState {
         let state = AppState(
             albumLinks: AlbumLinkStore(defaults: defaults),
             exportQueue: ExportQueue(
                 export: { await fake.export($0, to: $1, progress: $2) }, folderExists: { _ in true },
                 notify: { _, _ in }, requestNotificationPermission: {}, isAppActive: { true }
-            )
+            ),
+            externalDriveService: drive
         )
         state.playsAlertSound = false
         state.isPresentingModalUI = { false }
