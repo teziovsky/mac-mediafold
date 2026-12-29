@@ -3,6 +3,7 @@ import SwiftUI
 
 @main
 struct MediafoldApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @State private var appState: AppState
     private let updater: SparkleUpdates
 
@@ -14,6 +15,7 @@ struct MediafoldApp: App {
         updater = SparkleUpdates()
         appState.updates = updater.model
         _appState = State(initialValue: appState)
+        delegate.appState = appState
         updater.start()
     }
 

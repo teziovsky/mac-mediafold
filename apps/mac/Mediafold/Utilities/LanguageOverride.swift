@@ -131,8 +131,10 @@ final class LanguageSettingsModel {
         hooks.apply(newLanguage)
     }
 
-    /// Terminates only when the new instance was started, so the app is never left closed.
-    func restart() {
+    /// `prepare` finishes running work first, since the relauncher only waits a few seconds; false calls the
+    /// restart off. Terminates only when the new instance was started, so the app is never left closed.
+    func restart(prepare: @MainActor () async -> Bool) async {
+        guard await prepare() else { return }
         guard hooks.launchRelauncher() else { return }
         hooks.terminate()
     }

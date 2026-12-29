@@ -65,6 +65,8 @@ final class AppState {
     @ObservationIgnored var suggestionsGeneration = 0
     @ObservationIgnored var existingAlbumIDs: @Sendable (Set<String>) -> Set<String> =
         PhotosService.existingAlbumIDs(among:)
+    /// Asks before quitting stops the exports; true to stop them. Injectable for tests.
+    @ObservationIgnored var askToStopExports = StopExportsAlert.run
     /// The export whose issues are shown in a sheet.
     var exportIssues: ExportJob?
     /// How long the green check of a clean run stays in the toolbar.

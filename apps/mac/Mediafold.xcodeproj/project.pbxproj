@@ -111,6 +111,7 @@
 		C730B10D605D1817CF88D080 /* AlbumListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F077D260208160A22418F872 /* AlbumListView.swift */; };
 		9BF0D5D36847D8F27EC2EECC /* FolderOverlap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2255E5B00A99A02DF2E273C0 /* FolderOverlap.swift */; };
 		3CCB8AE38DB9F90FCDECEE2F /* ExternalDriveRunControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB68CE4F0C45438C6AFEAC6D /* ExternalDriveRunControl.swift */; };
+		BD1FB334466D2E58FD50D14C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1DA5B46120B3196E5FDC5D1 /* AppDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -221,6 +222,7 @@
 		F077D260208160A22418F872 /* AlbumListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumListView.swift; sourceTree = "<group>"; };
 		2255E5B00A99A02DF2E273C0 /* FolderOverlap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderOverlap.swift; sourceTree = "<group>"; };
 		FB68CE4F0C45438C6AFEAC6D /* ExternalDriveRunControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveRunControl.swift; sourceTree = "<group>"; };
+		B1DA5B46120B3196E5FDC5D1 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -246,6 +248,7 @@
 		5982603DBB044DE39769C2B3 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				B1DA5B46120B3196E5FDC5D1 /* AppDelegate.swift */,
 				5900C52FC93FC9D4D8DC719E /* AppState+AlbumLinks.swift */,
 				1810C9E25FC872AB9ADF5932 /* AppCommands+Exports.swift */,
 				7BF803B324DB4B12919B1402 /* AppState.swift */,
@@ -487,6 +490,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BD1FB334466D2E58FD50D14C /* AppDelegate.swift in Sources */,
 				3CCB8AE38DB9F90FCDECEE2F /* ExternalDriveRunControl.swift in Sources */,
 				9BF0D5D36847D8F27EC2EECC /* FolderOverlap.swift in Sources */,
 				C730B10D605D1817CF88D080 /* AlbumListView.swift in Sources */,

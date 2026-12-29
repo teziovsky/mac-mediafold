@@ -65,23 +65,34 @@ final class LanguageOverrideTests: XCTestCase {
         XCTAssertTrue(second.restartNeeded)
     }
 
-    func testRestartRelaunchesThenTerminates() {
+    func testRestartRelaunchesThenTerminates() async {
         var events: [String] = []
         let model = LanguageSettingsModel(defaults: defaults, launchLanguage: .system, hooks: .init(
             apply: { _ in }, launchRelauncher: { events.append("relaunch"); return true },
             terminate: { events.append("terminate") }
         ))
-        model.restart()
-        XCTAssertEqual(events, ["relaunch", "terminate"])
+        await model.restart { events.append("prepare"); return true }
+        XCTAssertEqual(events, ["prepare", "relaunch", "terminate"])
     }
 
-    func testRestartDoesNotTerminateWhenRelaunchFails() {
+    /// The relauncher waits only a few seconds for the app to close, so exports end before it starts.
+    func testRestartWaitsForExports() async {
+        var events: [String] = []
+        let model = LanguageSettingsModel(defaults: defaults, launchLanguage: .system, hooks: .init(
+            apply: { _ in }, launchRelauncher: { events.append("relaunch"); return true },
+            terminate: { events.append("terminate") }
+        ))
+        await model.restart { false }
+        XCTAssertEqual(events, [])
+    }
+
+    func testRestartDoesNotTerminateWhenRelaunchFails() async {
         var events: [String] = []
         let model = LanguageSettingsModel(defaults: defaults, launchLanguage: .system, hooks: .init(
             apply: { _ in }, launchRelauncher: { events.append("relaunch"); return false },
             terminate: { events.append("terminate") }
         ))
-        model.restart()
+        await model.restart { true }
         XCTAssertEqual(events, ["relaunch"])
     }
 

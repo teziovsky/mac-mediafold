@@ -58,6 +58,28 @@ extension AppState {
     }
 }
 
+/// Quitting while albums are being exported.
+extension AppState {
+    /// `finish` runs once the item being written is complete, when the answer is `.terminateLater`.
+    func terminateReply(finish: @escaping @MainActor () -> Void) -> NSApplication.TerminateReply {
+        guard exportQueue.isRunning else { return .terminateNow }
+        guard askToStopExports() else { return .terminateCancel }
+        Task {
+            await exportQueue.stopAndWait()
+            finish()
+        }
+        return .terminateLater
+    }
+
+    /// Asks and stops the exports before a restart; false when the owner wants to go on.
+    func prepareToQuit() async -> Bool {
+        guard exportQueue.isRunning else { return true }
+        guard askToStopExports() else { return false }
+        await exportQueue.stopAndWait()
+        return true
+    }
+}
+
 @MainActor
 enum ExportText {
     /// The ring's tooltip.

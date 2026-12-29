@@ -1498,6 +1498,16 @@
         }
       }
     },
+    "Albums are still being exported": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albumy są jeszcze eksportowane"
+          }
+        }
+      }
+    },
     "Albums ending with the suffix are hidden from the list.": {
       "localizations": {
         "pl": {
@@ -6525,6 +6535,16 @@
         }
       }
     },
+    "Stop and Quit": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatrzymaj i zakończ"
+          }
+        }
+      }
+    },
     "Stop checking. Nothing has changed.": {
       "localizations": {
         "pl": {
@@ -6851,6 +6871,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie udało się zaktualizować metadanych obrazu bez ponownego kodowania (%@)."
+          }
+        }
+      }
+    },
+    "The item being exported is finished first. Items not exported yet stay in their albums.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport bieżącego pliku najpierw się dokończy. Pliki jeszcze niewyeksportowane zostaną w swoich albumach."
           }
         }
       }

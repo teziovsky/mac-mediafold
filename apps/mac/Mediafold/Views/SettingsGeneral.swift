@@ -55,10 +55,12 @@ struct GeneralSettings: View {
             if language.restartNeeded {
                 GroupRow(L("The language change applies after restart.")) {
                     let busy = appState.busyReason()
-                    Button("Restart Now", action: language.restart)
-                        .buttonStyle(.small)
-                        .disabled(busy != nil)
-                        .help(busy ?? "")
+                    Button("Restart Now") {
+                        Task { await language.restart(prepare: appState.prepareToQuit) }
+                    }
+                    .buttonStyle(.small)
+                    .disabled(busy != nil)
+                    .help(busy ?? "")
                 }
             }
         }
