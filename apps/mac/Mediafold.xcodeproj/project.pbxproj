@@ -97,6 +97,7 @@
 		A0F900000000000000000001 /* LanguageOverride.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F900000000000000000001 /* LanguageOverride.swift */; };
 		A0F100000000000000000002 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B0F100000000000000000002 /* Localizable.xcstrings */; };
 		A0F100000000000000000003 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B0F100000000000000000003 /* InfoPlist.xcstrings */; };
+		FE9729A86C13A1A405846E44 /* AlbumFolderIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D585D9D209D28606023648E /* AlbumFolderIndex.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -193,6 +194,7 @@
 		B0F100000000000000000001 /* AppStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStrings.swift; sourceTree = "<group>"; };
 		B0F100000000000000000002 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		B0F100000000000000000003 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		7D585D9D209D28606023648E /* AlbumFolderIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumFolderIndex.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -277,6 +279,7 @@
 		C1E0218640A34641AFA10F00 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				7D585D9D209D28606023648E /* AlbumFolderIndex.swift */,
 				45613F36B23F480EA04A4A49 /* AlbumNameFilter.swift */,
 				C1D2E3F4A5B6478990ABCDEF1 /* OrganizeExportDirectory.swift */,
 				610DCC74556F49B4987BC016 /* AppSettings.swift */,
@@ -445,6 +448,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FE9729A86C13A1A405846E44 /* AlbumFolderIndex.swift in Sources */,
 				9C795D2769CD4500B193EF0C /* AppState.swift in Sources */,
 				0231597251DC4E3B9B4ACF26 /* AppCommands.swift in Sources */,
 				A0010000000000000000F0A2 /* AppCommands+ExternalDrive.swift in Sources */,

@@ -94,7 +94,7 @@ enum LocalMediaListFilter {
         return fold(path).contains(fold(trimmed))
     }
 
-    private static func fold(_ text: String) -> String {
+    static func fold(_ text: String) -> String {
         (text.applyingTransform(StringTransform("Latin-ASCII"), reverse: false) ?? text).lowercased()
     }
 }
