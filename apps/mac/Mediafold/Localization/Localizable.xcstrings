@@ -951,7 +951,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Do konwersji: %lld (obrazy HEIC lub filmy w starych formatach)."
+            "value": "Do konwersji: %lld (HEIC lub stare formaty filmów)."
           }
         }
       }
