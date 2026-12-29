@@ -38,6 +38,7 @@ private struct ExportsButton: View {
         case .idle: EmptyView()
         case let .running(fraction): ProgressRing(fraction: fraction)
         case .finished: GlyphIcon(glyph: .checkmark, lineWidth: 2.6).foregroundStyle(Palette.green)
+        case .cancelled: GlyphIcon(glyph: .checkmark, lineWidth: 2.6).foregroundStyle(Palette.secondary)
         case .issues: GlyphIcon(glyph: .warning, lineWidth: 2.2).foregroundStyle(Palette.orange)
         }
     }

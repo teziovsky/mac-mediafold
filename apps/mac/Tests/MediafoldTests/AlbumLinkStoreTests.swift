@@ -20,12 +20,12 @@ final class AlbumLinkStoreTests: XCTestCase {
         try? FileManager.default.removeItem(at: root)
     }
 
-    func testLinkSurvivesANewStore() throws {
+    func testLinkSurvivesANewStore() async throws {
         let folder = try makeFolder("Psy/Nero")
         AlbumLinkStore(defaults: defaults).link(albumID: "1", albumName: "Nero", to: folder)
 
         let store = AlbumLinkStore(defaults: defaults)
-        store.refresh()
+        await store.refresh()
 
         XCTAssertEqual(store.linkedAlbumIDs, ["1"])
         XCTAssertEqual(path(store, "1"), folder.path)
@@ -49,56 +49,87 @@ final class AlbumLinkStoreTests: XCTestCase {
         XCTAssertEqual(AlbumLinkStore(defaults: defaults).linkedAlbumIDs, ["2"])
     }
 
-    func testFollowsAMovedFolder() throws {
+    func testFollowsAMovedFolder() async throws {
         let folder = try makeFolder("Nero")
         let moved = root.appendingPathComponent("Psy-Nero", isDirectory: true)
         let store = AlbumLinkStore(defaults: defaults)
         store.link(albumID: "1", albumName: "Nero", to: folder)
         try FileManager.default.moveItem(at: folder, to: moved)
 
-        store.refresh()
+        await store.refresh()
         XCTAssertEqual(path(store, "1"), moved.path)
 
         // The new path is saved: it is what is left once the folder is gone.
         try FileManager.default.removeItem(at: moved)
         let next = AlbumLinkStore(defaults: defaults)
-        next.refresh()
+        await next.refresh()
         XCTAssertEqual(next.folders["1"], .unavailable(path: moved.path))
     }
 
-    func testMissingFolderIsUnavailableAndNotRecreated() throws {
+    func testMissingFolderIsUnavailableAndNotRecreated() async throws {
         let folder = try makeFolder("Nero")
         let store = AlbumLinkStore(defaults: defaults)
         store.link(albumID: "1", albumName: "Nero", to: folder)
         try FileManager.default.removeItem(at: folder)
 
-        store.refresh()
+        await store.refresh()
 
         XCTAssertEqual(store.folders["1"], .unavailable(path: folder.path))
         XCTAssertFalse(FileManager.default.fileExists(atPath: folder.path))
     }
 
-    func testFolderInTheTrashIsUnavailable() throws {
+    func testFolderInTheTrashIsUnavailable() async throws {
         let folder = try makeFolder("Nero")
         let store = AlbumLinkStore(defaults: defaults)
         store.link(albumID: "1", albumName: "Nero", to: folder)
         try trash(folder)
 
-        store.refresh()
+        await store.refresh()
 
         XCTAssertEqual(store.folders["1"], .unavailable(path: folder.path))
     }
 
-    func testPrefersTheOldPathOverTheTrash() throws {
+    func testPrefersTheOldPathOverTheTrash() async throws {
         let folder = try makeFolder("Nero")
         let store = AlbumLinkStore(defaults: defaults)
         store.link(albumID: "1", albumName: "Nero", to: folder)
         try trash(folder)
         _ = try makeFolder("Nero")
 
-        store.refresh()
+        await store.refresh()
 
         XCTAssertEqual(path(store, "1"), folder.path)
+    }
+
+    /// Before the first look at the disk, a linked album must not seem unlinked.
+    func testLinksAreKnownAtLaunch() throws {
+        let folder = try makeFolder("Nero")
+        let store = AlbumLinkStore(defaults: defaults)
+        store.link(albumID: "1", albumName: "Nero", to: folder)
+        store.setMainFolder(root)
+        let next = AlbumLinkStore(defaults: defaults)
+        XCTAssertEqual(path(next, "1"), folder.path)
+        XCTAssertEqual(next.mainFolder?.path, root.path)
+    }
+
+    /// The disk may take seconds to answer; what the owner did meanwhile stays.
+    func testChangesDuringARefreshStay() async throws {
+        let old = try makeFolder("Old"), new = try makeFolder("New"), main = try makeFolder("Main")
+        let store = AlbumLinkStore(defaults: defaults)
+        store.link(albumID: "1", albumName: "Nero", to: old)
+        store.link(albumID: "2", albumName: "Mia", to: old)
+        store.setMainFolder(old)
+        try FileManager.default.removeItem(at: old)
+        let refresh = Task { await store.refresh() }
+        await Task.yield()
+        store.link(albumID: "1", albumName: "Nero", to: new)
+        store.unlink(albumID: "2")
+        store.setMainFolder(main)
+        await refresh.value
+        XCTAssertEqual(path(store, "1"), new.path)
+        XCTAssertNil(store.folders["2"])
+        XCTAssertEqual(store.mainFolder?.url?.path, main.path)
+        XCTAssertEqual(store.linkedAlbumIDs, ["1"])
     }
 
     func testOrphanedLinkIsFoundByName() throws {
@@ -117,14 +148,14 @@ final class AlbumLinkStoreTests: XCTestCase {
         )
     }
 
-    func testMainFolderIsRemembered() throws {
+    func testMainFolderIsRemembered() async throws {
         let folder = try makeFolder("_To_Homelab_Media")
         let store = AlbumLinkStore(defaults: defaults)
         XCTAssertNil(store.mainFolder)
         store.setMainFolder(folder)
 
         let next = AlbumLinkStore(defaults: defaults)
-        next.refresh()
+        await next.refresh()
         XCTAssertEqual(next.mainFolder?.url?.path, folder.path)
     }
 

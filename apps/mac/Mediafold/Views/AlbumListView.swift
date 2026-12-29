@@ -29,15 +29,8 @@ struct AlbumListView: View {
                 }
             }
         }
-        .task(id: Search(albums: appState.selectableAlbums.map(\.id), mainFolder: appState.albumLinks.mainFolder)) {
-            await appState.refreshSuggestions()
-        }
-    }
-
-    /// What the suggestions depend on.
-    private struct Search: Equatable {
-        let albums: [String]
-        let mainFolder: FolderAvailability?
+        .task(id: appState.albumLinks.mainFolder) { await appState.refreshSuggestions() }
+        .onChange(of: appState.selectableAlbums.map(\.id)) { Task { await appState.refreshExistingAlbums() } }
     }
 }
 

@@ -47,6 +47,12 @@ struct SavedFolder: Codable, Equatable, Sendable {
         return FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory) && isDirectory.boolValue
     }
 
+    /// `isFolder` off the main thread: a sleeping disk can take seconds to answer.
+    @MainActor
+    static func folderExists(_ url: URL) async -> Bool {
+        await Task.detached(priority: .userInitiated) { isFolder(url) }.value
+    }
+
     private mutating func resolvedBookmark() -> URL? {
         guard let bookmark else { return nil }
         var isStale = false

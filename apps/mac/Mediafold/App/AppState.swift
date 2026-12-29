@@ -63,6 +63,7 @@ final class AppState {
     var folderIndex: AlbumFolderIndex?
     var existingLinkedAlbumIDs: Set<String>?
     @ObservationIgnored var suggestionsGeneration = 0
+    @ObservationIgnored var folderSearch: Task<AlbumFolderIndex?, Never>?
     @ObservationIgnored var existingAlbumIDs: @Sendable (Set<String>) -> Set<String> =
         PhotosService.existingAlbumIDs(among:)
     /// Asks before quitting stops the exports; true to stop them. Gets the file
@@ -93,8 +94,9 @@ final class AppState {
     }
 
     func bootstrap() async {
-        albumLinks.refresh()
+        async let links: Void = albumLinks.refresh()
         await photosService.refreshAuthorizationStatus()
+        await links
     }
 
     // MARK: - Launch onboarding

@@ -5,7 +5,8 @@ struct AlbumFolderIndex: Sendable {
     private let foldersByKey: [String: [URL]]
 
     /// Reads the whole folder tree, so call it off the main thread. Year folders and the video folder
-    /// hold organized files and are never an album's folder, nor is anything inside them.
+    /// hold organized files and are never an album's folder, nor is anything inside them. Cancelling the task
+    /// stops it with what it has found.
     static func build(root: URL, videoFolderName: String) -> AlbumFolderIndex {
         let keys: [URLResourceKey] = [.isDirectoryKey, .isSymbolicLinkKey, .isPackageKey]
         guard let enumerator = FileManager.default.enumerator(
@@ -15,6 +16,7 @@ struct AlbumFolderIndex: Sendable {
         let videoFolder = key(videoFolderName)
         var folders: [String: [URL]] = [:]
         for case let url as URL in enumerator {
+            if Task.isCancelled { break }
             guard let values = try? url.resourceValues(forKeys: Set(keys)), values.isDirectory == true,
                   values.isSymbolicLink != true else { continue }
             let name = url.lastPathComponent

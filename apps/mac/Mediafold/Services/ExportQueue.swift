@@ -14,7 +14,12 @@ final class ExportQueue {
         /// The part of the run's items already done.
         case running(Double)
         case finished
+        /// The owner stopped it, and nothing went wrong.
+        case cancelled
         case issues
+
+        /// Nothing is left to read, so it may go away by itself.
+        var isClean: Bool { self == .finished || self == .cancelled }
     }
 
     /// Runs with this many items keep the Mac awake.
@@ -29,13 +34,14 @@ final class ExportQueue {
     @ObservationIgnored var onChange: (@MainActor () -> Void)?
 
     @ObservationIgnored private let export: AlbumExport
-    @ObservationIgnored private let folderExists: (URL) -> Bool
+    @ObservationIgnored private let folderExists: @MainActor (URL) async -> Bool
     @ObservationIgnored private let notify: @MainActor (String, String) -> Void
     @ObservationIgnored private let requestNotificationPermission: @MainActor () -> Void
     @ObservationIgnored private let isAppActive: @MainActor () -> Bool
 
     private var run = 0
-    @ObservationIgnored private var wasStopped = false
+    /// Cancel All was the last word on this run.
+    private var wasStopped = false
     /// Takes one album after another, so two exports never overlap; nil when there is nothing to do.
     @ObservationIgnored private var loop: Task<Void, Never>?
     @ObservationIgnored private var currentExport: Task<AlbumExportResult, Never>?
@@ -43,7 +49,7 @@ final class ExportQueue {
 
     init(
         export: @escaping AlbumExport,
-        folderExists: @escaping (URL) -> Bool = SavedFolder.isFolder,
+        folderExists: @escaping @MainActor (URL) async -> Bool = SavedFolder.folderExists,
         notify: @escaping @MainActor (String, String) -> Void = AppNotifier.post,
         requestNotificationPermission: @escaping @MainActor () -> Void = AppNotifier.requestAuthorization,
         isAppActive: @escaping @MainActor () -> Bool = { NSApplication.shared.isActive }
@@ -59,8 +65,11 @@ final class ExportQueue {
 
     var status: Status {
         if jobs.isEmpty { return .idle }
-        guard isRunning else { return jobs.contains(where: \.hasIssues) ? .issues : .finished }
         let current = jobs.filter { $0.run == run }
+        guard isRunning else {
+            if jobs.contains(where: \.hasIssues) { return .issues }
+            return wasStopped || current.allSatisfy { $0.state == .cancelled } ? .cancelled : .finished
+        }
         let total = current.reduce(0) { $0 + $1.itemCount }
         guard total > 0 else { return .running(0) }
         return .running(Double(current.reduce(0) { $0 + ($1.progress?.current ?? 0) }) / Double(total))
@@ -80,9 +89,10 @@ final class ExportQueue {
     @discardableResult
     func add(_ album: PhotoAlbum, to folder: URL) -> Bool {
         guard !isClosing, activeJob(forAlbum: album.id) == nil else { return false }
-        if !isRunning {
+        wasStopped = false
+        // Between two albums nothing is active for a moment, but the run goes on.
+        if !isRunning, loop == nil {
             run += 1
-            wasStopped = false
             jobs.removeAll { !$0.hasIssues }
             requestNotificationPermission()
         }
@@ -144,7 +154,10 @@ final class ExportQueue {
     }
 
     private func export(_ job: ExportJob) async {
-        guard folderExists(job.folder) else {
+        let isAvailable = await folderExists(job.folder)
+        // It may have been cancelled while the disk was answering.
+        guard jobs.contains(where: { $0.id == job.id }) else { return }
+        guard isAvailable else {
             return await end(job, .failed(ExportJob.folderUnavailable(job.folder)))
         }
         update(job.id) {
@@ -154,6 +167,7 @@ final class ExportQueue {
         let task = Task {
             await export(job.album, job.folder) { progress in
                 self.update(job.id) { $0.progress = progress }
+                self.keepAwakeIfNeeded()
             }
         }
         currentExport = task
@@ -182,7 +196,11 @@ final class ExportQueue {
         change(&jobs[index])
     }
 
+    var keepsAwake: Bool { sleepAssertion.isHeld }
+
+    /// Asked again as albums are read: photos may have been added while they waited.
     private func keepAwakeIfNeeded() {
+        guard !keepsAwake else { return }
         let count = jobs.filter { $0.run == run }.reduce(0) { $0 + $1.itemCount }
         guard count >= Self.sleepThreshold else { return }
         sleepAssertion.acquire(reason: "Exporting \(count) items from Photos")

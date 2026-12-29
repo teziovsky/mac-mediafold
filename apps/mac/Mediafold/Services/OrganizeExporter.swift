@@ -48,7 +48,7 @@ struct OrganizeExporter {
         for item in contents.items {
             if Task.isCancelled { break }
             // The drive may be unplugged halfway; writing on would fill its empty mount point.
-            guard SavedFolder.isFolder(request.folder) else {
+            guard await SavedFolder.folderExists(request.folder) else {
                 error = ExportJob.folderUnavailable(request.folder)
                 break
             }

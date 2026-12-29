@@ -3210,6 +3210,16 @@
         }
       }
     },
+    "Export cancelled": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport anulowany"
+          }
+        }
+      }
+    },
     "Export edited versions when available": {
       "localizations": {
         "pl": {

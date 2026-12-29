@@ -97,6 +97,16 @@ final class ExportCommandTests: XCTestCase {
         XCTAssertEqual(state.exportQueue.status, .finished)
     }
 
+    func testACancelledRunSaysSoAndClearsItself() async {
+        let state = makeState(clearDelay: .milliseconds(200))
+        await startExport(state, "Rozne")
+        state.exportQueue.cancelAll()
+        fake.finish("Rozne")
+        await eventually("the export ends") { !state.exportQueue.isRunning }
+        XCTAssertEqual(ExportText.tooltip(state.exportQueue), "Export cancelled")
+        await eventually("the ring goes away") { state.exportQueue.status == .idle }
+    }
+
     func testAPopoverDoesNotBlockCommands() {
         let main = NSWindow(), popover = NSWindow(), settings = NSWindow()
         main.addChildWindow(popover, ordered: .above)

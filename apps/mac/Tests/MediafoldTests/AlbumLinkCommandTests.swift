@@ -54,6 +54,7 @@ final class AlbumLinkCommandTests: XCTestCase {
         let folder = try makeFolder("Rozne")
         link(folder)
         state.run(.organize)
+        await eventually("the album is added") { !self.state.exportQueue.jobs.isEmpty }
         XCTAssertEqual(state.exportQueue.jobs.map(\.folder.path), [folder.path])
         XCTAssertTrue(panels.isEmpty)
         XCTAssertNil(state.notice)
@@ -93,11 +94,12 @@ final class AlbumLinkCommandTests: XCTestCase {
     }
 
     /// The folder went away after the app last looked for it.
-    func testUnavailableFolderIsExplained() throws {
+    func testUnavailableFolderIsExplained() async throws {
         let folder = try makeFolder("Rozne")
         link(folder)
         try FileManager.default.removeItem(at: folder)
         state.run(.organize)
+        await eventually("the banner") { self.state.notice != nil }
         XCTAssertTrue(state.notice?.message.contains("isn't available") == true, state.notice?.message ?? "none")
         XCTAssertTrue(state.notice?.message.contains("Change Folder") == true)
         XCTAssertTrue(state.exportQueue.jobs.isEmpty)
@@ -107,13 +109,14 @@ final class AlbumLinkCommandTests: XCTestCase {
     }
 
     /// Its drive was connected again.
-    func testAFolderThatCameBackIsUsed() throws {
+    func testAFolderThatCameBackIsUsed() async throws {
         let folder = try makeFolder("Rozne")
         link(folder)
         try FileManager.default.removeItem(at: folder)
-        state.albumLinks.refresh()
+        await state.albumLinks.refresh()
         _ = try makeFolder("Rozne")
         state.run(.organize)
+        await eventually("the album is added") { !self.state.exportQueue.jobs.isEmpty }
         XCTAssertEqual(state.exportQueue.jobs.map(\.folder.path), [folder.path])
     }
 
@@ -130,10 +133,11 @@ final class AlbumLinkCommandTests: XCTestCase {
         XCTAssertNil(state.albumLinks.folders[album.id])
     }
 
-    func testFolderCannotChangeWhileQueued() throws {
+    func testFolderCannotChangeWhileQueued() async throws {
         let folder = try makeFolder("Rozne")
         link(folder)
         state.run(.organize)
+        await eventually("the album is added") { !self.state.exportQueue.jobs.isEmpty }
         answer = (try makeFolder("New"), true)
         for change in [state.changeFolder(for:), state.unlink] {
             state.notice = nil
@@ -177,6 +181,25 @@ final class AlbumLinkCommandTests: XCTestCase {
         XCTAssertEqual(state.albumLinks.linkedAlbumIDs, [nero.id])
     }
 
+    /// After each exported album the list changes; walking the whole tree again would be wasted work.
+    func testTheAlbumListChangingDoesNotSearchTheFoldersAgain() async throws {
+        let nero = PhotoAlbum.test("Nero"), mia = PhotoAlbum.test("Mia")
+        try showList(of: [nero, mia])
+        let old = try makeFolder("Elsewhere/Nero")
+        state.albumLinks.link(albumID: "old-id", albumName: "Nero", to: old)
+        await state.refreshSuggestions()
+        XCTAssertNil(state.suggestedFolder(for: nero))
+
+        _ = try makeFolder("Main/Mia")
+        state.existingAlbumIDs = { $0.subtracting(["old-id"]) }
+        await state.refreshExistingAlbums()
+
+        XCTAssertEqual(state.suggestedFolder(for: nero)?.path, old.path)
+        XCTAssertNil(state.suggestedFolder(for: mia), "found by the next search")
+        await state.refreshSuggestions()
+        XCTAssertNotNil(state.suggestedFolder(for: mia))
+    }
+
     func testAnEmptiedAlbumKeepsItsLink() async throws {
         let nero = PhotoAlbum.test("Nero")
         try showList(of: [nero])
@@ -218,6 +241,7 @@ final class AlbumLinkCommandTests: XCTestCase {
         XCTAssertEqual(state.decision(for: .organizeLinked), .perform)
 
         state.run(.organizeLinked)
+        await eventually("the albums are added") { !self.state.exportQueue.jobs.isEmpty }
 
         XCTAssertEqual(state.exportQueue.jobs.map(\.album.name), ["Mia", "Rozne"])
         XCTAssertTrue(panels.isEmpty)
@@ -247,7 +271,7 @@ final class AlbumLinkCommandTests: XCTestCase {
 
     // MARK: Reveal
 
-    func testRevealUsesTheAlbumsFolder() throws {
+    func testRevealUsesTheAlbumsFolder() async throws {
         assertNotice(state.decision(for: .reveal), contains: "no export folder yet")
         let last = try makeFolder("Last"), main = try makeFolder("Main"), linked = try makeFolder("Rozne")
 
@@ -264,7 +288,7 @@ final class AlbumLinkCommandTests: XCTestCase {
         state.selectedAlbum = album
         XCTAssertEqual(state.photosRevealFolder?.path, linked.path)
         try FileManager.default.removeItem(at: linked)
-        state.albumLinks.refresh()
+        await state.albumLinks.refresh()
         assertNotice(state.decision(for: .reveal), contains: "isn't available")
     }
 

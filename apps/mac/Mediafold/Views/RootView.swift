@@ -52,9 +52,9 @@ private struct MainWindowView: View {
         .animation(.smooth(duration: 0.2), value: appState.notice)
         .sheet(item: $appState.exportIssues) { ExportIssuesSheet(job: $0) }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            appState.albumLinks.refresh()
+            Task { await appState.albumLinks.refresh() }
         }
-        .onReceive(NSWorkspace.volumeChanges) { _ in appState.albumLinks.refresh() }
+        .onReceive(NSWorkspace.volumeChanges) { _ in Task { await appState.albumLinks.refresh() } }
         .onChange(of: appState.photosService.albums) { _, albums in appState.albumLinks.updateNames(albums) }
     }
 

@@ -20,7 +20,7 @@ extension AppState {
 
     /// The owner has seen how a clean run ended. One with issues stays until Clear.
     func exportsPopoverClosed() {
-        if exportQueue.status == .finished { exportQueue.clear() }
+        if exportQueue.status.isClean { exportQueue.clear() }
     }
 
     /// The open album changes only if it is the one that ended: its items have moved to the done album.
@@ -47,10 +47,10 @@ extension AppState {
         // Checks the folders again, and goes on waiting when another album is exported there.
         if externalDriveService.isWaitingForExports { externalDriveService.check() }
         exportsClearTask?.cancel()
-        guard exportQueue.status == .finished else { return }
+        guard exportQueue.status.isClean else { return }
         exportsClearTask = Task {
             try? await Task.sleep(for: exportsClearDelay)
-            guard !Task.isCancelled, !isShowingExports, exportQueue.status == .finished else { return }
+            guard !Task.isCancelled, !isShowingExports, exportQueue.status.isClean else { return }
             exportQueue.clear()
         }
     }
@@ -92,6 +92,7 @@ enum ExportText {
         switch queue.status {
         case .idle: ""
         case .finished: L("Export finished")
+        case .cancelled: L("Export cancelled")
         case .issues: L("Export finished with issues")
         case .running: running(queue)
         }

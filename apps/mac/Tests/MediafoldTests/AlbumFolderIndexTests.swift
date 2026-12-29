@@ -30,6 +30,19 @@ final class AlbumFolderIndexTests: XCTestCase {
         XCTAssertEqual(matches("Nero"), [])
     }
 
+    /// A newer search has replaced it.
+    func testACancelledSearchStops() async throws {
+        try makeFolders("Rozne")
+        let root = root!
+        let search = Task.detached {
+            while !Task.isCancelled { await Task.yield() }
+            return AlbumFolderIndex.build(root: root, videoFolderName: "Videos").matches(albumNamed: "Rozne")
+        }
+        search.cancel()
+        let matches = await search.value
+        XCTAssertEqual(matches, [])
+    }
+
     /// Folders copied from other disks can keep "ę" as "e" and a combining mark.
     func testMatchesDecomposedNames() throws {
         try makeFolders("Święta".decomposedStringWithCanonicalMapping)

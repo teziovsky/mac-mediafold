@@ -5,17 +5,22 @@ extension AppState {
     /// Exports the album in the background: into its linked folder, or into one chosen now.
     func organize(_ album: PhotoAlbum) {
         if case let .notice(message) = organizeDecision(for: album) { return showNotice(message) }
-        switch albumLinks.resolveFolder(forAlbum: album.id) {
-        case let .available(folder):
-            exportQueue.add(album, to: folder)
-        case .unavailable:
-            showNotice(unavailableNotice(for: album))
-        case nil:
-            guard let choice = chooseExportFolder(panelStart(for: album)) else { return }
-            setExportDirectory(choice.folder)
-            if choice.remember { link(album, to: choice.folder) }
-            exportQueue.add(album, to: choice.folder)
+        guard albumLinks.folders[album.id] != nil else { return organizeIntoChosenFolder(album) }
+        Task {
+            switch await albumLinks.resolveFolder(forAlbum: album.id) {
+            case let .available(folder): exportQueue.add(album, to: folder)
+            case .unavailable: showNotice(unavailableNotice(for: album))
+            // Unlinked while the disk was answering.
+            case nil: break
+            }
         }
+    }
+
+    private func organizeIntoChosenFolder(_ album: PhotoAlbum) {
+        guard let choice = chooseExportFolder(panelStart(for: album)) else { return }
+        setExportDirectory(choice.folder)
+        if choice.remember { link(album, to: choice.folder) }
+        exportQueue.add(album, to: choice.folder)
     }
 
     /// An export keeps the folder it was added with, so the link can't change under it.
@@ -102,27 +107,36 @@ extension AppState {
         existingLinkedAlbumIDs.flatMap { albumLinks.orphanedLink(albumNamed: album.name, existingIDs: $0) }
     }
 
-    /// Searches the main folder again. A search that a newer one has replaced is dropped.
+    /// Searches the main folder again. A search that a newer one has replaced stops and is dropped.
     func refreshSuggestions() async {
         suggestionsGeneration += 1
         let generation = suggestionsGeneration
-        albumLinks.refresh()
+        folderSearch?.cancel()
+        await albumLinks.refresh()
+        guard generation == suggestionsGeneration else { return }
         let mainFolder = albumLinks.mainFolder?.url
         let videoFolderName = AppSettings.videoFolderName
-        let linkedIDs = albumLinks.linkedAlbumIDs
-        let findExisting = existingAlbumIDs
-        let (index, existing) = await Task.detached(priority: .userInitiated) {
-            let index = mainFolder.map { folder in
+        let search = Task.detached(priority: .userInitiated) {
+            mainFolder.map { folder in
                 let access = ExportDirectoryAccess(folder)
                 defer { access.end() }
                 return AlbumFolderIndex.build(root: folder, videoFolderName: videoFolderName)
             }
-            return (index, findExisting(linkedIDs))
-        }.value
+        }
+        folderSearch = search
+        await refreshExistingAlbums()
+        let index = await search.value
         guard generation == suggestionsGeneration else { return }
+        folderIndex = index
+    }
+
+    /// Finds which linked albums are still in Photos, for `orphanedLink(for:)`.
+    func refreshExistingAlbums() async {
+        let linkedIDs = albumLinks.linkedAlbumIDs
+        let findExisting = existingAlbumIDs
+        let existing = await Task.detached(priority: .userInitiated) { findExisting(linkedIDs) }.value
         // Albums linked during the search are not in the answer, but they do exist.
         existingLinkedAlbumIDs = existing.union(albumLinks.linkedAlbumIDs.subtracting(linkedIDs))
-        folderIndex = index
     }
 
     /// Links every album that has exactly one folder with its name.
@@ -152,11 +166,13 @@ extension AppState {
 
     /// Exports every linked album, one after another. One whose folder is gone stays behind, marked in the list.
     func organizeLinkedAlbums() {
-        albumLinks.refresh()
-        let ready = albumSections.ready
-        for album in ready {
-            if let folder = albumLinks.folders[album.id]?.url { exportQueue.add(album, to: folder) }
+        Task {
+            await albumLinks.refresh()
+            let ready = albumSections.ready
+            for album in ready {
+                if let folder = albumLinks.folders[album.id]?.url { exportQueue.add(album, to: folder) }
+            }
+            if ready.isEmpty { showNotice(L("No linked albums are ready to organize.")) }
         }
-        if ready.isEmpty { showNotice(L("No linked albums are ready to organize.")) }
     }
 }

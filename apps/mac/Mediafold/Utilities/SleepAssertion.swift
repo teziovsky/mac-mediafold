@@ -4,6 +4,8 @@ import Foundation
 final class SleepAssertion {
     private var activity: NSObjectProtocol?
 
+    var isHeld: Bool { activity != nil }
+
     func acquire(reason: String) {
         release()
         activity = ProcessInfo.processInfo.beginActivity(

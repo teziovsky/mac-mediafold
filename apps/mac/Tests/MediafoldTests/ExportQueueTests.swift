@@ -199,6 +199,95 @@ final class ExportQueueTests: XCTestCase {
         XCTAssertEqual(log, ["change", "id-A ended, started 1", "change", "id-B ended, started 2"])
     }
 
+    func testACancelledRunIsNotFinished() async {
+        let queue = makeQueue()
+        queue.add(.test("A"), to: folder)
+        await eventually("A starts") { self.fake.started == ["A"] }
+        queue.cancel(queue.jobs[0].id)
+        await finishAll(queue)
+        XCTAssertEqual(queue.status, .cancelled)
+
+        queue.add(.test("A"), to: folder)
+        queue.add(.test("B"), to: folder)
+        await eventually("A starts again") { self.fake.started.count == 2 }
+        fake.finish("A")
+        await eventually("B starts") { self.fake.started.count == 3 }
+        queue.cancelAll()
+        await finishAll(queue)
+        XCTAssertEqual(queue.status, .cancelled, "Cancel All, although A is done")
+
+        queue.add(.test("A"), to: folder)
+        queue.add(.test("B"), to: folder)
+        await eventually("A starts a third time") { self.fake.started.count == 4 }
+        queue.cancel(queue.jobs[0].id)
+        await finishAll(queue)
+        XCTAssertEqual(queue.status, .finished, "B was exported")
+    }
+
+    /// Something was added after all, so the run is wanted again.
+    func testAddingAfterCancelAll() async {
+        isAppActive = false
+        let queue = makeQueue()
+        queue.add(.test("A"), to: folder)
+        await eventually("A starts") { self.fake.started == ["A"] }
+        queue.cancelAll()
+        queue.add(.test("B"), to: folder)
+        await finishAll(queue)
+        await eventually("the notification") { !self.notifications.isEmpty }
+        XCTAssertEqual(queue.status, .finished)
+        XCTAssertEqual(notifications, ["1 album exported."])
+    }
+
+    /// The last album has ended, but the album list is still reloading.
+    func testAnAlbumAddedJustAfterTheLastOneJoinsTheRun() async {
+        isAppActive = false
+        let queue = makeQueue()
+        queue.onAlbumEnded = { [weak queue] id in
+            guard id == "id-A", let queue else { return }
+            XCTAssertFalse(queue.isRunning)
+            queue.add(.test("B"), to: self.folder)
+        }
+        queue.add(.test("A"), to: folder)
+        await finishAll(queue)
+        await eventually("the notification") { !self.notifications.isEmpty }
+        XCTAssertEqual(queue.jobs.map(\.album.name), ["A", "B"])
+        XCTAssertEqual(notifications, ["2 albums exported."])
+    }
+
+    /// Photos were added while the album waited.
+    func testAnAlbumThatGrewKeepsTheMacAwake() async {
+        let queue = makeQueue()
+        queue.add(.test("A", count: 2), to: folder)
+        await eventually("A starts") { self.fake.started == ["A"] }
+        XCTAssertFalse(queue.keepsAwake)
+        fake.progress("A", 0, of: 50)
+        XCTAssertTrue(queue.keepsAwake)
+        await finishAll(queue)
+        await eventually("the Mac may sleep") { !queue.keepsAwake }
+    }
+
+    func testCancellingWhileTheFolderIsLookedFor() async {
+        fake = FakeAlbumExport()
+        let fake = fake!
+        var isLooking = false, mayAnswer = false
+        let queue = ExportQueue(
+            export: { await fake.export($0, to: $1, progress: $2) },
+            folderExists: { _ in
+                isLooking = true
+                while !mayAnswer { try? await Task.sleep(for: .milliseconds(2)) }
+                return true
+            },
+            notify: { _, _ in }, requestNotificationPermission: {}, isAppActive: { true }
+        )
+        queue.add(.test("A"), to: folder)
+        await eventually("the disk is asked") { isLooking }
+        queue.cancel(queue.jobs[0].id)
+        mayAnswer = true
+        try? await Task.sleep(for: .milliseconds(30))
+        XCTAssertTrue(fake.started.isEmpty)
+        XCTAssertEqual(queue.status, .idle)
+    }
+
     private func makeQueue() -> ExportQueue {
         fake = FakeAlbumExport()
         let fake = fake!
