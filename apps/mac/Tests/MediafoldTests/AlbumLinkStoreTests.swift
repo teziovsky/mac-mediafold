@@ -10,13 +10,7 @@ final class AlbumLinkStoreTests: XCTestCase {
 
     override func setUp() async throws {
         try await super.setUp()
-        // Bookmarks resolve to the real path, /private/var instead of /var.
-        let temporary = try XCTUnwrap(
-            FileManager.default.temporaryDirectory.resourceValues(forKeys: [.canonicalPathKey]).canonicalPath
-        )
-        root = URL(fileURLWithPath: temporary, isDirectory: true)
-            .appendingPathComponent("AlbumLinkStore-\(UUID().uuidString)", isDirectory: true)
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        root = try makeTemporaryFolder()
         suiteName = "AlbumLinkStoreTests-\(UUID().uuidString)"
         defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
     }

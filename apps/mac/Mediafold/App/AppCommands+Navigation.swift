@@ -117,6 +117,12 @@ extension AppState {
         }
     }
 
+    /// The dots say that a folder panel comes first.
+    var organizeTitle: String {
+        guard let album = selectedAlbum, albumLinks.folders[album.id] != nil else { return L("Organize Album…") }
+        return L("Organize Album")
+    }
+
     var openFolderTitle: String {
         switch route {
         case .externalDrive: return L("Choose Source Folder for This Session…")

@@ -104,6 +104,9 @@
 		F978FB6CB9A26F2B487B7DCE /* ProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6BC542AF196F97B988926EF /* ProgressRing.swift */; };
 		FC532572CC130499AEF63920 /* AppCommands+Exports.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1810C9E25FC872AB9ADF5932 /* AppCommands+Exports.swift */; };
 		48D0E4D485F6DCF98E1D0457 /* ExportsToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FCF149E29FA06E4162C865D /* ExportsToolbarItem.swift */; };
+		B7DA8306001BAD031DB5B8CA /* AppState+AlbumLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5900C52FC93FC9D4D8DC719E /* AppState+AlbumLinks.swift */; };
+		DC69B7ADB1E7F7A6DC1C6260 /* AlbumFolderMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = B896C1602CBBE10594784B57 /* AlbumFolderMenu.swift */; };
+		8EDD2A782FCDBBBEDD146DD5 /* AlbumFolderPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BCD65A2E0CF5793DE60BD42 /* AlbumFolderPanel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -207,6 +210,9 @@
 		D6BC542AF196F97B988926EF /* ProgressRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ProgressRing.swift; path = Design/ProgressRing.swift; sourceTree = "<group>"; };
 		1810C9E25FC872AB9ADF5932 /* AppCommands+Exports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppCommands+Exports.swift"; sourceTree = "<group>"; };
 		3FCF149E29FA06E4162C865D /* ExportsToolbarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportsToolbarItem.swift; sourceTree = "<group>"; };
+		5900C52FC93FC9D4D8DC719E /* AppState+AlbumLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppState+AlbumLinks.swift"; sourceTree = "<group>"; };
+		B896C1602CBBE10594784B57 /* AlbumFolderMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumFolderMenu.swift; sourceTree = "<group>"; };
+		1BCD65A2E0CF5793DE60BD42 /* AlbumFolderPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumFolderPanel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -232,6 +238,7 @@
 		5982603DBB044DE39769C2B3 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				5900C52FC93FC9D4D8DC719E /* AppState+AlbumLinks.swift */,
 				1810C9E25FC872AB9ADF5932 /* AppCommands+Exports.swift */,
 				7BF803B324DB4B12919B1402 /* AppState.swift */,
 				A88A23AAD35C4F41857D6B37 /* AppCommands.swift */,
@@ -296,6 +303,7 @@
 		C1E0218640A34641AFA10F00 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				1BCD65A2E0CF5793DE60BD42 /* AlbumFolderPanel.swift */,
 				7D585D9D209D28606023648E /* AlbumFolderIndex.swift */,
 				45613F36B23F480EA04A4A49 /* AlbumNameFilter.swift */,
 				C1D2E3F4A5B6478990ABCDEF1 /* OrganizeExportDirectory.swift */,
@@ -334,6 +342,7 @@
 		007CBEF38E6D498999500B4B /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				B896C1602CBBE10594784B57 /* AlbumFolderMenu.swift */,
 				3FCF149E29FA06E4162C865D /* ExportsToolbarItem.swift */,
 				D6BC542AF196F97B988926EF /* ProgressRing.swift */,
 				B2C3D4E5F6A7498091A2B3C4 /* MainWindowKeyboardShortcuts.swift */,
@@ -466,6 +475,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8EDD2A782FCDBBBEDD146DD5 /* AlbumFolderPanel.swift in Sources */,
+				DC69B7ADB1E7F7A6DC1C6260 /* AlbumFolderMenu.swift in Sources */,
+				B7DA8306001BAD031DB5B8CA /* AppState+AlbumLinks.swift in Sources */,
 				48D0E4D485F6DCF98E1D0457 /* ExportsToolbarItem.swift in Sources */,
 				FC532572CC130499AEF63920 /* AppCommands+Exports.swift in Sources */,
 				F978FB6CB9A26F2B487B7DCE /* ProgressRing.swift in Sources */,

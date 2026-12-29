@@ -95,8 +95,6 @@ final class PhotosService: NSObject {
         }.value
     }
 
-    /// Coalesces `photoLibraryDidChange` reloads while Organize is moving assets
-    /// (one refresh at `endDeferringAlbumReloadFromLibraryChanges`).
     #if DEBUG
     /// Test-only: what the commands see, without asking Photos.
     func setStateForTesting(authorization: PhotosAuthorizationState, albums: [PhotoAlbum]) {
@@ -104,6 +102,8 @@ final class PhotosService: NSObject {
     }
     #endif
 
+    /// Coalesces `photoLibraryDidChange` reloads while Organize is moving assets
+    /// (one refresh at `endDeferringAlbumReloadFromLibraryChanges`).
     func beginDeferringAlbumReloadFromLibraryChanges() {
         albumReloadDeferrals += 1
     }

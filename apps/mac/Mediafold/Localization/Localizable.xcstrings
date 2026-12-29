@@ -14,6 +14,16 @@
         }
       }
     },
+    "“%@” is being exported or waiting. Cancel its export first (⌥⌘E).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album „%@” jest eksportowany lub czeka. Najpierw anuluj jego eksport (⌥⌘E)."
+          }
+        }
+      }
+    },
     "%@ (↩)": {
       "shouldTranslate": false
     },
@@ -1468,6 +1478,16 @@
         }
       }
     },
+    "Always use this folder for this album": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zawsze używaj tego folderu dla tego albumu"
+          }
+        }
+      }
+    },
     "An original goes to the Trash only if it is identical to its copy on the drive.": {
       "localizations": {
         "pl": {
@@ -1706,6 +1726,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anulowanie…"
+          }
+        }
+      }
+    },
+    "Change Folder…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmień folder…"
           }
         }
       }
@@ -1976,6 +2006,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wybierz folder na dysku"
+          }
+        }
+      }
+    },
+    "Choose the folder this album is always exported to.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder, do którego ten album ma być zawsze eksportowany."
           }
         }
       }
@@ -3426,6 +3466,26 @@
         }
       }
     },
+    "Folder not available": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder niedostępny"
+          }
+        }
+      }
+    },
+    "Folder of this album": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder tego albumu"
+          }
+        }
+      }
+    },
     "Folders": {
       "localizations": {
         "pl": {
@@ -3788,6 +3848,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ograniczony dostęp"
+          }
+        }
+      }
+    },
+    "linked to a folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "powiązany z folderem"
           }
         }
       }
@@ -4949,6 +5019,16 @@
         }
       }
     },
+    "Organize exports to": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport trafia do"
+          }
+        }
+      }
+    },
     "Organize files": {
       "localizations": {
         "pl": {
@@ -4975,6 +5055,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Porządkowanie plików"
+          }
+        }
+      }
+    },
+    "Organize…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządkuj…"
           }
         }
       }
@@ -6293,6 +6383,16 @@
         }
       }
     },
+    "The folder %@ isn't available. Connect its drive, or choose another folder.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder %@ jest niedostępny. Podłącz dysk albo wybierz inny folder."
+          }
+        }
+      }
+    },
     "The HEIC image could not be decoded.": {
       "localizations": {
         "pl": {
@@ -6753,6 +6853,16 @@
         }
       }
     },
+    "Unlink": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń powiązanie"
+          }
+        }
+      }
+    },
     "unsupported format": {
       "localizations": {
         "pl": {
@@ -7071,6 +7181,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wybierasz je samodzielnie. Zgoda nie jest potrzebna."
+          }
+        }
+      }
+    },
+    "The folder of “%@” isn't available. Connect its drive, or use Change Folder… to pick another.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder albumu „%@” jest niedostępny. Podłącz dysk albo wybierz inny za pomocą opcji „Zmień folder…”."
           }
         }
       }

@@ -182,9 +182,7 @@ extension AppState {
         case .home:
             return .notice(L("Choose a workflow first."))
         case .photos:
-            return AppSettings.resolveExportDirectory() == nil
-                ? .notice(L("There is no export folder yet. You choose it when you organize an album (⌘E)."))
-                : .perform
+            return photosRevealDecision()
         case .localPhotos:
             return localPhotosService.directory == nil ? .notice(L("Choose a media folder first (⌘O).")) : .perform
         case .externalDrive:
@@ -195,7 +193,8 @@ extension AppState {
     private func photosDecision(for command: AppCommand) -> CommandDecision {
         switch command {
         case .organize:
-            return organizeDecision()
+            guard let album = selectedAlbum else { return .notice(L("Select an album first.")) }
+            return organizeDecision(for: album)
         case .quickLook:
             return selectedMediaID == nil ? .notice(L("Select a photo first.")) : .perform
         case .toggleThumbnails, .largerThumbnails, .smallerThumbnails:
@@ -234,8 +233,7 @@ extension AppState {
         }
     }
 
-    private func organizeDecision() -> CommandDecision {
-        guard let album = selectedAlbum else { return .notice(L("Select an album first.")) }
+    func organizeDecision(for album: PhotoAlbum) -> CommandDecision {
         if !photosService.canAccessLibrary { return .notice(L("Allow access to Photos first.")) }
         if isAlbumOmittedFromOrganize(album) {
             return .notice(L("This album is hidden. Switch it on in Settings → Photos."))
@@ -415,7 +413,7 @@ extension AppState {
     private func revealCurrentFolder() {
         let folder: URL?
         switch route {
-        case .photos: folder = AppSettings.resolveExportDirectory()
+        case .photos: folder = photosRevealFolder?.url
         case .localPhotos: folder = localPhotosService.directory
         case .externalDrive: folder = externalDriveService.sourceURL
         case .home: folder = nil
@@ -430,7 +428,7 @@ extension AppState {
         case .toggleThumbnails:
             toggleThumbnailDisplayMode()
         case .organize:
-            organizeSelectedAlbum()
+            if let album = selectedAlbum { organize(album) }
         case .quickLook:
             if QuickLookHelper.isPanelVisible {
                 QuickLookHelper.closePreview()

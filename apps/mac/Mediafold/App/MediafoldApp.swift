@@ -81,7 +81,7 @@ private struct MediafoldCommands: Commands {
 
             Button("Quick Look") { appState.run(.quickLook) }
                 .keyboardShortcut("y", modifiers: .command)
-            Button("Organize Album…") { appState.run(.organize) }
+            Button(appState.organizeTitle) { appState.run(.organize) }
                 .keyboardShortcut("e", modifiers: .command)
             Button("Show Exports") { appState.run(.showExports) }
                 .keyboardShortcut("e", modifiers: [.command, .option])

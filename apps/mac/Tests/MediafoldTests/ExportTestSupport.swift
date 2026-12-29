@@ -65,3 +65,41 @@ func eventually(
         try? await Task.sleep(for: .milliseconds(5))
     }
 }
+
+extension AppState {
+    /// The app in Export iCloud Photos, with a fake export and its own link store.
+    static func test(export fake: FakeAlbumExport, defaults: UserDefaults) -> AppState {
+        let state = AppState(
+            albumLinks: AlbumLinkStore(defaults: defaults),
+            exportQueue: ExportQueue(
+                export: { await fake.export($0, to: $1, progress: $2) }, folderExists: { _ in true },
+                notify: { _, _ in }, requestNotificationPermission: {}, isAppActive: { true }
+            )
+        )
+        state.playsAlertSound = false
+        state.isPresentingModalUI = { false }
+        state.route = .photos
+        return state
+    }
+}
+
+@MainActor
+func assertNotice(
+    _ decision: CommandDecision, contains fragment: String, file: StaticString = #filePath, line: UInt = #line
+) {
+    guard case let .notice(message) = decision else {
+        return XCTFail("Expected a notice, got \(decision)", file: file, line: line)
+    }
+    XCTAssertTrue(message.contains(fragment), message, file: file, line: line)
+}
+
+/// A new folder under its real path, /private/var instead of /var, which is what bookmarks resolve to.
+func makeTemporaryFolder() throws -> URL {
+    let temporary = try XCTUnwrap(
+        FileManager.default.temporaryDirectory.resourceValues(forKeys: [.canonicalPathKey]).canonicalPath
+    )
+    let url = URL(fileURLWithPath: temporary, isDirectory: true)
+        .appendingPathComponent("Mediafold-\(UUID().uuidString)", isDirectory: true)
+    try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+    return url
+}

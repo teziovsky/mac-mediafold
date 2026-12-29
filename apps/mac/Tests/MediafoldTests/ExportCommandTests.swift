@@ -213,27 +213,8 @@ final class ExportCommandTests: XCTestCase {
     }
 
     private func makeState(clearDelay: Duration = .seconds(10)) -> AppState {
-        let fake = fake!
-        let state = AppState(
-            albumLinks: AlbumLinkStore(defaults: defaults),
-            exportQueue: ExportQueue(
-                export: { await fake.export($0, to: $1, progress: $2) }, folderExists: { _ in true },
-                notify: { _, _ in }, requestNotificationPermission: {}, isAppActive: { true }
-            )
-        )
+        let state = AppState.test(export: fake, defaults: defaults)
         state.exportsClearDelay = clearDelay
-        state.playsAlertSound = false
-        state.isPresentingModalUI = { false }
-        state.route = .photos
         return state
-    }
-
-    private func assertNotice(
-        _ decision: CommandDecision, contains fragment: String, file: StaticString = #filePath, line: UInt = #line
-    ) {
-        guard case let .notice(message) = decision else {
-            return XCTFail("Expected a notice, got \(decision)", file: file, line: line)
-        }
-        XCTAssertTrue(message.contains(fragment), message, file: file, line: line)
     }
 }

@@ -64,6 +64,14 @@ final class AlbumLinkStore {
         if savedMainFolder != mainFolderBefore { write(savedMainFolder, to: Self.mainFolderKey) }
     }
 
+    /// The album's folder, looked for right now; nil when it has none.
+    func resolveFolder(forAlbum albumID: String) -> FolderAvailability? {
+        let before = links[albumID]
+        folders[albumID] = links[albumID]?.folder.resolve()
+        if links[albumID] != before { saveLinks() }
+        return folders[albumID]
+    }
+
     /// Keeps the saved names current when albums are renamed in Photos.
     func updateNames(_ albums: [PhotoAlbum]) {
         let before = links

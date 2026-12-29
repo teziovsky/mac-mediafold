@@ -51,6 +51,11 @@ private struct MainWindowView: View {
         .frame(minWidth: 900 + SidebarView.extraWidth, maxWidth: .infinity, minHeight: 588, maxHeight: .infinity)
         .animation(.smooth(duration: 0.2), value: appState.notice)
         .sheet(item: $appState.exportIssues) { ExportIssuesSheet(job: $0) }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            appState.albumLinks.refresh()
+        }
+        .onReceive(NSWorkspace.volumeChanges) { _ in appState.albumLinks.refresh() }
+        .onChange(of: appState.photosService.albums) { _, albums in appState.albumLinks.updateNames(albums) }
     }
 
     @ViewBuilder

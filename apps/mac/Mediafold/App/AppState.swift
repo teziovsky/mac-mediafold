@@ -55,6 +55,9 @@ final class AppState {
             if oldValue, !isShowingExports { exportsPopoverClosed() }
         }
     }
+    /// Asks for an album's folder, starting at the given one; injectable for tests.
+    @ObservationIgnored var chooseExportFolder = AlbumFolderPanel.chooseForExport(startingAt:)
+    @ObservationIgnored var chooseLinkFolder = AlbumFolderPanel.chooseLink(startingAt:)
     /// The export whose issues are shown in a sheet.
     var exportIssues: ExportJob?
     /// How long the green check of a clean run stays in the toolbar.
@@ -75,6 +78,7 @@ final class AppState {
     }
 
     func bootstrap() async {
+        albumLinks.refresh()
         await photosService.refreshAuthorizationStatus()
     }
 
@@ -269,34 +273,6 @@ final class AppState {
 
         guard let selected = selectedAlbum, ids.contains(selected.id) else { return }
         Task { await selectAlbum(nil) }
-    }
-
-    var canOrganizeSelectedAlbum: Bool {
-        guard let album = selectedAlbum else { return false }
-        return photosService.canAccessLibrary
-            && !isAlbumOmittedFromOrganize(album)
-            && PhotosService.destinationAlbumTitle(forSourceAlbumNamed: album.name) != nil
-    }
-
-    /// Asks for the export folder, then exports the open album into it in the background.
-    func organizeSelectedAlbum() {
-        guard canOrganizeSelectedAlbum, let album = selectedAlbum, promptExportDirectory(),
-              let folder = AppSettings.resolveExportDirectory() else { return }
-        exportQueue.add(album, to: folder)
-    }
-
-    @discardableResult
-    private func promptExportDirectory() -> Bool {
-        let panel = NSOpenPanel()
-        panel.canChooseDirectories = true
-        panel.canChooseFiles = false
-        panel.allowsMultipleSelection = false
-        panel.prompt = L("Export Here")
-        panel.message = L("Choose the folder where photos and videos from this album will be exported.")
-        panel.directoryURL = AppSettings.resolveExportDirectory()
-        guard panel.runModal() == .OK, let url = panel.url else { return false }
-        setExportDirectory(url)
-        return true
     }
 }
 

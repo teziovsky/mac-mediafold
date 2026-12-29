@@ -225,6 +225,10 @@ private struct SidebarAlbums: View {
 
     private func row(_ album: PhotoAlbum) -> some View {
         let isSelected = appState.selectedAlbum?.id == album.id
+        let job = appState.exportQueue.activeJob(forAlbum: album.id)
+        let isLinked = appState.albumLinks.folders[album.id] != nil
+        let status = job.map(ExportText.detail)
+            ?? (isLinked ? "\(album.mediaSummary), \(L("linked to a folder"))" : album.mediaSummary)
         return SidebarRow(isSelected: isSelected, height: 30, spacing: 10) {
             isFocused = true
             select(album)
@@ -233,14 +237,11 @@ private struct SidebarAlbums: View {
                 .foregroundStyle(Palette.accent)
             Text(album.name)
             Spacer(minLength: 4)
-            Text(AppText.number(album.mediaCount))
-                .font(.system(size: 12))
-                .foregroundStyle(Palette.secondary)
-                .monospacedDigit()
+            AlbumStatus(album: album, job: job, isLinked: isLinked)
         }
-        .help(album.mediaSummary)
+        .help(status)
         .accessibilityLabel(album.name)
-        .accessibilityValue(album.mediaSummary)
+        .accessibilityValue(status)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
@@ -266,5 +267,30 @@ private struct SidebarAlbums: View {
         }
         if let match { select(match) }
         return .handled
+    }
+}
+
+/// How many items an album has, and whether it has a folder; its progress while it is being exported.
+private struct AlbumStatus: View {
+    let album: PhotoAlbum
+    let job: ExportJob?
+    let isLinked: Bool
+
+    var body: some View {
+        if let job {
+            if job.state == .waiting {
+                GlyphIcon(glyph: .clock, size: 14).foregroundStyle(Palette.secondary)
+            } else {
+                ProgressRing(fraction: job.progress?.fraction ?? 0, size: 14)
+            }
+        } else {
+            HStack(spacing: 6) {
+                if isLinked { GlyphIcon(glyph: .link, size: 12) }
+                Text(AppText.number(album.mediaCount))
+                    .font(.system(size: 12))
+                    .monospacedDigit()
+            }
+            .foregroundStyle(Palette.secondary)
+        }
     }
 }

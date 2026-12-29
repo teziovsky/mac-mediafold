@@ -14,6 +14,9 @@ struct PhotosScreen: View {
                 BackToolbarItem(help: L("Back (⌘[ or Esc)"), action: appState.closeAlbumFromToolbar)
                 if let album = appState.selectedAlbum {
                     albumTitle(album)
+                    if let folder = appState.albumLinks.folders[album.id] {
+                        ToolbarItem(placement: .navigation) { AlbumFolderMenu(album: album, folder: folder) }
+                    }
                 }
                 ToolbarSpacer(.flexible)
                 ExportsToolbarItem()
@@ -26,9 +29,10 @@ struct PhotosScreen: View {
                         isDisabled: photos.isLoadingAlbums
                     ) { appState.run(.refresh) }
                 }
-                if appState.selectedAlbum != nil {
+                if let album = appState.selectedAlbum {
                     PrimaryToolbarItem(
-                        L("Organize"), help: L("Export, move to the done album and remove from this one (⌘E)")
+                        appState.albumLinks.folders[album.id] == nil ? L("Organize…") : L("Organize"),
+                        help: L("Export, move to the done album and remove from this one (⌘E)")
                     ) { appState.run(.organize) }
                 }
             }

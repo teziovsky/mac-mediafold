@@ -28,14 +28,7 @@ struct HomeView: View {
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             appState.refreshHomeStatus()
         }
-        .onReceive(volumeChanges) { _ in appState.refreshHomeStatus() }
-    }
-
-    private var volumeChanges: some Publisher<Notification, Never> {
-        let center = NSWorkspace.shared.notificationCenter
-        return center.publisher(for: NSWorkspace.didMountNotification)
-            .merge(with: center.publisher(for: NSWorkspace.didUnmountNotification))
-            .receive(on: DispatchQueue.main)
+        .onReceive(NSWorkspace.volumeChanges) { _ in appState.refreshHomeStatus() }
     }
 
     private func workflowRow(_ route: AppRoute) -> some View {
@@ -83,5 +76,15 @@ struct HomeView: View {
                     .buttonStyle(.small)
             }
         }
+    }
+}
+
+extension NSWorkspace {
+    /// A drive was connected or removed.
+    static var volumeChanges: some Publisher<Notification, Never> {
+        let center = shared.notificationCenter
+        return center.publisher(for: didMountNotification)
+            .merge(with: center.publisher(for: didUnmountNotification))
+            .receive(on: DispatchQueue.main)
     }
 }
