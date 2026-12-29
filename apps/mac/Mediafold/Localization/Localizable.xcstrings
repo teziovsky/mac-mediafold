@@ -280,6 +280,110 @@
     "%lld": {
       "shouldTranslate": false
     },
+    "%lld albums exported.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld album exported."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld albums exported."
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wyeksportowano %lld albumy."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wyeksportowano %lld albumów."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wyeksportowano %lld album."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wyeksportowano %lld albumów."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld albums have issues.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld album has issues."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld albums have issues."
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld albumy mają problemy."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld albumów ma problemy."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld album ma problemy."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld albumów ma problemy."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld cancelled": {
       "localizations": {
         "pl": {
@@ -3454,6 +3558,16 @@
         }
       }
     },
+    "Interface language": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Język interfejsu"
+          }
+        }
+      }
+    },
     "Invalid export path": {
       "localizations": {
         "pl": {
@@ -6061,6 +6175,16 @@
         }
       }
     },
+    "The folder “%@” is not available. Connect the drive or choose another folder.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder „%@” jest niedostępny. Podłącz dysk albo wybierz inny folder."
+          }
+        }
+      }
+    },
     "The HEIC image could not be decoded.": {
       "localizations": {
         "pl": {
@@ -6787,16 +6911,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wybierasz je samodzielnie. Zgoda nie jest potrzebna."
-          }
-        }
-      }
-    },
-    "Interface language": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Język interfejsu"
           }
         }
       }

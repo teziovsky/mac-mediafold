@@ -51,7 +51,10 @@ struct SavedFolder: Codable, Equatable, Sendable {
         guard let bookmark else { return nil }
         var isStale = false
         guard let url = try? URL(
-            resolvingBookmarkData: bookmark, options: .withSecurityScope, relativeTo: nil,
+            resolvingBookmarkData: bookmark,
+            // Never mounts a network drive or asks for its password: that folder is just not available now.
+            options: [.withSecurityScope, .withoutUI, .withoutMounting],
+            relativeTo: nil,
             bookmarkDataIsStale: &isStale
         ) else { return nil }
         if isStale || url.path != path, Self.isFolder(url), !Self.isInTrash(url) {

@@ -1,0 +1,67 @@
+import Foundation
+@testable import Mediafold
+import XCTest
+
+/// Stands in for the Photos export: every album waits until the test finishes it.
+@MainActor
+final class FakeAlbumExport {
+    private(set) var started: [String] = []
+    private(set) var folders: [URL] = []
+    private var waiting: [String: CheckedContinuation<AlbumExportResult?, Never>] = [:]
+    private var report: [String: @MainActor (OrganizeProgress) -> Void] = [:]
+
+    func export(
+        _ album: PhotoAlbum, to folder: URL, progress: @escaping @MainActor (OrganizeProgress) -> Void
+    ) async -> AlbumExportResult {
+        started.append(album.name)
+        folders.append(folder)
+        report[album.name] = progress
+        let result = await withCheckedContinuation { waiting[album.name] = $0 }
+        return result ?? AlbumExportResult(progress: .test(
+            Task.isCancelled ? 0 : album.mediaCount, of: album.mediaCount, isComplete: true,
+            wasCancelled: Task.isCancelled
+        ))
+    }
+
+    func progress(_ name: String, _ current: Int, of total: Int) {
+        report[name]?(.test(current, of: total))
+    }
+
+    /// Ends the export; without a result the album is done, or cancelled if the queue asked for that.
+    func finish(_ name: String, _ result: AlbumExportResult? = nil) {
+        waiting.removeValue(forKey: name)?.resume(returning: result)
+    }
+}
+
+extension OrganizeProgress {
+    static func test(
+        _ current: Int, of total: Int, failed: Int = 0, isComplete: Bool = false, wasCancelled: Bool = false
+    ) -> OrganizeProgress {
+        OrganizeProgress(
+            current: current, total: total, filename: "", failedCount: failed, skippedCount: 0,
+            movedCount: current - failed, isComplete: isComplete, wasCancelled: wasCancelled
+        )
+    }
+}
+
+extension PhotoAlbum {
+    static func test(_ name: String, count: Int = 1) -> PhotoAlbum {
+        PhotoAlbum(
+            id: "id-\(name)", name: name, mediaCount: count, photoCount: count, videoCount: 0,
+            collectionIdentifier: "id-\(name)"
+        )
+    }
+}
+
+/// Waits for something the queue does on its own.
+@MainActor
+func eventually(
+    _ what: String, timeout: TimeInterval = 3, file: StaticString = #filePath, line: UInt = #line,
+    _ condition: () -> Bool
+) async {
+    let deadline = Date().addingTimeInterval(timeout)
+    while !condition() {
+        guard Date() < deadline else { return XCTFail("Timed out: \(what)", file: file, line: line) }
+        try? await Task.sleep(for: .milliseconds(5))
+    }
+}

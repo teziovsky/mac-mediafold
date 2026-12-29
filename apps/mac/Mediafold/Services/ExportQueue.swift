@@ -1,0 +1,194 @@
+import AppKit
+import Foundation
+
+typealias AlbumExport = @MainActor (
+    PhotoAlbum, URL, @escaping @MainActor (OrganizeProgress) -> Void
+) async -> AlbumExportResult
+
+/// Exports albums in the background, one at a time, in the order they were added.
+@MainActor
+@Observable
+final class ExportQueue {
+    enum Status: Equatable {
+        case idle
+        /// The part of the run's items already done.
+        case running(Double)
+        case finished
+        case issues
+    }
+
+    /// Runs with this many items keep the Mac awake.
+    static let sleepThreshold = 50
+
+    private(set) var jobs: [ExportJob] = []
+    /// The album is done or stopped; called before the next one starts.
+    @ObservationIgnored var onAlbumEnded: (@MainActor (String) async -> Void)?
+    /// An album stopped being active, so its folder is free again.
+    @ObservationIgnored var onChange: (@MainActor () -> Void)?
+
+    @ObservationIgnored private let export: AlbumExport
+    @ObservationIgnored private let folderExists: (URL) -> Bool
+    @ObservationIgnored private let notify: @MainActor (String, String) -> Void
+    @ObservationIgnored private let requestNotificationPermission: @MainActor () -> Void
+    @ObservationIgnored private let isAppActive: @MainActor () -> Bool
+
+    private var run = 0
+    @ObservationIgnored private var wasStopped = false
+    /// Takes one album after another, so two exports never overlap; nil when there is nothing to do.
+    @ObservationIgnored private var loop: Task<Void, Never>?
+    @ObservationIgnored private var currentExport: Task<AlbumExportResult, Never>?
+    @ObservationIgnored private let sleepAssertion = SleepAssertion()
+
+    init(
+        export: @escaping AlbumExport,
+        folderExists: @escaping (URL) -> Bool = SavedFolder.isFolder,
+        notify: @escaping @MainActor (String, String) -> Void = AppNotifier.post,
+        requestNotificationPermission: @escaping @MainActor () -> Void = AppNotifier.requestAuthorization,
+        isAppActive: @escaping @MainActor () -> Bool = { NSApplication.shared.isActive }
+    ) {
+        self.export = export
+        self.folderExists = folderExists
+        self.notify = notify
+        self.requestNotificationPermission = requestNotificationPermission
+        self.isAppActive = isAppActive
+    }
+
+    var isRunning: Bool { jobs.contains(where: \.isActive) }
+
+    var status: Status {
+        if jobs.isEmpty { return .idle }
+        guard isRunning else { return jobs.contains(where: \.hasIssues) ? .issues : .finished }
+        let current = jobs.filter { $0.run == run }
+        let total = current.reduce(0) { $0 + $1.itemCount }
+        guard total > 0 else { return .running(0) }
+        return .running(Double(current.reduce(0) { $0 + ($1.progress?.current ?? 0) }) / Double(total))
+    }
+
+    func activeJob(forAlbum id: String) -> ExportJob? {
+        jobs.first { $0.album.id == id && $0.isActive }
+    }
+
+    /// Adds the album to the end of the queue. False when it is already there.
+    @discardableResult
+    func add(_ album: PhotoAlbum, to folder: URL) -> Bool {
+        guard activeJob(forAlbum: album.id) == nil else { return false }
+        if !isRunning {
+            run += 1
+            wasStopped = false
+            jobs.removeAll { !$0.hasIssues }
+            requestNotificationPermission()
+        }
+        // A new try replaces what the album's last one left behind.
+        jobs.removeAll { $0.album.id == album.id && $0.run != run }
+        jobs.append(ExportJob(album: album, folder: folder, run: run))
+        keepAwakeIfNeeded()
+        if loop == nil {
+            loop = Task { await exportWaitingAlbums() }
+        }
+        return true
+    }
+
+    /// Takes a waiting album out; a running one stops after the item it is writing.
+    func cancel(_ id: UUID) {
+        guard let index = jobs.firstIndex(where: { $0.id == id }) else { return }
+        switch jobs[index].state {
+        case .waiting:
+            jobs.remove(at: index)
+            onChange?()
+        case .exporting:
+            jobs[index].state = .stopping
+            currentExport?.cancel()
+        case .stopping, .finished, .cancelled, .failed:
+            break
+        }
+    }
+
+    func cancelAll() {
+        wasStopped = true
+        // The waiting ones first: none of them may start when the running one ends.
+        for job in jobs where job.state == .waiting { cancel(job.id) }
+        for job in jobs where job.state == .exporting { cancel(job.id) }
+    }
+
+    /// Forgets the albums that are done.
+    func clear() {
+        jobs.removeAll { !$0.isActive }
+    }
+
+    /// Cancels everything and returns once the item being written is complete.
+    func stopAndWait() async {
+        cancelAll()
+        await loop?.value
+    }
+
+    // MARK: - Running
+
+    private func exportWaitingAlbums() async {
+        while let job = jobs.first(where: { $0.state == .waiting }) {
+            await export(job)
+        }
+        loop = nil
+        sleepAssertion.release()
+        notifyIfInBackground()
+    }
+
+    private func export(_ job: ExportJob) async {
+        guard folderExists(job.folder) else {
+            let name = job.folder.lastPathComponent
+            return await end(job, .failed(
+                L("The folder “\(name)” is not available. Connect the drive or choose another folder.")
+            ))
+        }
+        update(job.id) {
+            $0.state = .exporting
+            $0.startedAt = Date()
+        }
+        let task = Task {
+            await export(job.album, job.folder) { progress in
+                self.update(job.id) { $0.progress = progress }
+            }
+        }
+        currentExport = task
+        let result = await task.value
+        currentExport = nil
+        update(job.id) {
+            $0.progress = result.progress
+            $0.failures = result.failures
+            $0.destinationAlbumTitle = result.destinationAlbumTitle
+        }
+        if let error = result.error {
+            await end(job, .failed(error))
+        } else {
+            await end(job, result.progress.wasCancelled ? .cancelled : .finished)
+        }
+    }
+
+    private func end(_ job: ExportJob, _ state: ExportJob.State) async {
+        update(job.id) { $0.state = state }
+        onChange?()
+        await onAlbumEnded?(job.album.id)
+    }
+
+    private func update(_ id: UUID, _ change: (inout ExportJob) -> Void) {
+        guard let index = jobs.firstIndex(where: { $0.id == id }) else { return }
+        change(&jobs[index])
+    }
+
+    private func keepAwakeIfNeeded() {
+        let count = jobs.filter { $0.run == run }.reduce(0) { $0 + $1.itemCount }
+        guard count >= Self.sleepThreshold else { return }
+        sleepAssertion.acquire(reason: "Exporting \(count) items from Photos")
+    }
+
+    private func notifyIfInBackground() {
+        guard !wasStopped, !isAppActive() else { return }
+        let ended = jobs.filter { $0.run == run }
+        let issues = ended.filter(\.hasIssues).count
+        let exported = ended.filter { $0.state == .finished && !$0.hasIssues }.count
+        var sentences: [String] = []
+        if exported > 0 { sentences.append(L("\(exported) albums exported.")) }
+        if issues > 0 { sentences.append(L("\(issues) albums have issues.")) }
+        guard !sentences.isEmpty else { return }
+        notify(AppRoute.photos.title, sentences.joined(separator: " "))
+    }
+}

@@ -4,7 +4,7 @@ import UserNotifications
 /// Posts a local notification. A no-op outside an app bundle (no bundle identifier, or `swift test`),
 /// where `UNUserNotificationCenter` would crash.
 @MainActor
-enum ExternalDriveNotifier {
+enum AppNotifier {
     private static var didRequestAuthorization = false
 
     /// True only inside a real `.app`: `swift test` runs inside xctest, which has a bundle identifier but no

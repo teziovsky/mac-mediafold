@@ -44,7 +44,7 @@
 		A0010000000000000000F004 /* ExternalDriveMover.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000F004 /* ExternalDriveMover.swift */; };
 		A0010000000000000000F005 /* ExternalDriveMoverFileSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000F005 /* ExternalDriveMoverFileSystem.swift */; };
 		A0010000000000000000F006 /* ExternalDriveTransferService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000F006 /* ExternalDriveTransferService.swift */; };
-		A0010000000000000000F007 /* ExternalDriveNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000F007 /* ExternalDriveNotifier.swift */; };
+		A0010000000000000000F007 /* AppNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000F007 /* AppNotifier.swift */; };
 		A00100000000000000000011 /* MediaMetadataReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000011 /* MediaMetadataReader.swift */; };
 		A00100000000000000000007 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000007 /* RootView.swift */; };
 		A00100000000000000000008 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000008 /* HomeView.swift */; };
@@ -100,6 +100,8 @@
 		FE9729A86C13A1A405846E44 /* AlbumFolderIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D585D9D209D28606023648E /* AlbumFolderIndex.swift */; };
 		992F34A44BB0955CFB44AA88 /* SavedFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 315E5E83938D81DAA738D660 /* SavedFolder.swift */; };
 		9FCC255942576A050F1D3BC6 /* AlbumLinkStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0A55F1063A6D8E03CCF0398 /* AlbumLinkStore.swift */; };
+		822E0E20653E51380A9EC292 /* ExportJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50821C345F257EBE442A1C44 /* ExportJob.swift */; };
+		D116B74ED5B6AE87FC216889 /* ExportQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9760EFDF8E1AAA466657FE4B /* ExportQueue.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -144,7 +146,7 @@
 		B0010000000000000000F004 /* ExternalDriveMover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveMover.swift; sourceTree = "<group>"; };
 		B0010000000000000000F005 /* ExternalDriveMoverFileSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveMoverFileSystem.swift; sourceTree = "<group>"; };
 		B0010000000000000000F006 /* ExternalDriveTransferService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveTransferService.swift; sourceTree = "<group>"; };
-		B0010000000000000000F007 /* ExternalDriveNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDriveNotifier.swift; sourceTree = "<group>"; };
+		B0010000000000000000F007 /* AppNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNotifier.swift; sourceTree = "<group>"; };
 		B00100000000000000000011 /* MediaMetadataReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaMetadataReader.swift; sourceTree = "<group>"; };
 		B00100000000000000000007 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		B00100000000000000000008 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
@@ -199,6 +201,8 @@
 		7D585D9D209D28606023648E /* AlbumFolderIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumFolderIndex.swift; sourceTree = "<group>"; };
 		315E5E83938D81DAA738D660 /* SavedFolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedFolder.swift; sourceTree = "<group>"; };
 		B0A55F1063A6D8E03CCF0398 /* AlbumLinkStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumLinkStore.swift; sourceTree = "<group>"; };
+		50821C345F257EBE442A1C44 /* ExportJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportJob.swift; sourceTree = "<group>"; };
+		9760EFDF8E1AAA466657FE4B /* ExportQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportQueue.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -236,6 +240,7 @@
 		F93BA27968F545659A7F0432 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				50821C345F257EBE442A1C44 /* ExportJob.swift */,
 				315E5E83938D81DAA738D660 /* SavedFolder.swift */,
 				6C7A00AAFB3B4075B2D47ED5 /* MediaItem.swift */,
 				530AEEFA19934A4FA829453C /* OrganizeProgress.swift */,
@@ -255,6 +260,7 @@
 		CF5854CF439F4816937DA449 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				9760EFDF8E1AAA466657FE4B /* ExportQueue.swift */,
 				B0A55F1063A6D8E03CCF0398 /* AlbumLinkStore.swift */,
 				022028CA8C2845F68A209161 /* OrganizeExporter.swift */,
 				9AB1CE809E09479BB2E18552 /* PhotosService.swift */,
@@ -266,7 +272,7 @@
 				B0010000000000000000F004 /* ExternalDriveMover.swift */,
 				B0010000000000000000F005 /* ExternalDriveMoverFileSystem.swift */,
 				B0010000000000000000F006 /* ExternalDriveTransferService.swift */,
-				B0010000000000000000F007 /* ExternalDriveNotifier.swift */,
+				B0010000000000000000F007 /* AppNotifier.swift */,
 				B00100000000000000000011 /* MediaMetadataReader.swift */,
 				B00200000000000000000002 /* FileDateRepairService.swift */,
 				D1A2B3C4D5E6F70000010003 /* FileDateRepairScanner.swift */,
@@ -454,6 +460,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D116B74ED5B6AE87FC216889 /* ExportQueue.swift in Sources */,
+				822E0E20653E51380A9EC292 /* ExportJob.swift in Sources */,
 				9FCC255942576A050F1D3BC6 /* AlbumLinkStore.swift in Sources */,
 				992F34A44BB0955CFB44AA88 /* SavedFolder.swift in Sources */,
 				FE9729A86C13A1A405846E44 /* AlbumFolderIndex.swift in Sources */,
@@ -495,7 +503,7 @@
 				A0010000000000000000F004 /* ExternalDriveMover.swift in Sources */,
 				A0010000000000000000F005 /* ExternalDriveMoverFileSystem.swift in Sources */,
 				A0010000000000000000F006 /* ExternalDriveTransferService.swift in Sources */,
-				A0010000000000000000F007 /* ExternalDriveNotifier.swift in Sources */,
+				A0010000000000000000F007 /* AppNotifier.swift in Sources */,
 				A00100000000000000000011 /* MediaMetadataReader.swift in Sources */,
 				A00100000000000000000007 /* RootView.swift in Sources */,
 				A00100000000000000000008 /* HomeView.swift in Sources */,

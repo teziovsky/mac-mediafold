@@ -320,7 +320,7 @@ final class ExternalDriveTransferServiceTests: XCTestCase {
     /// xctest has a bundle identifier ("com.apple.dt.xctest.tool") but no app bundle; posting must not crash.
     func testNotifierIsANoOpOutsideAnAppBundle() {
         XCTAssertNotEqual(Bundle.main.bundleURL.pathExtension, "app")
-        ExternalDriveNotifier.post(title: "Move to External Drive", body: "test")
+        AppNotifier.post(title: "Move to External Drive", body: "test")
     }
 }
 

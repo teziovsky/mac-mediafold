@@ -82,8 +82,8 @@ final class ExternalDriveTransferService {
         },
         folders: @escaping (ExternalDriveFolderRole) -> ExternalDriveFolderResolution =
             AppSettings.resolveExternalDriveFolder,
-        notify: @escaping @MainActor (String, String) -> Void = ExternalDriveNotifier.post,
-        requestNotificationPermission: @escaping @MainActor () -> Void = ExternalDriveNotifier.requestAuthorization,
+        notify: @escaping @MainActor (String, String) -> Void = AppNotifier.post,
+        requestNotificationPermission: @escaping @MainActor () -> Void = AppNotifier.requestAuthorization,
         log: @escaping @Sendable (String) -> Void = { ExternalDriveLog.shared.append($0) }
     ) {
         self.mover = mover
