@@ -39,7 +39,7 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationSplitView {
-            sidebar
+            SettingsSidebar()
                 .sidebarPanel(width: 212)
         } detail: {
             ScreenColumn(step: selectedPane) {
@@ -66,8 +66,14 @@ struct SettingsView: View {
         .windowMinimizeBehavior(.enabled)
         .windowResizeBehavior(.enabled)
     }
+}
 
-    private var sidebar: some View {
+/// Reads the open pane itself: the split view stops updating a sidebar whose selection only its parent reads,
+/// and the highlight stays on an old row.
+private struct SettingsSidebar: View {
+    @AppStorage(SettingsPane.selectionKey) private var selectedPane: SettingsPane = .general
+
+    var body: some View {
         ScrollView {
             VStack(spacing: 2) {
                 ForEach(SettingsPane.allCases) { pane in
