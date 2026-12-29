@@ -49,6 +49,46 @@ const steps = copy.steps.map((step, index) => (cask && index === 0 ? `${step} ${
         })
       }
     </div>
+    <div class="linked">
+      <div>
+        <h3>{copy.linked.title}</h3>
+        {
+          copy.linked.points.map(({ title, text }) => (
+            <div class="point">
+              <h4>{title}</h4>
+              <p>{text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="exports">
+        <p class="heading">{copy.linked.exports.title}</p>
+        <ul>
+          {
+            copy.linked.exports.albums.map(({ state, name, detail, folder }) => (
+              <li class={state}>
+                {state === "running" ? (
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="3" aria-hidden="true">
+                    <circle cx="10" cy="10" r="8" stroke="var(--line)" />
+                    <circle cx="10" cy="10" r="8" stroke="var(--fill)" stroke-linecap="round" pathLength="42" stroke-dasharray="27 42" transform="rotate(-90 10 10)" />
+                  </svg>
+                ) : (
+                  <Icon name={state === "done" ? "check" : "clock"} size={20} />
+                )}
+                <p>
+                  <b>{name}</b>
+                  <span>{detail}</span>
+                  <span class="to">
+                    <Folder size={15} />
+                    {folder}
+                  </span>
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 

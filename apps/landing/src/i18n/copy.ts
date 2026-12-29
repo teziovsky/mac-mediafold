@@ -5,6 +5,8 @@ export type FolderId = (typeof folderIds)[number];
 export const workflowIds = ["export", "local", "drive"] as const;
 export type WorkflowId = (typeof workflowIds)[number];
 
+export type ExportState = "done" | "running" | "waiting";
+
 export interface WorkflowCopy {
   /** As in the app's sidebar. */
   name: string;
@@ -56,6 +58,13 @@ export interface Copy {
   workflowsLead: string;
   workflows: Record<WorkflowId, WorkflowCopy>;
   pathLabel: string;
+  /** Linked albums and background exports, below the workflows. */
+  linked: {
+    title: string;
+    points: { title: string; text: string }[];
+    /** The app's list of exports, with sample albums: one done, one running, one waiting. */
+    exports: { title: string; albums: { state: ExportState; name: string; detail: string; folder: string }[] };
+  };
   safetyTitle: string;
   safetyLead: string;
   safety: { title: string; text: string }[];

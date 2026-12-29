@@ -72,10 +72,31 @@ export const en: Copy = {
     },
   },
   pathLabel: "Where a file ends up",
+  linked: {
+    title: "Next time, one click.",
+    points: [
+      {
+        title: "Link an album to its folder",
+        text: "Then Organize starts right away, with no folder to choose. Show Mediafold where you keep your folders, and it suggests the one with the album’s name. One button exports every linked album.",
+      },
+      {
+        title: "Keep working while it exports",
+        text: "Exports run in the background. Browse other albums, add more of them or open another workflow. A ring in the toolbar shows the progress, and you can cancel one album or all.",
+      },
+    ],
+    exports: {
+      title: "Exporting albums",
+      albums: [
+        { state: "done", name: "Family", detail: "128 of 128 exported", folder: "Pictures/Family" },
+        { state: "running", name: "Dog", detail: "27 of 42", folder: "Pictures/Animals/Dog" },
+        { state: "waiting", name: "Mountains", detail: "Waiting, 96 items", folder: "Pictures/Mountains" },
+      ],
+    },
+  },
   safetyTitle: "Your originals come first.",
   safetyLead: "These are pictures you can’t take again. Mediafold treats them that way.",
   safety: [
-    { title: "Looking changes nothing", text: "A scan only reads. You see every planned change first, and each step waits for your yes." },
+    { title: "Looking changes nothing", text: "A scan only reads. You see every planned change to your files first, and each one waits for your yes." },
     { title: "No file is deleted for good", text: "Moved and replaced originals go to the Trash, and you decide when to empty it." },
     { title: "Names never clash", text: "If a name is taken, an organized file gets a number, and a file already on the drive stays as it is." },
     { title: "You can stop at any time", text: "Finished files stay where they are. A file cut off on its way to the drive is rolled back." },
@@ -99,7 +120,7 @@ export const en: Copy = {
     },
     {
       name: "Notifications",
-      text: "One message when a move to a drive ends. Everything works without it.",
+      text: "One message when a move to a drive ends, and one after an export if you are in another app by then. Everything works without them.",
     },
   ],
   beforeTitle: "Read this before you install.",

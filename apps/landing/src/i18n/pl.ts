@@ -72,12 +72,33 @@ export const pl: Copy = {
     },
   },
   pathLabel: "Gdzie trafia plik",
+  linked: {
+    title: "Następnym razem wystarczy jedno kliknięcie.",
+    points: [
+      {
+        title: "Powiąż album z folderem",
+        text: "Porządkowanie zacznie się wtedy od razu, bez wybierania folderu. Pokaż, gdzie trzymasz foldery, a Mediafold podpowie ten o nazwie albumu. Jeden przycisk eksportuje wszystkie powiązane albumy.",
+      },
+      {
+        title: "Eksport nie przerywa Ci pracy",
+        text: "Albumy eksportują się w tle. Przeglądaj inne, dodawaj kolejne albo otwórz inny tryb. Kółko na pasku narzędzi pokazuje postęp, a Ty możesz anulować jeden album lub wszystkie.",
+      },
+    ],
+    exports: {
+      title: "Eksportowanie albumów",
+      albums: [
+        { state: "done", name: "Rodzina", detail: "Wyeksportowano 128 z 128", folder: "Obrazy/Rodzina" },
+        { state: "running", name: "Pies", detail: "27 z 42", folder: "Obrazy/Zwierzęta/Pies" },
+        { state: "waiting", name: "Góry", detail: "Czeka, 96 elementów", folder: "Obrazy/Góry" },
+      ],
+    },
+  },
   safetyTitle: "Oryginały są najważniejsze.",
   safetyLead: "Tych zdjęć nie da się zrobić drugi raz. Mediafold tak je traktuje.",
   safety: [
     {
       title: "Skanowanie niczego nie zmienia",
-      text: "Aplikacja najpierw tylko czyta. Widzisz każdą planowaną zmianę, a każdy krok czeka na Twoją zgodę.",
+      text: "Aplikacja najpierw tylko czyta. Widzisz każdą planowaną zmianę w plikach i każda czeka na Twoją zgodę.",
     },
     { title: "Żaden plik nie znika na zawsze", text: "Przeniesione i zastąpione oryginały trafiają do Kosza, a kiedy go opróżnić, decydujesz Ty." },
     {
@@ -108,7 +129,7 @@ export const pl: Copy = {
     },
     {
       name: "Powiadomienia",
-      text: "Jedna wiadomość, gdy skończy się przenoszenie na dysk. Bez niej wszystko działa tak samo.",
+      text: "Jedna wiadomość po przeniesieniu na dysk i jedna po eksporcie, jeśli jesteś wtedy w innej aplikacji. Bez nich wszystko działa tak samo.",
     },
   ],
   beforeTitle: "Przeczytaj, zanim zainstalujesz.",

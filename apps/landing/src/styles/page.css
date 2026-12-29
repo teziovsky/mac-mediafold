@@ -393,6 +393,87 @@ h3 {
   color: var(--ink);
 }
 
+.linked {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 88px;
+  align-items: center;
+  margin-top: 80px;
+}
+
+.linked h3 {
+  font-size: 32px;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.linked h4 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.linked .point {
+  max-width: 62ch;
+  margin-top: 26px;
+}
+
+.linked .point p {
+  margin-top: 6px;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+/* Like the list under the app's export ring. */
+.exports {
+  padding: 18px 24px 8px;
+  border-radius: 22px;
+  background: var(--raised);
+}
+
+.exports .heading {
+  padding-bottom: 14px;
+  font-weight: 650;
+}
+
+.exports li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
+}
+
+.exports li > svg {
+  color: var(--soft);
+}
+
+.exports .done > svg {
+  color: var(--green);
+}
+
+.exports b,
+.exports span {
+  display: block;
+}
+
+.exports span {
+  color: var(--soft);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.exports .to {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+}
+
 .safety {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -645,11 +726,16 @@ footer .inner {
     margin-top: 40px;
   }
 
+  .linked {
+    margin-top: 64px;
+  }
+
   .workflow {
     grid-row: auto;
     grid-template-rows: none;
   }
 
+  .linked,
   .safety,
   .split {
     grid-template-columns: minmax(0, 1fr);
