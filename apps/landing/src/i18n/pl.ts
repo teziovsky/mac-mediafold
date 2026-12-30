@@ -115,9 +115,9 @@ export const pl: Copy = {
     checks: ["Rozmiar", "Daty", "Flagi", "Atrybuty rozszerzone", "Zawartość, przez SHA-256"],
     done: "Kopia jest zgodna",
   },
-  privacyTitle: "Nie wie, kim jesteś.",
+  privacyTitle: "Bez konta i bez zbierania danych",
   privacyLead:
-    "Mediafold niczego nie zbiera i nie wymaga konta. Łączy się z siecią tylko po to, żeby sprawdzić, czy jest nowa wersja, i tylko za Twoją zgodą. Ta strona też nie ma analityki.",
+    "Mediafold niczego nie zbiera i nie wymaga konta. Łączy się z siecią tylko po to, żeby sprawdzić i pobrać nową wersję, i tylko za Twoją zgodą. Ta strona też nie ma analityki.",
   permissions: [
     {
       name: "Zdjęcia",
@@ -125,11 +125,11 @@ export const pl: Copy = {
     },
     {
       name: "Foldery",
-      text: "Mediafold pracuje w folderach, które wskażesz, a resztę dysku zostawia w spokoju.",
+      text: "Mediafold pracuje w folderach, które wskażesz, i nie rusza reszty dysku.",
     },
     {
       name: "Powiadomienia",
-      text: "Jedna wiadomość po przeniesieniu na dysk i jedna po eksporcie, jeśli jesteś wtedy w innej aplikacji. Bez nich wszystko działa tak samo.",
+      text: "Jedno powiadomienie po przeniesieniu na dysk. Po eksporcie tylko wtedy, gdy jesteś w innej aplikacji. Bez nich wszystko działa tak samo.",
     },
   ],
   beforeTitle: "Przeczytaj, zanim zainstalujesz.",

@@ -5710,7 +5710,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Raz dziennie. Nie są wysyłane żadne informacje o Tobie ani o Macu."
+            "value": "Raz dziennie. Aplikacja nie wysyła danych o Tobie ani o Macu."
           }
         }
       }

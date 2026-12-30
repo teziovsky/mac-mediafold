@@ -106,9 +106,9 @@ export const en: Copy = {
     checks: ["Size", "Dates", "Flags", "Extended attributes", "Content, by SHA-256"],
     done: "The copy matches",
   },
-  privacyTitle: "It has no idea who you are.",
+  privacyTitle: "No account and no data collection",
   privacyLead:
-    "Mediafold collects nothing and has no account. It goes online only to look for a new version, and only if you let it. This page has no analytics either.",
+    "Mediafold collects nothing and has no account. It goes online only to check for a new version and download it, and only if you let it. This page has no analytics either.",
   permissions: [
     {
       name: "Photos",
@@ -116,11 +116,11 @@ export const en: Copy = {
     },
     {
       name: "Folders",
-      text: "Mediafold works in the folders you choose and leaves the rest of your disk alone.",
+      text: "Mediafold works in the folders you choose and doesn’t touch the rest of your disk.",
     },
     {
       name: "Notifications",
-      text: "One message when a move to a drive ends, and one after an export if you are in another app by then. Everything works without them.",
+      text: "One notification when a move to a drive ends. After an export, only if you are in another app. Everything works without them.",
     },
   ],
   beforeTitle: "Read this before you install.",
